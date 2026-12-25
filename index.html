@@ -75,7 +75,8 @@ $("#liBtn").onclick=async()=>{ $("#liErr").textContent="";
 $("#logoutBtn").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
 $("#langBtn").onclick=()=>{lang=lang==="en"?"hi":"en";localStorage.setItem("pu_lang",lang);renderAll();};
 async function boot(){
- const prof=await api("/rest/v1/profiles?select=*");
+ const u=await api("/auth/v1/user");
+ const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
  me=prof[0]; if(!me) throw new Error("profile missing");
  if(me.must_change_password){changePassword();return;}
  $("#login").classList.add("hide");$("#app").classList.remove("hide");
