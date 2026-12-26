@@ -53,7 +53,7 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:#16233a;color:#e8eef7;border:
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #22365a;text-align:left;vertical-align:top}
 #viewBanner{background:#4a3a14;color:#ffdf9e;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #bottomNav{display:none}.pitchBtn{width:100%;font-size:17px;padding:14px;background:#0f7a6d;color:#fff}
-.modalX{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;background:#22365a;color:#fff;font-size:18px;z-index:5}
+.modalX{position:fixed;top:14px;right:16px;box-shadow:0 4px 14px rgba(0,0,0,.45);width:40px;height:40px;border-radius:50%;background:#22365a;color:#fff;font-size:18px;z-index:5}
 .sheet{position:relative}
 #lightbox{position:fixed;inset:0;background:rgba(2,6,16,.94);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #lightbox img{max-width:96vw;max-height:82vh;object-fit:contain;cursor:zoom-in;transition:transform .2s;background:#fff;border-radius:8px}
@@ -615,7 +615,7 @@ function editLeadForm(l){
  <label>Priority</label><select id="el_pri">${["hot","warm","cold"].map(x=>`<option ${x===l.priority?"selected":""}>${x}</option>`).join("")}</select>
  <label>Notes</label><textarea id="el_notes" rows="2">${esc(d.notes||"")}</textarea>
  <p class="err" id="el_err"></p><div class="row"><button id="el_save">${t("save")}</button>
- <button class="ghost" id="el_back">← ${esc(l.name)}</button></div>`);
+ <button class="ghost" id="el_back">← ${esc(l.name)}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  $("#el_back").onclick=()=>leadDetail(l.id);
  $("#el_save").onclick=async()=>{try{
   const nd={...d,name:$("#el_name").value,phone:$("#el_phone").value,locationPref:$("#el_area").value,
