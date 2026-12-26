@@ -669,8 +669,8 @@ function renderLeads(){
  const ba=$("#bulkAll"); if(ba)ba.onchange=()=>{curList.forEach(l=>ba.checked?bulkSel.add(l.id):bulkSel.delete(l.id));renderLeads();};
  const bd=$("#bulkDelBtn"); if(bd)bd.onclick=async()=>{
   const ids=[...bulkSel]; if(!ids.length)return;
-  if(!confirm(L(ids.length+" lead(s) delete karein? Ye Recycle Bin me jayengi, wahan se restore ho sakti hain.",
-    ids.length+" लीड हटाएँ? ये Recycle Bin में जाएँगी, वहाँ से restore हो सकती हैं।")))return;
+  if(!confirm(L(ids.length+" lead(s) will be deleted. They will go to the Recycle Bin and can be restored from there. Continue?",
+    ids.length+" लीड हटाई जाएँगी। ये रीसायकल बिन में जाएँगी और वहाँ से वापस लाई जा सकती हैं। आगे बढ़ें?")))return;
   try{const now=new Date().toISOString();
    await api("/rest/v1/leads?id=in.("+ids.join(",")+")",{method:"PATCH",body:JSON.stringify({deleted_at:now,deleted_by:me.username,updated_at:now})});
    leads.forEach(l=>{if(bulkSel.has(l.id)){l.deleted_at=now;l.deleted_by=me.username;}});
@@ -710,14 +710,14 @@ function renderRecycle(){
  document.querySelectorAll("[data-rec]").forEach(c=>c.onchange=()=>{const id=+c.dataset.rec;c.checked?recycleSel.add(id):recycleSel.delete(id);renderRecycle();});
  const ra=$("#recAll"); if(ra)ra.onchange=()=>{del.forEach(l=>ra.checked?recycleSel.add(l.id):recycleSel.delete(l.id));renderRecycle();};
  const doRestore=async ids=>{if(!ids.length)return;
-  if(!confirm(L(ids.length+" lead(s) restore karein? Ye wapas Leads me aa jayengi.",ids.length+" लीड restore करें? ये वापस Leads में आ जाएँगी।")))return;
+  if(!confirm(L(ids.length+" lead(s) will be restored to Leads. Continue?",ids.length+" लीड वापस लीड्स में लाई जाएँगी। आगे बढ़ें?")))return;
   try{await api("/rest/v1/leads?id=in.("+ids.join(",")+")",{method:"PATCH",body:JSON.stringify({deleted_at:null,deleted_by:null,updated_at:new Date().toISOString()})});
    leads.forEach(l=>{if(ids.includes(l.id)){l.deleted_at=null;l.deleted_by=null;}});
    logAct("lead_restore","restore: "+ids.length+" leads");recycleSel.clear();renderAll();
   }catch(e){alert(e.message);}};
  const doPerm=async ids=>{if(!ids.length)return;
-  if(!confirm(L(ids.length+" lead(s) hamesha ke liye delete karein? Ye wapas nahi aayengi.",
-    ids.length+" लीड हमेशा के लिए हटाएँ? ये वापस नहीं आएँगी।")))return;
+  if(!confirm(L(ids.length+" lead(s) will be deleted forever. They cannot be brought back. Continue?",
+    ids.length+" लीड हमेशा के लिए हटाई जाएँगी। ये वापस नहीं आएँगी। आगे बढ़ें?")))return;
   try{await api("/rest/v1/leads?id=in.("+ids.join(",")+")",{method:"DELETE"});
    leads=leads.filter(l=>!ids.includes(l.id));
    logAct("lead_perm_delete","permanent delete: "+ids.length+" leads");recycleSel.clear();renderAll();
@@ -727,8 +727,8 @@ function renderRecycle(){
  const rr=$("#recRestore"); if(rr)rr.onclick=()=>doRestore([...recycleSel]);
  const rp=$("#recPerm"); if(rp)rp.onclick=()=>doPerm([...recycleSel]);
  const re=$("#recEmpty"); if(re)re.onclick=async()=>{
-  if(!confirm(L("Poora Recycle Bin khali karein? "+del.length+" lead(s) hamesha ke liye hat jayengi.",
-    "पूरा Recycle Bin खाली करें? "+del.length+" लीड हमेशा के लिए हट जाएँगी।")))return;
+  if(!confirm(L("Empty the whole Recycle Bin? "+del.length+" lead(s) will be deleted forever.",
+    "पूरा रीसायकल बिन खाली करें? "+del.length+" लीड हमेशा के लिए हट जाएँगी।")))return;
   try{await api("/rest/v1/leads?deleted_at=not.is.null",{method:"DELETE"});
    leads=leads.filter(l=>!l.deleted_at);
    logAct("recycle_empty","bin emptied: "+del.length+" leads");recycleSel.clear();renderAll();
@@ -806,8 +806,8 @@ async function leadDetail(id){
  document.querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{visitKind=b.dataset.vk;document.querySelectorAll("[data-vk]").forEach(x=>x.classList.toggle("sel",x===b));});
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
  const dl=$("#delLead"); if(dl)dl.onclick=async()=>{
-  if(!confirm(L("Delete lead '"+l.name+"'? Ye Recycle Bin me jayegi, wahan se restore ho sakti hai.",
-    "लीड '"+l.name+"' हटाएँ? ये Recycle Bin में जाएगी, वहाँ से restore हो सकती है।")))return;
+  if(!confirm(L("Delete lead '"+l.name+"'? It will go to the Recycle Bin and can be restored from there.",
+    "लीड '"+l.name+"' हटाएँ? ये रीसायकल बिन में जाएगी और वहाँ से वापस लाई जा सकती है।")))return;
   try{const now=new Date().toISOString();
    await api("/rest/v1/leads?id=eq."+l.id,{method:"PATCH",body:JSON.stringify({deleted_at:now,deleted_by:me.username,updated_at:now})});
    l.deleted_at=now;l.deleted_by=me.username;logAct("lead_delete","",l);closeModal();renderAll();
@@ -1257,13 +1257,13 @@ function renderTeam(){
   document.querySelectorAll("[data-photodel]").forEach(b=>b.onclick=async()=>{try{await setUserPhoto(b.dataset.photodel,null);renderAll();}catch(e){alert(e.message);}});
   document.querySelectorAll("[data-acct]").forEach(b=>b.onclick=async()=>{
    const u=b.dataset.u,act=b.dataset.acct;
-   const msgs={pause:["Pause (hold) account of "," का अकाउंट रोकें (hold)? Login ruk jayega, ON karne par phir chalega."],
-    close:["Close account of "," का अकाउंट बंद करें? Login band ho jayega."],
+   const msgs={pause:["Pause (hold) account of "," का अकाउंट रोकें? लॉगिन रुक जाएगा, चालू करने पर फिर चलेगा।"],
+    close:["Close account of "," का अकाउंट बंद करें? लॉगिन बंद हो जाएगा।"],
     activate:["Turn ON account of "," का अकाउंट चालू (ON) करें?"],
-    unlock:["Unlock "," का लॉक खोलें? Login slots free ho jayenge."],
+    unlock:["Unlock "," का लॉक खोलें? लॉगिन की जगह खाली हो जाएगी।"],
     force_password:["Force new password for "," को अगले login पर नया password banana padega. Karein?"],
-    reset_account:["Reset account of "," का अकाउंट रीसेट करें? Har jagah logout + agle login par naya password."],
-    logout_all:["Logout everywhere: "," को हर जगह (web + phone) से logout karein?"]};
+    reset_account:["Reset account of "," का अकाउंट रीसेट करें? हर जगह से लॉग आउट होगा और अगले लॉगिन पर नया पासवर्ड बनाना होगा।"],
+    logout_all:["Logout everywhere: "," को हर जगह (वेब + फ़ोन) से लॉग आउट करें?"]};
    const m=msgs[act]||[act+" ","?"];
    if(!confirm(L(m[0]+u.toUpperCase()+"?",u.toUpperCase()+m[1])))return;
    try{await api("/rest/v1/rpc/admin_account_control",{method:"POST",body:JSON.stringify({p_username:u,p_action:act})});
