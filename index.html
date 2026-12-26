@@ -136,7 +136,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 @media(max-width:860px){#sideToggle{display:none}}
 .themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#14b8a6;color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}
 #hambBtn{display:none}
-#drawerWrap{position:fixed;inset:0;z-index:44;pointer-events:none}
+.verLab{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;line-height:1.1;margin-top:2px;font-family:inherit}.brandCol{display:flex;flex-direction:column;align-items:flex-start}aside.collapsed .verLab{display:none}.badge.revisit{background:#7c3aed;color:#fff}.visitKind{display:flex;gap:8px;margin:6px 0}.visitKind button{flex:1;min-height:44px}.visitKind button.sel{outline:3px solid var(--accent);font-weight:800}#drawerWrap{position:fixed;inset:0;z-index:44;pointer-events:none}
 #drawerBack{position:absolute;inset:0;background:rgba(4,8,18,.62);opacity:0;transition:opacity .25s}
 #drawer{position:absolute;top:0;left:0;bottom:0;width:min(86vw,340px);background:var(--side);border-right:2px solid rgba(45,212,191,.55);box-shadow:8px 0 34px rgba(20,184,166,.30),8px 0 30px rgba(0,0,0,.45);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}
 #drawerWrap.open{pointer-events:auto}
@@ -165,7 +165,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 #hambBtn span{display:block;width:26px;height:3px;border-radius:2px;background:var(--text)}
 }
 </style></head><body>
-<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
@@ -182,7 +182,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><span class="tagline" id="taglineM"></span><button id="attBtnM" class="attTop hide" title="Attendance">🕐<span class="dot"></span></button></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><span class="tagline" id="taglineM"></span><button id="attBtnM" class="attTop hide" title="Attendance">🕐<span class="dot"></span></button></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -213,6 +213,13 @@ const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क 
 const stageLab=s=>STAGE[s]?L(STAGE[s][0],STAGE[s][1]):s;
 const PRI={hot:["Hot","हॉट"],warm:["Warm","वार्म"],cold:["Cold","कोल्ड"]};
 const priLab=s=>PRI[s]?L(PRI[s][0],PRI[s][1]):s;
+/* v1.7 re-visit: first visit = Site Visit, again = Re-visit */
+const revisitLab=()=>L("Re-visit","री-विज़िट");
+function leadDoneVisits(l){const a=activities.filter(x=>x.lead_id===l.id&&(x.stage==="visit_done"||x.outcome==="Site visit done")).length;return Math.max(l.visit_count||0,a);}
+function leadRevisits(l){const a=activities.filter(x=>x.lead_id===l.id&&x.visit_kind==="revisit"&&(x.stage==="visit_done"||x.outcome==="Site visit done")).length;return Math.max(l.revisit_count||0,a);}
+function isRevisit(l){return l.visit_kind==="revisit"||leadRevisits(l)>0;}
+function revisitBadge(l){return isRevisit(l)?` <span class="badge revisit">🔁 ${revisitLab()}</span>`:"";}
+function defaultVisitKind(l){return (leadDoneVisits(l)>0||["visit_done","negotiation","booked"].includes(l.stage))?"revisit":(l.visit_kind||"site");}
 /* v1.7 avatar + priority buttons */
 const AV_COLORS=["#0f7a6d","#2f7df6","#8b5cf6","#e2607a","#d99a3d","#0891b2","#65a30d","#db2777"];
 function avatarHtml(u,cls){
@@ -405,7 +412,7 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button>
@@ -439,7 +446,7 @@ function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove(
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
- let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row"><button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>
  <button id="drawerAtt" class="attTop" style="width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;font-size:19px" title="${t("attendance")}">🕐</button>
@@ -464,7 +471,7 @@ function renderDrawer(){
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -498,7 +505,7 @@ function renderAll(){applyStatic();
    compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,callers:renderCallers,team:renderTeam,attendance:renderAttendance,incentive:renderIncentive}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
- <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
+ <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>${revisitBadge(l)}
  <div class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${nameAv(l.assigned_username,"avSm")}</div>
  <div class="leadActions"><a class="btn" data-stop="call" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" data-stop="whatsapp" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
@@ -531,9 +538,10 @@ function renderDash(){
  const upcoming=L.filter(l=>l.next_followup&&new Date(l.next_followup).getTime()>endToday&&open(l)).length;
  const hot=L.filter(l=>l.priority==="hot").length, warm=L.filter(l=>l.priority==="warm").length, cold=L.filter(l=>l.priority==="cold").length;
  const visits=cnt(["visit_scheduled","visit_done"]), booked=cnt("booked");
+ const revisits=L.reduce((s2,l)=>s2+leadRevisits(l),0), revisitSched=L.filter(l=>l.visit_kind==="revisit"&&l.stage==="visit_scheduled").length;
  const big=[[total,t("leads"),"leads",LL("+","+")+cnt("new")+" "+stageLab("new"),"blue"],
   [hot,"🔥 "+priLab("hot"),"hot",pct(hot)+"% "+LL("of all leads","सभी लीड्स का"),"red"],
-  [visits,t("visits"),"visits",cnt("visit_done")+" "+LL("done","हो गईं")+" · "+cnt("visit_scheduled")+" "+LL("scheduled","तय"),"amber"],
+  [visits,t("visits"),"visits",cnt("visit_done")+" "+LL("done","हो गईं")+" · "+cnt("visit_scheduled")+" "+LL("scheduled","तय")+" · 🔁 "+revisits+" "+revisitLab(),"amber"],
   [booked,t("bookings"),"bookings",pct(booked)+"% "+LL("conversion","कन्वर्ज़न"),""]];
  const funnel=[[LL("Lead","लीड"),total,"#2f7df6"],[stageLab("qualified"),cnt(["qualified","visit_scheduled","visit_done","negotiation","booked"]),"#14b8a6"],
   [LL("Site Visit","साइट विज़िट"),cnt(["visit_scheduled","visit_done","negotiation","booked"]),"#f5b84c"],[stageLab("negotiation"),cnt(["negotiation","booked"]),"#e06c9f"],
@@ -550,9 +558,11 @@ function renderDash(){
   return {username:x.username,name:x.display_name||x.username.toUpperCase(),role:x.role,leads:mine.length,
    hot:mine.filter(l=>l.priority==="hot").length,
    vis:mine.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length,
+   rv:mine.reduce((s2,l)=>s2+leadRevisits(l),0),
    bk:mine.filter(l=>l.stage==="booked").length};}).filter(x=>x.leads||x.role!=="user");
  const small=[[cnt("new"),stageLab("new"),"new"],[cnt("qualified"),stageLab("qualified"),"qualified"],
   [cnt("negotiation"),stageLab("negotiation"),"negotiation"],[booked,LL("Won","जीती हुई"),"won"],
+  [revisits,"🔁 "+revisitLab(),"revisits"],
   [todayFu,LL("Today follow-ups","आज के फॉलो-अप"),"todayFu"],[overdue,LL("Overdue follow-ups","बकाया फॉलो-अप"),"overdue"],
   [projects.length,LL("Available projects","उपलब्ध प्रोजेक्ट्स"),"projects"]];
  const emps=["all",...profiles.map(x=>x.username)];
@@ -599,6 +609,7 @@ function renderDash(){
    <div class="ts"><span>${t("leads")}</span><b>${x.leads}</b></div>
    <div class="ts"><span>🔥 ${priLab("hot")}</span><b>${x.hot}</b></div>
    <div class="ts"><span>${t("visits")}</span><b>${x.vis}</b></div>
+   <div class="ts"><span>🔁 ${revisitLab()}</span><b>${x.rv}</b></div>
    <div class="ts"><span>${t("bookings")}</span><b>${x.bk}</b></div></div>`).join("")}</div></div>
  <div class="kpis">${small.map(([v,s,a])=>`<button type="button" class="kpiCard" data-kpi="${a}" title="${s}"><div class="kpi">${v}</div><div class="muted">${s} ›</div></button>`).join("")}</div>
  <div class="card"><h3>${t("follow")} — ${LL("due","बकाया")}</h3>${dueLeads().slice(0,10).map(leadRow).join("")||`<p class="muted">${LL("No follow-ups due 🎉","कोई बकाया फॉलो-अप नहीं है 🎉")}</p>`}</div>`;
@@ -610,7 +621,7 @@ function renderDash(){
  $("#dProj").onchange=e=>{dashF.proj=e.target.value;renderDash();};
  document.querySelectorAll("[data-kpi]").forEach(b=>b.onclick=()=>{const a=b.dataset.kpi;
   if(a==="projects")return goTab("projects");
-  if(a==="visits")return goTab("visits");
+  if(a==="visits"||a==="revisits")return goTab("visits");
   if(a==="bookings")return goTab("bookings");
   if(a==="todayFu"||a==="overdue"||a==="upcoming"){followMode=a==="todayFu"?"today":a;return goTab("follow");}
   leadQ="";leadPri=a==="hot"?"hot":"";
@@ -682,7 +693,7 @@ async function leadDetail(id){
  const l=leads.find(x=>x.id===id),d=l.data||{}; if(l)logAct("lead_open","",l);
  const acts=activities.filter(a=>a.lead_id===id);
  const matches=matchProjects(d).slice(0,6);
- modal(`<h3>${esc(l.name)} <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span></h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${nameAv(l.assigned_username,"avSm")}</p>
+ modal(`<h3>${esc(l.name)} <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span>${revisitBadge(l)}</h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${nameAv(l.assigned_username,"avSm")}</p>
  <div class="row"><a class="btn" id="ldCall" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" id="ldWa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
  <a class="btn ghost" id="ldSms" href="sms:${digits(l.phone)}">${t("sms")}</a>
@@ -694,6 +705,8 @@ async function leadDetail(id){
  <label>${t("disc")}</label><textarea id="disc" rows="2"></textarea>
  <label>${t("feed")}</label><textarea id="feed" rows="2"></textarea>
  <label>${t("status")}</label><select id="st">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","booked","lost"].map(s=>`<option value="${s}" ${s===l.stage?"selected":""}>${stageLab(s)}</option>`).join("")}</select>
+ <label>${L("Visit type","विज़िट का प्रकार")}</label><div class="visitKind" id="visitKind"><button type="button" class="ghost ${defaultVisitKind(l)==="site"?"sel":""}" data-vk="site">📍 ${L("Site Visit (first)","साइट विज़िट (पहली)")}</button><button type="button" class="ghost ${defaultVisitKind(l)==="revisit"?"sel":""}" data-vk="revisit">🔁 ${L("Re-visit (again)","री-विज़िट (दोबारा)")}</button></div>
+ <p class="muted" style="margin:2px 0 8px">${L("Visits done","हो चुकी विज़िट")}: ${leadDoneVisits(l)} · 🔁 ${revisitLab()}: ${leadRevisits(l)}${leadDoneVisits(l)>0?L(" — a new visit will be a re-visit."," — नई विज़िट री-विज़िट होगी।"):""}</p>
  <label>${t("next")}</label><input id="nf" type="datetime-local" value="${esc((l.next_followup||"").slice(0,16))}">
  ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${profiles.map(x=>x.username).map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
  <p class="err" id="le"></p><div class="row"><button id="saveAct" ${readOnly()?"disabled":""}>${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>
@@ -703,28 +716,38 @@ async function leadDetail(id){
   return `<div class="card lead suitable" data-proj="${p.id}"><span class="badge">${s}%</span> <b>${esc(pd.name)}</b> · ${esc(pd.location||pd.city||p.zone)} · ${esc(cfg)}${type} · ${esc(pd.price||"")} · ${esc(pd.carpetSqft||"")} sq.ft. · ${esc(pd.possession||"")}</div>`;}).join("")||'<p class="muted">—</p>'}
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
  document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));bindPriBtns(document);
+ let visitKind=defaultVisitKind(l);
+ document.querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{visitKind=b.dataset.vk;document.querySelectorAll("[data-vk]").forEach(x=>x.classList.toggle("sel",x===b));});
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
  $("#copyLead").onclick=e=>copyText(`${l.name}\n${l.phone}\n${d.locationPref||""} · ${rupee(d.budget||"")} · ${d.source||""}`,e.target);
  const lc=$("#ldCall"); if(lc)lc.onclick=()=>logAct("call_click","",l);
  const lw=$("#ldWa"); if(lw)lw.onclick=()=>logAct("whatsapp","",l);
  const ls2=$("#ldSms"); if(ls2)ls2.onclick=()=>logAct("sms","",l);
  $("#saveAct").onclick=async()=>{if(readOnly())return;try{
-  const [act]=await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome:$("#oc").value,discussion:$("#disc").value,feedback:$("#feed").value,stage:$("#st").value,next_followup:$("#nf").value})});
+  const newStage=$("#st").value,outcome=$("#oc").value;
+  const visitRelated=["visit_scheduled","visit_done"].includes(newStage)||["Site visit fixed","Site visit done"].includes(outcome);
+  const doneNow=(newStage==="visit_done"&&l.stage!=="visit_done")||(outcome==="Site visit done"&&l.stage==="visit_done");
+  const vk=visitRelated?visitKind:(l.visit_kind||"site");
+  const newVisitCount=leadDoneVisits(l)+(doneNow?1:0),newRevisitCount=leadRevisits(l)+((doneNow&&vk==="revisit")?1:0);
+  const [act]=await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome,discussion:$("#disc").value,feedback:$("#feed").value,stage:newStage,next_followup:$("#nf").value,visit_kind:visitRelated?vk:null})});
   activities.unshift(act);
-  const upd={stage:$("#st").value,next_followup:$("#nf").value,updated_at:new Date().toISOString()};
+  const upd={stage:newStage,next_followup:$("#nf").value,updated_at:new Date().toISOString()};
+  if(visitRelated)upd.visit_kind=vk;
+  if(doneNow){upd.visit_count=newVisitCount;upd.revisit_count=newRevisitCount;upd.visit_kind=vk;}
   const asg=$("#asg"); if(asg)upd.assigned_username=asg.value;
   const [row]=await api("/rest/v1/leads?id=eq."+id,{method:"PATCH",body:JSON.stringify(upd)});
   const oldStage=l.stage,oldAsg=l.assigned_username;
   Object.assign(l,row);
   logAct("call_outcome",$("#oc").value,l);
   if($("#disc").value||$("#feed").value)logAct("note",($("#disc").value+" "+$("#feed").value).trim().slice(0,200),l);
-  if(upd.stage!==oldStage)logAct(upd.stage==="visit_scheduled"?"visit_schedule":upd.stage==="visit_done"?"visit_done":upd.stage==="booked"?"booking":"status",oldStage+" → "+upd.stage,l);
+  if(upd.stage!==oldStage)logAct(upd.stage==="visit_scheduled"?(vk==="revisit"?"revisit_schedule":"visit_schedule"):upd.stage==="visit_done"?(vk==="revisit"?"revisit_done":"visit_done"):upd.stage==="booked"?"booking":"status",(vk==="revisit"&&visitRelated?"🔁 Re-visit: ":"")+oldStage+" → "+upd.stage,l);
   if(asg&&asg.value!==oldAsg)logAct("assign",oldAsg+" → "+asg.value,l);
   closeModal();renderAll();}catch(e){$("#le").textContent=e.message;}};}
 function renderStageList(stages,title){
  const list=visLeads().filter(l=>stages.includes(l.stage));
  const empty=stages.includes("booked")?L("No bookings yet. When a lead is booked, it will appear here.","अभी कोई बुकिंग नहीं है। जब कोई लीड बुक होगी, वह यहाँ दिखेगी।"):L("Nothing here yet.","यहाँ अभी कुछ नहीं है।");
- $("#main").innerHTML=`<h2>${title}</h2><p class="muted">${list.length}</p>`+
+ const rv=list.filter(isRevisit).length;
+ $("#main").innerHTML=`<h2>${title}</h2><p class="muted">${list.length}${stages.includes("visit_scheduled")?` · 📍 ${L("Site Visit","साइट विज़िट")} ${list.length-rv} · 🔁 ${revisitLab()} ${rv}`:""}</p>`+
   (list.map(leadRow).join("")||`<div class="card">${empty}</div>`);
  bindLeadRows($("#main"));}
 function renderBookings(){
@@ -949,21 +972,25 @@ function barList(entries,total){
 function groupCount(list,keyFn){const m={};list.forEach(x=>{const k=keyFn(x)||"—";m[k]=(m[k]||0)+1;});
  return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
 function renderReports(){
- const LV=visLeads();let body="";
+ const LV=visLeads();
+ const rvDone=LV.reduce((s2,l)=>s2+leadRevisits(l),0),rvSched=LV.filter(l=>l.visit_kind==="revisit"&&l.stage==="visit_scheduled").length,
+  visDone=LV.reduce((s2,l)=>s2+leadDoneVisits(l),0);
+ let body=`<div class="card"><h3 style="margin-top:0">📍 ${t("visits")} / 🔁 ${revisitLab()}</h3><p class="muted" style="margin:0">${L("Site visits done","हो चुकी साइट विज़िट")}: <b>${visDone}</b> · 🔁 ${revisitLab()} ${L("done","हो गईं")}: <b>${rvDone}</b> · 🔁 ${revisitLab()} ${L("scheduled","तय")}: <b>${rvSched}</b></p></div>`;
  const tabs=[["source",t("bySource")],["project",t("byProject")],["executive",t("byExec")],["lost",t("lost")]];
- if(reportKind==="source")body=`<div class="card"><h3>${t("bySource")}</h3>${barList(groupCount(LV,l=>(l.data||{}).source),LV.length)}</div>`;
- else if(reportKind==="project")body=`<div class="card"><h3>${t("byProject")}</h3>${barList(groupCount(LV,l=>(l.data||{}).propertyInterest||(l.data||{}).locationPref),LV.length)}</div>`;
+ if(reportKind==="source")body+=`<div class="card"><h3>${t("bySource")}</h3>${barList(groupCount(LV,l=>(l.data||{}).source),LV.length)}</div>`;
+ else if(reportKind==="project")body+=`<div class="card"><h3>${t("byProject")}</h3>${barList(groupCount(LV,l=>(l.data||{}).propertyInterest||(l.data||{}).locationPref),LV.length)}</div>`;
  else if(reportKind==="lost"){const lost=LV.filter(l=>l.stage==="lost");
-  body=`<div class="card"><h3>${t("lost")} (${lost.length})</h3>${barList(groupCount(lost,l=>(l.data||{}).lostReason||L("Not recorded","लिखा नहीं है")),lost.length)}</div>`;}
+  body+=`<div class="card"><h3>${t("lost")} (${lost.length})</h3>${barList(groupCount(lost,l=>(l.data||{}).lostReason||L("Not recorded","लिखा नहीं है")),lost.length)}</div>`;}
  else{ // executive KPI
   const users=profiles.map(x=>x.username);
-  body=`<div class="card" style="overflow:auto"><h3>${t("byExec")} — ${L("Team KPI","टीम KPI")}</h3><table>
-  <tr><th>${L("Executive","एग्ज़ीक्यूटिव")}</th><th>${L("Assigned","दिए गए")}</th><th>${L("Calls","कॉल")}</th><th>${L("Visits","साइट विज़िट")}</th><th>${t("bookings")}</th><th>${L("Conversion","कन्वर्ज़न")}</th></tr>
+  body+=`<div class="card" style="overflow:auto"><h3>${t("byExec")} — ${L("Team KPI","टीम KPI")}</h3><table>
+  <tr><th>${L("Executive","एग्ज़ीक्यूटिव")}</th><th>${L("Assigned","दिए गए")}</th><th>${L("Calls","कॉल")}</th><th>${L("Visits","साइट विज़िट")}</th><th>🔁 ${revisitLab()}</th><th>${t("bookings")}</th><th>${L("Conversion","कन्वर्ज़न")}</th></tr>
   ${users.map(u=>{const ul=LV.filter(l=>l.assigned_username===u);
    const calls=activities.filter(a=>a.username===u).length;
    const visits=ul.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length;
+   const rv=ul.reduce((s2,l)=>s2+leadRevisits(l),0);
    const bk=ul.filter(l=>l.stage==="booked").length;
-   return `<tr><td>${nameAv(u,"avSm")}</td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
+   return `<tr><td>${nameAv(u,"avSm")}</td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${rv}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
   </table></div>
   <div class="card"><h3>${L("Stage-wise","स्थिति के अनुसार")}</h3>${barList(groupCount(LV,l=>l.stage),LV.length)}</div>`;}
  $("#main").innerHTML=`<h2>${t("reports")}</h2><div class="row" style="margin-bottom:12px">`+
@@ -989,7 +1016,7 @@ function renderTagging(){
   taggings.unshift(row);logAct("tagging",$("#tgDev").value+" · "+$("#tgProj").value,leads.find(x=>x.id===row.lead_id),$("#tgProj").value);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
 
 let alogF={user:"all",period:"mtd",from:"",to:"",type:"all",q:""}, alogRows=[];
-const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"],priority:["Priority changed","प्राथमिकता बदली"]};
+const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],revisit_schedule:["Re-visit scheduled","री-विज़िट तय"],revisit_done:["Re-visit done","री-विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"],priority:["Priority changed","प्राथमिकता बदली"]};
 const alogLab=k=>ALOG_TYPES[k]?L(ALOG_TYPES[k][0],ALOG_TYPES[k][1]):k;
 function alogRange(){const now=new Date(),iso=d=>d.toISOString();
  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1571,7 +1598,7 @@ async function openCallerPage(token){
  $("#login").classList.add("hide");$("#app").classList.add("hide");
  const page=$("#callerPage");page.classList.remove("hide");
  page.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:16px">
-  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div>
+  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div>
   <div id="callerBody"><p class="muted" style="text-align:center">${L("Loading your calling list…","आपकी calling list आ रही है…")}</p></div></div>`;
  try{
   const j=await api("/rest/v1/rpc/caller_get_leads",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({p_token:callerToken})});
