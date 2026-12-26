@@ -45,10 +45,41 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:var(--surface2);color:var(--t
 #login{max-width:400px;margin:8vh auto;padding:16px}#login img{width:100%;background:#fff;border-radius:10px;padding:6px}
 .err{color:#ff8f8f;font-size:14px;min-height:18px}.hide{display:none!important}
 .lead{cursor:pointer}.lead:hover{outline:2px solid var(--accent2)}
-#attBtn{position:fixed;left:14px;bottom:22px;z-index:35;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;background:var(--side);color:var(--text);border:2px solid rgba(45,212,191,.65);box-shadow:0 4px 14px rgba(0,0,0,.40)}
-#attBtn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#94a3b8;margin-right:6px}
-#attBtn.in .dot{background:#22c55e}#attBtn.brk .dot{background:#f59e0b}#attBtn.out .dot{background:#64748b}
-@media(max-width:860px){#attBtn{bottom:76px;left:10px;padding:8px 12px}}
+.attTop{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;background:var(--side);color:var(--text);border:2px solid rgba(45,212,191,.65);white-space:nowrap}
+.attTop .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#94a3b8}
+.attTop.in .dot{background:#22c55e}.attTop.brk .dot{background:#f59e0b}.attTop.out .dot{background:#64748b}
+#attBtnM{display:none}
+@media(max-width:860px){.brandRow{padding-right:62px}#attBtnM{display:inline-flex;width:44px;height:44px;min-width:44px;border-radius:50%;padding:0;justify-content:center;font-size:19px;margin-left:auto;position:relative}
+#attBtnM .dot{position:absolute;top:2px;right:2px;width:11px;height:11px;border:2px solid var(--bg)}}
+.dashHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dashHead h2{margin:0;font-size:24px}
+.periodPills{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.periodPills button{padding:7px 14px;font-size:13px;background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.periodPills button.on{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.dashFilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.dashFilters select,.dashFilters input{width:auto;padding:7px 10px;font-size:13px}
+.bigKpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.bigKpi{color:var(--text);font:inherit;background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:18px;text-align:left;cursor:pointer;width:100%}
+.bigKpi:hover{outline:2px solid var(--accent2)}.bigKpi:active{transform:scale(.98)}
+.bigKpi .num{font-size:42px;font-weight:800;line-height:1.05}
+.bigKpi .lab{color:var(--muted);font-weight:700;margin-top:4px}
+.chip{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#123c35;color:#2ecc9a}
+.chip.red{background:#4a1d22;color:#ff8f8f}.chip.amber{background:#4a3a14;color:#ffcf7d}.chip.blue{background:#1c3a6e;color:#9cc4ff}
+.dashGrid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+.fBar{height:26px;border-radius:8px;min-width:34px;display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:800;font-size:13px;transition:width .4s}
+.fuRow{display:flex;align-items:center;gap:10px;margin:9px 0;cursor:pointer;background:none;color:var(--text);width:100%;text-align:left;padding:4px 2px;font:inherit}
+.fuRow .bar{height:20px}.fuRow b{min-width:34px;text-align:right;font-size:17px}
+.hwcBar{display:flex;height:30px;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.hwcBar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;min-width:0;overflow:hidden;white-space:nowrap}
+.donutSm{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donutSm .donutHole{width:68px;height:68px}
+.teamStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.teamCard{background:var(--input);border:1px solid var(--border2);border-radius:14px;padding:12px}
+.teamCard .tn{font-weight:800;font-size:15px;margin-bottom:6px}
+.teamCard .ts{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:3px 0}
+.teamCard .ts b{color:var(--text)}
+@media(max-width:860px){.bigKpis{grid-template-columns:repeat(2,1fr)}.bigKpi .num{font-size:34px}.dashGrid{grid-template-columns:1fr}
+.periodPills{margin-left:0}.periodPills button{padding:7px 11px}}
 #calcFab{position:fixed;right:16px;bottom:22px;left:auto;top:auto;z-index:35;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,var(--calc1),var(--calc2));color:#ffffff;border:2px solid var(--accent);box-shadow:0 6px 16px rgba(20,184,166,.40),0 3px 8px rgba(0,0,0,.45);font-size:11px;font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.15;padding:0}
 .calcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .calcTile{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:14px;padding:16px;text-align:left}
@@ -125,7 +156,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.5</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.6</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -134,25 +165,25 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><span class="tagline" id="taglineM"></span></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><span class="tagline" id="taglineM"></span><button id="attBtnM" class="attTop hide" title="Attendance">🕐<span class="dot"></span></button></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
 <div><label id="whoLab">Logged in</label><span class="pill" id="who"></span></div>
 <button class="ghost" id="installBtn" style="display:none">📲 <span id="installLab">App Install</span></button>
+<button id="attBtn" class="attTop hide"><span class="dot"></span><span id="attBtnLab">Attendance</span></button>
 <button class="ghost" id="logoutBtn">Log out</button>
 </div></div>
 <main id="main"></main>
 </div></div>
 <nav id="bottomNav"></nav>
-<button id="attBtn" class="hide"><span class="dot"></span><span id="attBtnLab">Attendance</span></button>
 <div id="drawerWrap"><div id="drawerBack"></div><nav id="drawer" aria-label="Menu"></nav></div>
 <button id="calcFab" title="Calculators">🧮<br><span id="calcFabLab">Calc</span></button>
 </div>
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.5";
+const CRM_VERSION="PU CRM v1.6";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -256,7 +287,7 @@ $("#drawerBack").onclick=closeDrawer;
   fab.style.left=x+"px";fab.style.top=y+"px";fab.style.right="auto";fab.style.bottom="auto";};
  try{localStorage.removeItem("pu_calc_pos");/* ek-baar reset: purani left wali saved position hatao, default top-right aayega */
   const pos=JSON.parse(localStorage.getItem("pu_calc_pos_v2")||"null");
-  if(pos&&isFinite(pos.x)&&isFinite(pos.y)){fab.style.left=pos.x+"px";fab.style.top=pos.y+"px";fab.style.right="auto";fab.style.bottom="auto";requestAnimationFrame(clamp);}}catch(e){}
+  if(pos&&isFinite(pos.x)&&isFinite(pos.y)&&!(pos.x<110&&pos.y<110)){fab.style.left=pos.x+"px";fab.style.top=pos.y+"px";fab.style.right="auto";fab.style.bottom="auto";requestAnimationFrame(clamp);}}catch(e){}
  fab.addEventListener("pointerdown",e=>{const r=fab.getBoundingClientRect();
   drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};moved=false;
   fab.setPointerCapture(e.pointerId);fab.style.cursor="grabbing";});
@@ -338,7 +369,9 @@ function renderDrawer(){
  const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
  let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${esc(me.display_name)} · ${roleLabel} · ${esc(me.username)}</div>
- <button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>`;
+ <div class="row"><button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>
+ <button id="drawerAtt" class="attTop" style="width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;font-size:19px" title="${t("attendance")}">🕐</button>
+ <span class="muted" style="font-size:13px;font-weight:700">${t("attendance")}</span></div>`;
  let last="";
  menuItems().forEach(([g,k])=>{if(g!==last){h+=`<h5>${groups[g]}</h5>`;last=g;}
   const active=(tab===k)||(tab==="reports"&&reportKind===k.replace("by","").toLowerCase());
@@ -350,6 +383,7 @@ function renderDrawer(){
  $("#drawer").innerHTML=h;
  $("#drawerX").onclick=closeDrawer;
  $("#drawerNewLead").onclick=()=>{closeDrawer();if(readOnly())return alert(t("readOnly"));addLeadForm();};
+ const dat=$("#drawerAtt"); if(dat)dat.onclick=()=>{closeDrawer();if(readOnly())return alert(t("readOnly"));attPopup();};
  $("#drawerLangEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
  $("#drawerLangHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
  const dva=$("#drawerViewAs"); if(dva)dva.onchange=()=>{viewAsUser=dva.value||null;renderAll();};
@@ -409,52 +443,101 @@ function dashLeads(){
  return L;}
 function renderDash(){
  const L=dashLeads(), total=L.length||0, pct=v=>total?Math.round(v/total*100):0;
- const todayStr=new Date().toDateString();
+ const now=new Date(), todayStr=now.toDateString(), endToday=new Date(todayStr).getTime()+864e5-1;
  const cnt=s=>L.filter(l=>Array.isArray(s)?s.includes(l.stage):l.stage===s).length;
- const todayFu=L.filter(l=>l.next_followup&&new Date(l.next_followup).toDateString()===todayStr).length;
- const overdue=L.filter(l=>l.next_followup&&new Date(l.next_followup)<new Date()&&new Date(l.next_followup).toDateString()!==todayStr&&!["booked","lost"].includes(l.stage)).length;
- const kpis=[[total,t("leads"),"","leads"],[cnt("new"),stageLab("new"),1,"new"],[cnt("qualified"),stageLab("qualified"),1,"qualified"],
-  [L.filter(l=>l.priority==="hot").length,priLab("hot"),1,"hot"],[todayFu,LL("Today follow-ups","आज के फॉलो-अप"),1,"todayFu"],[overdue,LL("Overdue follow-ups","बकाया फॉलो-अप"),1,"overdue"],
-  [cnt(["visit_scheduled","visit_done"]),t("visits"),1,"visits"],[cnt("negotiation"),stageLab("negotiation"),1,"negotiation"],
-  [cnt("booked"),t("bookings"),1,"bookings"],[cnt("booked"),LL("Won","जीती हुई"),1,"won"],[projects.length,LL("Available projects","उपलब्ध प्रोजेक्ट्स"),"","projects"]];
- const funnel=[[LL("Lead","लीड"),total],[stageLab("qualified"),cnt(["qualified","visit_scheduled","visit_done","negotiation","booked"])],
-  [LL("Site Visit","साइट विज़िट"),cnt(["visit_scheduled","visit_done","negotiation","booked"])],[stageLab("negotiation"),cnt(["negotiation","booked"])],
-  [LL("Booking","बुकिंग"),cnt("booked")],[LL("Won","जीती हुई"),cnt("booked")]];
+ const open=l=>!["booked","lost"].includes(l.stage);
+ const todayFu=L.filter(l=>l.next_followup&&new Date(l.next_followup).toDateString()===todayStr&&open(l)).length;
+ const overdue=L.filter(l=>l.next_followup&&new Date(l.next_followup)<new Date(todayStr)&&open(l)).length;
+ const upcoming=L.filter(l=>l.next_followup&&new Date(l.next_followup).getTime()>endToday&&open(l)).length;
+ const hot=L.filter(l=>l.priority==="hot").length, warm=L.filter(l=>l.priority==="warm").length, cold=L.filter(l=>l.priority==="cold").length;
+ const visits=cnt(["visit_scheduled","visit_done"]), booked=cnt("booked");
+ const big=[[total,t("leads"),"leads",LL("+","+")+cnt("new")+" "+stageLab("new"),"blue"],
+  [hot,"🔥 "+priLab("hot"),"hot",pct(hot)+"% "+LL("of all leads","सभी लीड्स का"),"red"],
+  [visits,t("visits"),"visits",cnt("visit_done")+" "+LL("done","हो गईं")+" · "+cnt("visit_scheduled")+" "+LL("scheduled","तय"),"amber"],
+  [booked,t("bookings"),"bookings",pct(booked)+"% "+LL("conversion","कन्वर्ज़न"),""]];
+ const funnel=[[LL("Lead","लीड"),total,"#2f7df6"],[stageLab("qualified"),cnt(["qualified","visit_scheduled","visit_done","negotiation","booked"]),"#14b8a6"],
+  [LL("Site Visit","साइट विज़िट"),cnt(["visit_scheduled","visit_done","negotiation","booked"]),"#f5b84c"],[stageLab("negotiation"),cnt(["negotiation","booked"]),"#e06c9f"],
+  [LL("Booking","बुकिंग"),booked,"#5ac46a"]];
  const src={};L.forEach(l=>{const s=(l.data||{}).source||"—";src[s]=(src[s]||0)+1;});
  const srcE=Object.entries(src).sort((a,b)=>b[1]-a[1]);
  const colors=["#2f7df6","#14b8a6","#f5b84c","#e06c9f","#8b7cf6","#5ac46a"];
  let acc=0;const segs=srcE.map(([k,v],i)=>{const a=total?acc/total*360:0;acc+=v;const b=total?acc/total*360:0;
   return `${colors[i%colors.length]} ${a}deg ${b}deg`;}).join(",");
+ const fuMax=Math.max(overdue,todayFu,upcoming,1);
+ const fuRows=[[LL("Overdue","बकाया"),overdue,"#ef4444","overdue"],[LL("Today","आज"),todayFu,"#f59e0b","todayFu"],
+  [LL("Upcoming","आने वाले"),upcoming,"#22c55e","upcoming"]];
+ const team=profiles.filter(x=>x.active!==false).map(x=>{const mine=L.filter(l=>l.assigned_username===x.username);
+  return {name:x.display_name||x.username.toUpperCase(),role:x.role,leads:mine.length,
+   hot:mine.filter(l=>l.priority==="hot").length,
+   vis:mine.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length,
+   bk:mine.filter(l=>l.stage==="booked").length};}).filter(x=>x.leads||x.role!=="user");
+ const small=[[cnt("new"),stageLab("new"),"new"],[cnt("qualified"),stageLab("qualified"),"qualified"],
+  [cnt("negotiation"),stageLab("negotiation"),"negotiation"],[booked,LL("Won","जीती हुई"),"won"],
+  [todayFu,LL("Today follow-ups","आज के फॉलो-अप"),"todayFu"],[overdue,LL("Overdue follow-ups","बकाया फॉलो-अप"),"overdue"],
+  [projects.length,LL("Available projects","उपलब्ध प्रोजेक्ट्स"),"projects"]];
  const emps=["all",...profiles.map(x=>x.username)];
+ const pills=[["ftd","FTD"],["mtd","MTD"],["qtd","QTD"],["ytd","YTD"],["all",LL("All","सभी")],["custom",LL("Custom","अपनी तारीख़")]];
  $("#main").innerHTML=`
- <div class="card"><div class="filters">
-  <div><label>${LL("Period","अवधि")}</label><select id="dPeriod">${[["ftd",LL("FTD (For the Day)","FTD (आज का)")],["mtd",LL("MTD (Month Till Date)","MTD (महीने की 1 से आज तक)")],["qtd",LL("QTD (Quarter Till Date)","QTD (क्वार्टर शुरू से आज तक)")],["ytd",LL("YTD (Year Till Date)","YTD (साल शुरू से आज तक)")],["all",LL("All Time","पूरा समय")],["custom",LL("Custom (From–To)","अपनी तारीख़ (से–तक)")]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
-  <div><label>${LL("From","से")}</label><input type="date" id="dFrom" value="${dashF.from}"></div>
-  <div><label>${LL("To","तक")}</label><input type="date" id="dTo" value="${dashF.to}"></div>
-  <div><label>${LL("Employee","कर्मचारी")}</label><select id="dEmp">${emps.map(e=>`<option value="${e}" ${dashF.emp===e?"selected":""}>${e==="all"?LL("All employees","सभी कर्मचारी"):e.toUpperCase()}</option>`).join("")}</select></div>
-  <div><label>${LL("Project","प्रोजेक्ट")}</label><select id="dProj"><option value="all">${LL("All projects","सभी प्रोजेक्ट्स")}</option>${projects.slice(0,401).map(p=>`<option value="${esc(p.data.name)}" ${dashF.proj===p.data.name?"selected":""}>${esc(p.data.name)}</option>`).join("")}</select></div>
-  <button id="dApply">${LL("Apply","लागू करें")}</button></div>
-  <p class="muted">${dashF.period==="all"?LL("Showing leads from all time.","पूरे समय की लीड्स दिख रही हैं।"):LL("Showing leads for selected period.","चुनी हुई अवधि की लीड्स दिख रही हैं।")}</p></div>
- <div class="kpis">${kpis.map(([v,s,p,a])=>`<button type="button" class="kpiCard" data-kpi="${a}" title="${s}"><div class="kpi">${v}${p?` <span class="pct">${pct(v)}%</span>`:""}</div><div class="muted">${s} ›</div></button>`).join("")}</div>
- <div class="twoCol">
- <div class="card"><h3>${LL("Conversion funnel","कन्वर्ज़न फ़नल")}</h3><p class="muted">${LL("% = share of all leads","% = सभी लीड्स में हिस्सा")}</p>
- ${funnel.map(([s,v])=>`<div class="funnelRow"><span class="lab">${s}</span><div class="bar"><i style="width:${pct(v)}%"></i></div><span class="val"><b>${v}</b> <span style="color:#2ecc9a">${pct(v)}%</span></span></div>`).join("")}</div>
- <div class="card"><h3>${LL("Leads by source","स्रोत के अनुसार लीड्स")}</h3>
- <div class="row" style="justify-content:center;gap:22px">
- <div class="donut" style="background:conic-gradient(${segs||"var(--border) 0deg 360deg"})"><div class="donutHole"><div><div class="kpi">${total}</div><div class="muted">${LL("leads","लीड्स")}</div></div></div></div>
- <div>${srcE.map(([k,v],i)=>`<div style="margin:8px 0"><span style="color:${colors[i%colors.length]}">■</span> ${esc(k)} &nbsp;<b>${v}</b> <span class="badge">${pct(v)}%</span></div>`).join("")||'<p class="muted">—</p>'}</div>
- </div></div></div>
+ <div class="dashHead"><h2>${t("dash")}</h2>
+  <div class="periodPills">${pills.map(([v,s])=>`<button data-period="${v}" class="${dashF.period===v?"on":""}">${s}</button>`).join("")}</div></div>
+ <div class="dashFilters">
+  ${dashF.period==="custom"?`<input type="date" id="dFrom" value="${dashF.from}"><span class="muted">→</span><input type="date" id="dTo" value="${dashF.to}">`:""}
+  <select id="dEmp">${emps.map(e=>`<option value="${e}" ${dashF.emp===e?"selected":""}>${e==="all"?LL("All employees","सभी कर्मचारी"):e.toUpperCase()}</option>`).join("")}</select>
+  <select id="dProj"><option value="all">${LL("All projects","सभी प्रोजेक्ट्स")}</option>${projects.slice(0,401).map(p=>`<option value="${esc(p.data.name)}" ${dashF.proj===p.data.name?"selected":""}>${esc(p.data.name)}</option>`).join("")}</select>
+  <span class="muted">${dashF.period==="all"?LL("Showing leads from all time.","पूरे समय की लीड्स दिख रही हैं।"):LL("Showing leads for selected period.","चुनी हुई अवधि की लीड्स दिख रही हैं।")}</span></div>
+ <div class="bigKpis">${big.map(([v,s,a,chip,cc])=>`<button type="button" class="bigKpi" data-kpi="${a}" title="${s}">
+  <div class="num">${v}</div><div class="lab">${s} ›</div><span class="chip ${cc}">${chip}</span></button>`).join("")}</div>
+ <div class="dashGrid">
+ <div class="card"><h3 style="margin-top:0">${LL("Conversion funnel","कन्वर्ज़न फ़नल")}</h3>
+  <p class="muted">% = ${LL("share of all leads","सभी लीड्स में हिस्सा")}</p>
+  ${funnel.map(([s,v,c])=>`<div class="funnelRow"><span class="lab">${s}</span>
+   <div style="flex:1"><div class="fBar" style="width:${Math.max(pct(v),7)}%;background:linear-gradient(90deg,${c},${c}bb)">${v}</div></div>
+   <span class="val"><b style="color:${c}">${pct(v)}%</b></span></div>`).join("")}
+  <h3>${t("follow")}</h3>
+  ${fuRows.map(([s,v,c,a])=>`<button type="button" class="fuRow" data-kpi="${a}">
+   <span style="width:92px">● <span style="color:${c}">${s}</span></span>
+   <span class="bar"><i style="width:${Math.round(v/fuMax*100)}%;background:${c}"></i></span><b>${v}</b></button>`).join("")}
+ </div>
+ <div>
+  <div class="card"><h3 style="margin-top:0">🔥 ${LL("Hot / Warm / Cold","हॉट / वार्म / कोल्ड")}</h3>
+   <div class="hwcBar">
+    <div style="width:${pct(hot)}%;background:#ef4444">${hot?"🔥 "+hot:""}</div>
+    <div style="width:${pct(warm)}%;background:#f59e0b">${warm?"🌤️ "+warm:""}</div>
+    <div style="width:${pct(cold)}%;background:#38bdf8">${cold?"❄️ "+cold:""}</div>
+   </div>
+   <div class="row muted" style="justify-content:space-between">
+    <span>🔥 ${priLab("hot")} ${pct(hot)}%</span><span>🌤️ ${priLab("warm")} ${pct(warm)}%</span><span>❄️ ${priLab("cold")} ${pct(cold)}%</span></div></div>
+  <div class="card"><h3 style="margin-top:0;font-size:15px">${LL("Leads by source","स्रोत के अनुसार लीड्स")}</h3>
+   <div class="row" style="gap:16px;flex-wrap:nowrap">
+   <div class="donutSm" style="background:conic-gradient(${segs||"var(--border) 0deg 360deg"})">
+    <div class="donutHole"><div><b style="font-size:20px">${total}</b><div class="muted" style="font-size:11px">${LL("leads","लीड्स")}</div></div></div></div>
+   <div style="font-size:13px">${srcE.slice(0,6).map(([k,v],i)=>`<div style="margin:5px 0"><span style="color:${colors[i%colors.length]}">■</span> ${esc(k)} <b>${v}</b> <span class="muted">${pct(v)}%</span></div>`).join("")||'<p class="muted">—</p>'}</div>
+   </div></div>
+ </div></div>
+ <div class="card"><h3 style="margin-top:0">${LL("Team performance","टीम का काम")}</h3>
+  <div class="teamStrip">${team.map(x=>`<div class="teamCard"><div class="tn">${esc(x.name)}</div>
+   <div class="ts"><span>${t("leads")}</span><b>${x.leads}</b></div>
+   <div class="ts"><span>🔥 ${priLab("hot")}</span><b>${x.hot}</b></div>
+   <div class="ts"><span>${t("visits")}</span><b>${x.vis}</b></div>
+   <div class="ts"><span>${t("bookings")}</span><b>${x.bk}</b></div></div>`).join("")}</div></div>
+ <div class="kpis">${small.map(([v,s,a])=>`<button type="button" class="kpiCard" data-kpi="${a}" title="${s}"><div class="kpi">${v}</div><div class="muted">${s} ›</div></button>`).join("")}</div>
  <div class="card"><h3>${t("follow")} — ${LL("due","बकाया")}</h3>${dueLeads().slice(0,10).map(leadRow).join("")||`<p class="muted">${LL("No follow-ups due 🎉","कोई बकाया फॉलो-अप नहीं है 🎉")}</p>`}</div>`;
- $("#dApply").onclick=()=>{dashF={period:$("#dPeriod").value,from:$("#dFrom").value,to:$("#dTo").value,emp:$("#dEmp").value,proj:$("#dProj").value};renderDash();};
+ document.querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{dashF.period=b.dataset.period;renderDash();});
+ const df=$("#dFrom"),dt=$("#dTo");
+ if(df)df.onchange=()=>{dashF.from=df.value;renderDash();};
+ if(dt)dt.onchange=()=>{dashF.to=dt.value;renderDash();};
+ $("#dEmp").onchange=e=>{dashF.emp=e.target.value;renderDash();};
+ $("#dProj").onchange=e=>{dashF.proj=e.target.value;renderDash();};
  document.querySelectorAll("[data-kpi]").forEach(b=>b.onclick=()=>{const a=b.dataset.kpi;
   if(a==="projects")return goTab("projects");
   if(a==="visits")return goTab("visits");
   if(a==="bookings")return goTab("bookings");
-  if(a==="todayFu"||a==="overdue"){followMode=a==="todayFu"?"today":"overdue";return goTab("follow");}
+  if(a==="todayFu"||a==="overdue"||a==="upcoming"){followMode=a==="todayFu"?"today":a;return goTab("follow");}
   leadQ="";leadPri=a==="hot"?"hot":"";
   leadStage=a==="leads"||a==="hot"?"all":a==="won"?"booked":a;
   goTab("leads");});
  bindLeadRows($("#main"));}
+
 function dueLeads(){const now=new Date();return visLeads().filter(l=>l.next_followup&&new Date(l.next_followup)<=now&&!["booked","lost"].includes(l.stage));}
 let leadQ="",leadStage="all",leadPri="",followMode="";
 function renderLeads(){
@@ -586,8 +669,9 @@ function renderFollow(){
  let list=visLeads().filter(l=>l.next_followup);
  if(followMode==="today")list=list.filter(l=>new Date(l.next_followup).toDateString()===todayStr);
  if(followMode==="overdue")list=list.filter(l=>new Date(l.next_followup)<new Date()&&new Date(l.next_followup).toDateString()!==todayStr&&!["booked","lost"].includes(l.stage));
+ if(followMode==="upcoming")list=list.filter(l=>new Date(l.next_followup).getTime()>new Date(todayStr).getTime()+864e5-1&&!["booked","lost"].includes(l.stage));
  list=list.sort((a,b)=>a.next_followup.localeCompare(b.next_followup));
- const sub=followMode==="today"?L(" — today"," — आज के"):followMode==="overdue"?L(" — overdue"," — बकाया"):"";
+ const sub=followMode==="today"?L(" — today"," — आज के"):followMode==="overdue"?L(" — overdue"," — बकाया"):followMode==="upcoming"?L(" — upcoming"," — आने वाले"):"";
  $("#main").innerHTML=`<h2>${t("follow")}${sub}</h2>${followMode?`<p class="muted"><button class="ghost small" id="clrFollow">${L("Show all follow-ups","सभी फॉलो-अप दिखाएँ")}</button></p>`:""}`+(list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${esc(l.assigned_username)}</span></div>`).join("")||`<div class="card">${L("No follow-ups here.","यहाँ कोई फॉलो-अप नहीं है।")}</div>`);
  const cf=$("#clrFollow"); if(cf)cf.onclick=()=>{followMode="";renderFollow();};
  bindLeadRows($("#main"));}
@@ -1123,10 +1207,13 @@ async function loadMyAtt(){
  try{const rows=await api("/rest/v1/attendance?select=*&username=eq."+encodeURIComponent(me.username)+
    "&work_date=eq."+istDateStr());myAtt=rows[0]||null;}catch(e){myAtt=null;}
  paintAttBtn();}
-function paintAttBtn(){const b=$("#attBtn");if(!b||!me)return;
- const[cls,lab]=attStatus(myAtt);b.className=cls;b.classList.remove("hide");
- b.title=lab;$("#attBtnLab").textContent=L("Attendance","हाज़िरी")+(cls==="brk"?" · "+L("On Break","Break पर"):cls==="in"?" · "+L("In","In"):"");}
-function initAttBtn(){const b=$("#attBtn");if(b)b.onclick=()=>{if(readOnly())return alert(t("readOnly"));attPopup();};
+function paintAttBtn(){if(!me)return;
+ const[cls,lab]=attStatus(myAtt);
+ ["#attBtn","#attBtnM"].forEach(sel=>{const b=$(sel);if(!b)return;
+  b.className="attTop "+cls;b.title=L("Attendance","हाज़िरी")+" — "+lab;});
+ const l=$("#attBtnLab");if(l)l.textContent="🕐 "+L("Attendance","हाज़िरी")+(cls==="brk"?" · "+L("On Break","Break पर"):cls==="in"?" · In":"");}
+function initAttBtn(){["#attBtn","#attBtnM"].forEach(sel=>{const b=$(sel);
+  if(b)b.onclick=()=>{if(readOnly())return alert(t("readOnly"));attPopup();};});
  loadMyAtt();}
 async function attSave(patch){
  if(myAtt){const[row]=await api("/rest/v1/attendance?id=eq."+myAtt.id,{method:"PATCH",
