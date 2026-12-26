@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PropUptake CRM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1220">
+<title>PU CRM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1220">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{--bg:#0b1220;--card:#131f36;--side:#101b30;--input:#0f1a2e;--surface2:#16233a;--border:#2a3c5c;--border2:#1d2c47;--text:#e8eef7;--muted:#9fb2cc;--accent:#7db3f5;--onAccent:#0b1220;--accent2:#0f7a6d;--active:#1c3a6e;--calc1:#14b8a6;--calc2:#0f5e73}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
@@ -82,13 +82,13 @@ aside.collapsed .newLead .navLabel{display:none}
 aside.collapsed #sideToggle{margin:0 auto 10px}
 .layout.sbCollapsed main{max-width:1560px}
 @media(max-width:860px){#sideToggle{display:none}}
-.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}</style></head><body>
-<div id="login" class="hide"><div class="card"><img src="logo.png" alt="PropUptake">
-<h2 id="liTitle">PropUptake CRM Login</h2>
+.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--accent,#14264a);color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puMark:before{content:'';position:absolute;top:7px;left:10px;right:10px;height:3px;border-radius:2px;background:#14b8a6;transform:rotate(-4deg)}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}</style></head><body>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div>
+<h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
 <p class="err" id="liErr"></p><button id="liBtn" style="width:100%">Login</button>
-<p class="muted" id="liTag">Property ka sahi uptake</p></div></div>
+<p class="muted" id="liTag"></p></div></div>
 
 <div id="app" class="hide">
 <div id="viewBanner" class="hide"></div>
@@ -96,7 +96,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><img src="logo.png" alt="PropUptake"><b>CRM</b><span class="tagline" id="taglineM">Property ka sahi uptake</span></div>
+<div class="brandRow"><div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div><span class="tagline" id="taglineM"></span></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -125,10 +125,10 @@ const PRI={hot:["Hot","हॉट"],warm:["Warm","वार्म"],cold:["Cold",
 const priLab=s=>PRI[s]?L(PRI[s][0],PRI[s][1]):s;
 function applyStatic(){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
- set("liTitle",L("PropUptake CRM Login","PropUptake CRM लॉगिन"));
+ set("liTitle",L(BRAND+" Login",BRAND+" लॉगिन"));
  set("liPwdLab",L("Password","पासवर्ड")); set("liBtn",L("Login","लॉगिन"));
- set("liTag",L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक"));
- set("taglineM",L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक"));
+ set("liTag",L("",""));
+ set("taglineM",L("",""));
  set("langLab",L("Language","भाषा")); set("viewAsLab",L("View as","इस रूप में देखें"));
  set("whoLab",L("Logged in","लॉगिन है")); set("installLab",L("App Install","ऐप इंस्टॉल करें"));
  set("logoutBtn",L("Log out","लॉग आउट"));
@@ -233,7 +233,7 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><img src="logo.png" style="width:100%"><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button></div>`;
@@ -252,6 +252,7 @@ function goTab(k){
  if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
+const BRAND="PU CRM"; /* temporary brand - change here to restore */
 const NAVICONS={dash:"🏠",leads:"👥",customers:"🤝",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",team:"⚙️"};
 let sbCollapsed=localStorage.getItem("pu_sidebar_collapsed")==="1";
 function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed",sbCollapsed);
@@ -260,7 +261,7 @@ function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed
 function toggleSidebar(){sbCollapsed=!sbCollapsed;localStorage.setItem("pu_sidebar_collapsed",sbCollapsed?"1":"0");applySidebar();}
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<img class="logo" src="logo.png" alt="PropUptake"><div class="tag">${L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -372,7 +373,7 @@ function exportCsv(){
  const rows=[["Name","Phone","Area","Budget","Source","Stage","Priority","Assigned","Next follow-up"]];
  visLeads().forEach(l=>{const d=l.data||{};rows.push([l.name,l.phone,d.locationPref,d.budget,d.source,l.stage,l.priority,l.assigned_username,l.next_followup]);});
  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\n")],{type:"text/csv"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="propuptake-leads.csv";a.click();}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pu-crm-leads.csv";a.click();}
 async function importCsv(file){
  if(!file||readOnly())return;
  const text=await file.text();const lines=text.split(/\r?\n/).filter(x=>x.trim());
@@ -520,7 +521,7 @@ function renderCompare(){
  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{compareSet.delete(+b.dataset.rm);renderCompare();});}
 function sendText(d){
  const rera=String(d.reraNumber||"").split(",")[0].trim();
- return `🏠 *${d.name}* — ${d.developer||""}\n📍 ${d.location||d.city||""}\n🛏️ ${d.bhk||""}${d.carpetSqft?" · "+L("Carpet","कार्पेट")+" "+d.carpetSqft+" sq.ft.":""}\n💰 ${d.price||L("Price on request","कीमत पूछने पर")}\n🗓️ ${t("poss")}: ${d.possession||""}${d.benefits?"\n🎁 "+d.benefits:""}${rera?"\n✅ "+t("rera")+": "+rera:""}\n🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name||"")+" "+(d.location||d.city||""))}\n— PropUptake`;}
+ return `🏠 *${d.name}* — ${d.developer||""}\n📍 ${d.location||d.city||""}\n🛏️ ${d.bhk||""}${d.carpetSqft?" · "+L("Carpet","कार्पेट")+" "+d.carpetSqft+" sq.ft.":""}\n💰 ${d.price||L("Price on request","कीमत पूछने पर")}\n🗓️ ${t("poss")}: ${d.possession||""}${d.benefits?"\n🎁 "+d.benefits:""}${rera?"\n✅ "+t("rera")+": "+rera:""}\n🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name||"")+" "+(d.location||d.city||""))}\n— "+BRAND+"`;}
 function pitchText(p){
  const d=p.data, hi=lang==="hi";
  const points=String(d.pitchPoints||"").split(/\n|•|;/).map(s=>s.trim()).filter(Boolean).slice(0,4);
