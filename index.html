@@ -90,7 +90,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <div><label>Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label>View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
 <div><label>Logged in</label><span class="pill" id="who"></span></div>
-<button class="ghost" id="chPwd">Change password</button>
 <button class="ghost" id="installBtn" style="display:none">📲 App Install</button>
 <button class="ghost" id="logoutBtn">Log out</button>
 </div></div>
@@ -105,8 +104,8 @@ const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsI
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={en:{dash:"Dashboard",leads:"Leads",customers:"Customers",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Team / Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
-hi:{dash:"डैशबोर्ड",leads:"लीड्स",customers:"ग्राहक",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"टीम / सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
+const T={en:{dash:"Dashboard",leads:"Leads",customers:"Customers",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
+hi:{dash:"डैशबोर्ड",leads:"लीड्स",customers:"ग्राहक",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
 const t=k=>T[lang][k]||k;
 const readOnly=()=>!!viewAsUser;
 const visLeads=()=>viewAsUser?leads.filter(l=>l.assigned_username===viewAsUser):leads;
@@ -125,11 +124,11 @@ $("#logoutBtn").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.remo
 $("#langEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
 $("#langHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
 $("#calcFab").onclick=()=>showCalcList();
-$("#chPwd").onclick=()=>{if(readOnly())return alert(t("readOnly"));
+function changePasswordModal(){if(readOnly())return alert(t("readOnly"));
  modal(`<h3>Change password</h3><label>New Password</label><input id="np" type="password"><label>Confirm</label><input id="np2" type="password">
  <p class="err" id="e"></p><div class="row"><button id="b">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  $("#b").onclick=async()=>{const a=$("#np").value;if(a.length<8||a!==$("#np2").value){$("#e").textContent="Password 8+ akshar aur dono same.";return;}
-  try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});closeModal();alert("Password badal gaya ✓");}catch(e){$("#e").textContent=e.message;}};};
+  try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});closeModal();alert("Password badal gaya ✓");}catch(e){$("#e").textContent=e.message;}};}
 async function boot(){
  const u=await api("/auth/v1/user");
  const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
@@ -160,7 +159,7 @@ function menuItems(){
  const items=[["main","dash"],["main","leads"],["main","customers"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
   ["inventory","projects"],["inventory","builders"],["inventory","compare"]];
  if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
- if(me.role==="owner")items.push(["reports","team"]);
+ items.push(["reports","team"]);
  return items;}
 function goTab(k){
  if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
@@ -592,7 +591,10 @@ function renderTagging(){
   taggings.unshift(row);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
 function renderTeam(){
  const users=["admin","tl","user1","user2","user3","user4","user5"];
- $("#main").innerHTML=`<h2>${t("team")}</h2><div class="card" style="overflow:auto"><table>
+ $("#main").innerHTML=`<h2>${t("team")}</h2>
+ <div class="card"><h3>Change password</h3><p class="muted">Apna login password yahan se badlein.</p>
+ <button id="chPwd2">Change password</button></div>
+ ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>Team</h3><table>
  <tr><th>Name</th><th>User ID</th><th>Role</th><th>Leads</th></tr>
  ${users.map(u=>{const p=profiles.find(x=>x.username===u)||{};
   return `<tr><td><b>${esc(p.display_name||u.toUpperCase())}</b></td><td>${u}</td><td>${esc(p.role||"")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td></tr>`;}).join("")}
@@ -600,9 +602,10 @@ function renderTeam(){
  <div class="card"><h3>Import / Export</h3><div class="row">
  <button class="ghost" id="expCsv2">⬇ Export Leads CSV</button>
  <label class="btn ghost" style="cursor:pointer">⬆ Import Leads CSV<input type="file" id="impCsv2" accept=".csv" class="hide"></label>
- </div><p class="err" id="impMsg"></p></div>`;
- $("#expCsv2").onclick=exportCsv;
- $("#impCsv2").onchange=e=>importCsv(e.target.files[0]);}
+ </div><p class="err" id="impMsg"></p></div>`:""}`;
+ const cp=$("#chPwd2"); if(cp)cp.onclick=changePasswordModal;
+ const ex=$("#expCsv2"); if(ex)ex.onclick=exportCsv;
+ const im=$("#impCsv2"); if(im)im.onchange=e=>importCsv(e.target.files[0]);}
 
 function editLeadForm(l){
  const d=l.data||{};
