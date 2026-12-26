@@ -53,7 +53,7 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:var(--surface2);color:var(--t
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 #viewBanner{background:#4a3a14;color:#ffdf9e;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #bottomNav{display:none}.pitchBtn{width:100%;font-size:17px;padding:14px;background:var(--accent2);color:#fff}
-.modalX{position:fixed;top:14px;right:16px;box-shadow:0 4px 14px rgba(0,0,0,.45);width:40px;height:40px;border-radius:50%;background:var(--border);color:#fff;font-size:18px;z-index:5}
+.modalX{position:fixed;top:12px;right:12px;box-shadow:0 4px 16px rgba(0,0,0,.55);width:52px;height:52px;min-width:52px;border-radius:50%;background:#0f7a6d;color:#fff;font-size:24px;font-weight:800;line-height:1;border:2px solid rgba(255,255,255,.85);z-index:80;padding:0;display:flex;align-items:center;justify-content:center}
 .sheet{position:relative}
 #lightbox{position:fixed;inset:0;background:rgba(2,6,16,.94);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #lightbox img{max-width:96vw;max-height:82vh;object-fit:contain;cursor:zoom-in;transition:transform .2s;background:#fff;border:2px solid rgba(45,212,191,.65);box-shadow:0 0 44px rgba(20,184,166,.38);border-radius:10px}
@@ -91,7 +91,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 #drawerWrap.open #drawerBack{opacity:1}
 #drawerWrap.open #drawer{transform:translateX(0)}
 #drawer .dHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#drawerX{width:48px;height:48px;border-radius:50%;font-size:19px;flex:none}
+#drawerX{position:sticky;top:0;width:52px;height:52px;min-width:52px;border-radius:50%;font-size:23px;font-weight:800;flex:none;background:#0f7a6d;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}
 #drawer .dWho{margin:12px 4px 4px;font-weight:700;font-size:16px}
 #drawer .dNew{width:100%;min-height:56px;font-size:17px;margin:12px 0 6px}
 #drawer h5{margin:18px 8px 6px;color:var(--muted);font-size:12px;letter-spacing:.1em}
@@ -662,7 +662,7 @@ function projectDetail(id,lead){
    try{await navigator.clipboard.writeText(sendText(d));}catch(_){}
    alert(L("Poster downloaded and write-up copied — paste it as the caption with the photo on WhatsApp.","पोस्टर डाउनलोड हो गया और लिखा हुआ कॉपी हो गया — WhatsApp में फोटो के साथ कैप्शन में चिपका दें।"));}};}
 const CALCS=[
- ["emi",["EMI Calculator","EMI कैलकुलेटर"],[[["Loan amount ₹","लोन राशि ₹"],"amt",5000000],[["Interest % / year","ब्याज % / साल"],"rate",8.5],[["Years","साल"],"yrs",20]],
+ ["emi",["EMI Calculator","EMI कैलकुलेटर"],[[["Loan amount ₹","लोन राशि ₹"],"amt",8000000],[["Interest % / year","ब्याज % / साल"],"rate",8.5],[["Years","साल"],"yrs",20]],
   v=>{const r=v.rate/1200,n=v.yrs*12,e=v.amt*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
    return `${L("Monthly EMI","हर महीने की EMI")}: ₹${Math.round(e).toLocaleString("en-IN")}<br>${L("Total interest","कुल ब्याज")}: ₹${Math.round(e*n-v.amt).toLocaleString("en-IN")}<br>${L("Total payment","कुल भुगतान")}: ₹${Math.round(e*n).toLocaleString("en-IN")}`;}],
  ["area",["Area Calculator","एरिया कैलकुलेटर"],[[["Carpet sq.ft.","कार्पेट sq.ft."],"carpet",700],[["Loading %","लोडिंग %"],"load",30]],
@@ -693,9 +693,9 @@ function openCalc(id){
  modal(`<h3>🧮 ${L(name[0],name[1])}</h3>`+fields.map(([lab,k,def])=>`<label>${L(lab[0],lab[1])}</label><input id="cf_${k}" type="number" step="any" value="${def}" data-def="${def}">`).join("")+
  `<div class="card" id="calcOut" style="margin-top:14px;font-size:17px"></div>
  <div class="row"><button class="ghost" id="calcBack">← ${t("calc")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
- const calc=()=>{const v={};fields.forEach(([lab,k])=>v[k]=parseFloat($("#cf_"+k).value)||0);
+ const calc=()=>{const v={};fields.forEach(([lab,k,def])=>{const x=parseFloat($("#cf_"+k).value);v[k]=isNaN(x)?def:x;});
   try{$("#calcOut").innerHTML=fn(v);}catch(e){$("#calcOut").textContent="—";}};
- fields.forEach(([lab,k])=>{const el=$("#cf_"+k);el.oninput=calc;const sel=()=>setTimeout(()=>{try{el.select()}catch(e){}},0);el.addEventListener("focus",sel);el.addEventListener("click",()=>{if(el.value===el.dataset.def)sel()});});calc();
+ fields.forEach(([lab,k,def])=>{const el=$("#cf_"+k);el.oninput=calc;const sel=()=>setTimeout(()=>{try{el.select()}catch(e){}},0);el.addEventListener("focus",sel);el.addEventListener("click",()=>{if(el.value===el.dataset.def)sel()});el.addEventListener("blur",()=>{if(el.value.trim()===""||isNaN(parseFloat(el.value))){el.value=def;calc();}});});calc();
  $("#calcBack").onclick=showCalcList;}
 function barList(entries,total){
  const max=Math.max(1,...entries.map(e=>e[1]));
@@ -872,14 +872,14 @@ function editProjectForm(p){
    projects.push(row);p=row;}
   closeModal();renderAll();projectDetail(p.id);
  }catch(e){$("#ep_err").textContent=e.message;}};}
-function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="${t("close")}">✕</button>${html}</div></div>`;}
+function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="${t("close")}" aria-label="${t("close")}">✕</button>${html}</div></div>`;}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeLightbox();closeModal();}
  if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
 let lbList=[],lbIdx=0;
 function openLightbox(list,idx){lbList=list;lbIdx=idx;drawLightbox();}
 function drawLightbox(){const x=lbList[lbIdx];if(!x)return;
  let el=$("#lightbox"); if(!el){el=document.createElement("div");el.id="lightbox";document.body.appendChild(el);}
- el.innerHTML=`<button class="modalX" onclick="closeLightbox()" title="${t("close")}">✕</button>
+ el.innerHTML=`<button class="modalX" onclick="closeLightbox()" title="${t("close")}" aria-label="${t("close")}">✕</button>
  ${lbList.length>1?'<button class="lbBtn" style="left:12px" onclick="lbNav(-1)">‹</button><button class="lbBtn" style="right:12px" onclick="lbNav(1)">›</button>':""}
  <img src="${esc(x.image_url)}" onclick="this.classList.toggle('zoom')" title="${L("Click to zoom","बड़ा देखने के लिए दबाएँ")}">
  <div style="color:#fff;margin-top:12px"><b>${esc(x.bhk||"")}</b> ${esc(x.carpet||"")} <span class="muted">${lbIdx+1} / ${lbList.length} · ${L("click image to zoom","बड़ा देखने के लिए फोटो दबाएँ")}</span></div>`;
