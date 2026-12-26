@@ -82,7 +82,37 @@ aside.collapsed .newLead .navLabel{display:none}
 aside.collapsed #sideToggle{margin:0 auto 10px}
 .layout.sbCollapsed main{max-width:1560px}
 @media(max-width:860px){#sideToggle{display:none}}
-.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#14b8a6;color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}</style></head><body>
+.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#14b8a6;color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}
+#hambBtn{display:none}
+#drawerWrap{position:fixed;inset:0;z-index:44;pointer-events:none}
+#drawerBack{position:absolute;inset:0;background:rgba(4,8,18,.62);opacity:0;transition:opacity .25s}
+#drawer{position:absolute;top:0;left:0;bottom:0;width:min(86vw,340px);background:var(--side);border-right:1px solid var(--border);box-shadow:8px 0 30px rgba(0,0,0,.45);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}
+#drawerWrap.open{pointer-events:auto}
+#drawerWrap.open #drawerBack{opacity:1}
+#drawerWrap.open #drawer{transform:translateX(0)}
+#drawer .dHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#drawerX{width:48px;height:48px;border-radius:50%;font-size:19px;flex:none}
+#drawer .dWho{margin:12px 4px 4px;font-weight:700;font-size:16px}
+#drawer .dNew{width:100%;min-height:56px;font-size:17px;margin:12px 0 6px}
+#drawer h5{margin:18px 8px 6px;color:var(--muted);font-size:12px;letter-spacing:.1em}
+#drawer button.dNav{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:transparent;color:var(--text);border-radius:12px;padding:12px 14px;margin:2px 0;font-size:17px;font-weight:600}
+#drawer button.dNav.on{background:var(--active);color:var(--accent)}
+#drawer button.dNav:active{background:var(--surface2)}
+#drawer .dIcon{font-size:21px;flex:0 0 auto}
+#drawer .dCount{margin-left:auto}
+#drawer .dLab{margin:20px 8px 8px;color:var(--muted);font-size:13px;font-weight:700}
+#drawer .dLang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+#drawer .dLang button{flex:1;background:transparent;color:var(--text);border-radius:0;min-height:52px;font-size:16px}
+#drawer .dLang button.on{background:var(--accent);color:var(--bg)}
+#drawer select{min-height:52px;font-size:16px}
+#drawer .dWide{width:100%;min-height:56px;font-size:17px;margin-top:12px}
+@media(max-width:860px){
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--border2)}
+.topbar .headRow{display:none}
+#hambBtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:52px;height:52px;flex:none;border-radius:14px;background:var(--surface2);border:1px solid var(--border);padding:0}
+#hambBtn span{display:block;width:26px;height:3px;border-radius:2px;background:var(--text)}
+}
+</style></head><body>
 <div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
@@ -96,7 +126,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><span class="tagline" id="taglineM"></span></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><span class="tagline" id="taglineM"></span></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -107,6 +137,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <main id="main"></main>
 </div></div>
 <nav id="bottomNav"></nav>
+<div id="drawerWrap"><div id="drawerBack"></div><nav id="drawer" aria-label="Menu"></nav></div>
 <button id="calcFab" title="Calculators">🧮<br><span id="calcFabLab">Calc</span></button>
 </div>
 <div id="modal"></div>
@@ -193,6 +224,8 @@ $("#pwd").addEventListener("keydown",e=>{if(e.key==="Enter")$("#liBtn").click();
 $("#logoutBtn").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
 $("#langEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
 $("#langHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
+$("#hambBtn").onclick=openDrawer;
+$("#drawerBack").onclick=closeDrawer;
 {const fab=$("#calcFab");let drag=null,moved=false;
  const clamp=()=>{const r=fab.getBoundingClientRect();let x=Math.min(Math.max(4,r.left),innerWidth-r.width-4),y=Math.min(Math.max(4,r.top),innerHeight-r.height-4);
   fab.style.left=x+"px";fab.style.top=y+"px";fab.style.right="auto";fab.style.bottom="auto";};
@@ -248,7 +281,7 @@ function menuItems(){
  if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
  items.push(["reports","team"]);
  return items;}
-function goTab(k){
+function goTab(k){closeDrawer();
  if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
@@ -259,6 +292,32 @@ function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed
  const lay=document.querySelector(".layout");if(lay)lay.classList.toggle("sbCollapsed",sbCollapsed);
  const tg=$("#sideToggle");if(tg){tg.textContent=sbCollapsed?"»":"«";tg.title=sbCollapsed?L("Expand sidebar (double-click)","साइडबार चौड़ा करें (डबल-क्लिक)"):L("Collapse sidebar (double-click)","साइडबार पतला करें (डबल-क्लिक)");}}
 function toggleSidebar(){sbCollapsed=!sbCollapsed;localStorage.setItem("pu_sidebar_collapsed",sbCollapsed?"1":"0");applySidebar();}
+
+function openDrawer(){$("#drawerWrap").classList.add("open");$("#hambBtn").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
+function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove("open");const h=$("#hambBtn");if(h)h.setAttribute("aria-expanded","false");document.body.style.overflow="";}
+function renderDrawer(){
+ const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
+ const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":L("User","यूज़र");
+ let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ <div class="dWho">${esc(me.display_name)} · ${roleLabel} · ${esc(me.username)}</div>
+ <button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>`;
+ let last="";
+ menuItems().forEach(([g,k])=>{if(g!==last){h+=`<h5>${groups[g]}</h5>`;last=g;}
+  const active=(tab===k)||(tab==="reports"&&reportKind===k.replace("by","").toLowerCase());
+  h+=`<button class="dNav ${active?"on":""}" data-tab="${k}"><span class="dIcon">${NAVICONS[k]||"•"}</span><span>${t(k)}</span>${k==="leads"?`<span class="muted dCount">${visLeads().length}</span>`:""}</button>`;});
+ h+=`<div class="dLab">${L("Language","भाषा")}</div><div class="dLang"><button id="drawerLangEn" class="${lang==="en"?"on":""}">English</button><button id="drawerLangHi" class="${lang==="hi"?"on":""}">हिंदी</button></div>`;
+ if(me.role==="owner")h+=`<div class="dLab">${L("View as","इस रूप में देखें")}</div><select id="drawerViewAs"><option value="">${L("Myself (Owner)","मैं स्वयं (Owner)")}</option>${["tl","user1","user2","user3","user4","user5"].map(u=>`<option value="${u}" ${viewAsUser===u?"selected":""}>${u.toUpperCase()}</option>`).join("")}</select>`;
+ if(typeof deferredInstall!=="undefined"&&deferredInstall)h+=`<button class="ghost dWide" id="drawerInstall">📲 ${L("App Install","ऐप इंस्टॉल करें")}</button>`;
+ h+=`<button class="ghost dWide" id="drawerLogout">${L("Log out","लॉग आउट")}</button>`;
+ $("#drawer").innerHTML=h;
+ $("#drawerX").onclick=closeDrawer;
+ $("#drawerNewLead").onclick=()=>{closeDrawer();if(readOnly())return alert(t("readOnly"));addLeadForm();};
+ $("#drawerLangEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
+ $("#drawerLangHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
+ const dva=$("#drawerViewAs"); if(dva)dva.onchange=()=>{viewAsUser=dva.value||null;renderAll();};
+ const di=$("#drawerInstall"); if(di)di.onclick=()=>{closeDrawer();if(deferredInstall)deferredInstall.prompt();};
+ $("#drawerLogout").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
+}
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  let side=`<div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><div class="tag">${L("","")}</div>
@@ -272,6 +331,7 @@ function renderNav(){
  $("#sideToggle").onclick=toggleSidebar;
  $("#sidebar").ondblclick=e=>{if(e.target.closest("button,input,select,textarea,a"))return;toggleSidebar();};
  $("#bottomNav").innerHTML=items.map(([g,k])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${t(k)}</button>`).join("");
+ renderDrawer();
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
  const nl=$("#newLeadBtn"); if(nl)nl.onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
  const va=$("#viewAs");
@@ -813,7 +873,7 @@ function editProjectForm(p){
   closeModal();renderAll();projectDetail(p.id);
  }catch(e){$("#ep_err").textContent=e.message;}};}
 function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="${t("close")}">✕</button>${html}</div></div>`;}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closeModal();}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeLightbox();closeModal();}
  if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
 let lbList=[],lbIdx=0;
 function openLightbox(list,idx){lbList=list;lbIdx=idx;drawLightbox();}
