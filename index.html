@@ -162,8 +162,19 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 #hambBtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:52px;height:52px;flex:none;border-radius:14px;background:var(--surface2);border:1px solid var(--border);padding:0}
 #hambBtn span{display:block;width:26px;height:3px;border-radius:2px;background:var(--text)}
 }
+
+/* v2.0 auto-refresh */
+.refreshBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-weight:700;padding:6px 10px;cursor:pointer}
+.refreshBtn .ricon{display:inline-block;font-size:19px;line-height:1}
+.refreshBtn.spinning .ricon{animation:puSpin .8s linear infinite}
+@keyframes puSpin{to{transform:rotate(360deg)}}
+#refreshBtnM{margin-left:auto;flex:none}
+@media(min-width:861px){#refreshBtnM{display:none}}
+#newLeadToast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);left:50%;transform:translateX(-50%);z-index:80;background:#0f7a6d;color:#fff;font-weight:800;font-size:16px;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:2px solid #5eead4;cursor:pointer;max-width:92vw;text-align:center}
+#bottomNav button{position:relative}
+.leadBadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e11d48;color:#fff;font-size:12px;font-weight:800;margin-left:5px;vertical-align:2px}
 </style></head><body>
-<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.9</span></span></div>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.0</span></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
@@ -171,7 +182,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.9</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v2.0</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -180,13 +191,14 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.9</span></span></div><span class="tagline" id="taglineM"></span></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.0</span></span></div><span class="tagline" id="taglineM"></span><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
 <div><label id="whoLab">Logged in</label><span class="pill" id="who"></span></div>
 <button class="ghost" id="installBtn" style="display:none">📲 <span id="installLab">App Install</span></button>
 <button id="attBtn" class="attTop hide"><span class="dot"></span><span id="attBtnLab">Attendance</span></button>
+<button class="refreshBtn" id="refreshBtnD" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span><span id="refreshLab">Refresh</span></button>
 <button class="ghost" id="logoutBtn">Log out</button>
 </div></div>
 <main id="main"></main>
@@ -195,10 +207,11 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="drawerWrap"><div id="drawerBack"></div><nav id="drawer" aria-label="Menu"></nav></div>
 <button id="calcFab" title="Calculators">🧮<br><span id="calcFabLab">Calc</span></button>
 </div>
+<div id="newLeadToast" class="hide" role="button"></div>
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.9";
+const CRM_VERSION="PU CRM v2.0";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -277,7 +290,7 @@ function applyStatic(){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
  set("liTitle",L(BRAND+" Login",BRAND+" लॉगिन"));
  set("liPwdLab",L("Password","पासवर्ड")); set("liBtn",L("Login","लॉगिन"));
- set("liTag",L("","")); set("liCallerLab",L("Outside caller code","बाहर के caller का कोड")); set("callerCodeBtn",L("Open","खोलें")); set("liVer",CRM_VERSION);
+ set("liTag",L("","")); set("refreshLab",L("Refresh","रिफ़्रेश")); set("liCallerLab",L("Outside caller code","बाहर के caller का कोड")); set("callerCodeBtn",L("Open","खोलें")); set("liVer",CRM_VERSION);
  set("taglineM",L("",""));
  set("langLab",L("Language","भाषा")); set("viewAsLab",L("View as","इस रूप में देखें"));
  set("whoLab",L("Logged in","लॉगिन है")); set("installLab",L("App Install","ऐप इंस्टॉल करें"));
@@ -385,6 +398,72 @@ function changePasswordModal(){if(readOnly())return alert(t("readOnly"));
  <p class="err" id="e"></p><div class="row"><button id="b">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  $("#b").onclick=async()=>{const a=$("#np").value;if(a.length<8||a!==$("#np2").value){$("#e").textContent=L("Password must be 8+ characters and both must match.","पासवर्ड कम से कम 8 अक्षर का हो और दोनों एक जैसे हों।");return;}
   try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});closeModal();alert(L("Password changed ✓","पासवर्ड बदल गया ✓"));}catch(e){$("#e").textContent=e.message;}};}
+
+/* v2.0 auto-refresh: nayi lead bina reload dikhe */
+let knownLeadIds=null,newLeadBadge=0,refreshing=false,refreshTimer=null,lastRefreshAt=0,toastTimer=null,pendingRender=false;
+function userBusy(){
+ if($("#modal").innerHTML.trim())return true;
+ if($("#drawerWrap").classList.contains("open"))return true;
+ const a=document.activeElement;
+ if(a&&["INPUT","TEXTAREA","SELECT"].includes(a.tagName)&&a.closest("#main"))return true;
+ return false;}
+function setRefreshSpin(on){document.querySelectorAll(".refreshBtn").forEach(b=>{b.classList.toggle("spinning",on);b.disabled=on;});}
+function showNewLeadToast(fresh){
+ const el=$("#newLeadToast");if(!el||!fresh.length)return;
+ const first=fresh[0];
+ el.textContent="🔔 "+(fresh.length>1
+  ?L(fresh.length+" new leads — "+first.name,fresh.length+" नई lead आईं — "+first.name)
+  :L("New lead — "+first.name,"नई lead आई — "+first.name));
+ el.classList.remove("hide");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hide"),10000);
+ el.onclick=()=>{el.classList.add("hide");leadStage="all";leadPri="";leadQ="";leadTab="leads";goTab("leads");};}
+async function refreshData(manual){
+ if(!me||refreshing)return;
+ if(!manual&&(document.hidden||userBusy()))return;
+ if(!manual&&Date.now()-lastRefreshAt<8000)return;
+ refreshing=true;setRefreshSpin(true);
+ try{
+  const profCols="id,username,role,display_name,must_change_password,created_at,manager_username,active,account_status";
+  const jobs=[
+   api("/rest/v1/leads?select=*&order=id.desc&limit=1000"),
+   api("/rest/v1/activities?select=*&order=created_at.desc&limit=2000").catch(()=>activities),
+   api("/rest/v1/taggings?select=*&order=created_at.desc").catch(()=>taggings),
+   api("/rest/v1/profiles?select="+profCols).catch(()=>null)];
+  if(manual){jobs.push(api("/rest/v1/projects?select=*&active=eq.true&order=id&limit=1000").catch(()=>projects));
+   jobs.push(api("/rest/v1/layouts?select=*").catch(()=>layouts));}
+  const res=await Promise.all(jobs);
+  const freshLeads=res[0];
+  const currentIds=new Set(leads.map(l=>l.id));
+  const fresh=(knownLeadIds?freshLeads.filter(l=>!l.deleted_at&&!knownLeadIds.has(l.id)&&!currentIds.has(l.id)):[])
+   .sort((a,b)=>String((b.data||{}).createdAt||b.updated_at||"").localeCompare(String((a.data||{}).createdAt||a.updated_at||"")));
+  const changed=JSON.stringify(freshLeads)!==JSON.stringify(leads)
+   ||JSON.stringify(res[1])!==JSON.stringify(activities)
+   ||JSON.stringify(res[2])!==JSON.stringify(taggings)
+   ||(manual&&(JSON.stringify(res[4])!==JSON.stringify(projects)||JSON.stringify(res[5])!==JSON.stringify(layouts)));
+  leads=freshLeads;activities=res[1];taggings=res[2];
+  if(res[3]){const photoBy={};profiles.forEach(pr=>photoBy[pr.username]=pr.photo_url);
+   profiles=res[3].map(pr=>({...pr,photo_url:photoBy[pr.username]||null}));
+   const myNew=profiles.find(pr=>pr.username===me.username);
+   if(myNew){const keepPhoto=me.photo_url;me={...me,...myNew,photo_url:keepPhoto};}}
+  if(manual){projects=res[4];layouts=res[5];}
+  knownLeadIds=new Set(freshLeads.map(l=>l.id));
+  lastRefreshAt=Date.now();
+  if(fresh.length&&!viewAsUser){newLeadBadge+=fresh.length;showNewLeadToast(fresh);}
+  if(changed||fresh.length)pendingRender=true;
+  if(pendingRender&&!userBusy()){
+   pendingRender=false;const y=window.scrollY;renderAll();window.scrollTo(0,y);}
+  else if(fresh.length){renderNav();}
+ }catch(e){/* net gaya to chup raho, agle cycle me phir try hoga */}
+ refreshing=false;setRefreshSpin(false);}
+function startAutoRefresh(){
+ knownLeadIds=new Set(leads.map(l=>l.id));lastRefreshAt=Date.now();
+ if(refreshTimer)clearInterval(refreshTimer);
+ refreshTimer=setInterval(()=>refreshData(false),25000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshData(false);});
+ addEventListener("focus",()=>refreshData(false));
+ addEventListener("online",()=>refreshData(false));
+ ["#refreshBtnM","#refreshBtnD"].forEach(sel=>{const b=$(sel);if(b)b.onclick=()=>refreshData(true);});
+ const rl=$("#refreshLab");if(rl)rl.textContent=L("Refresh","रिफ़्रेश");}
 async function boot(){
  const u=await api("/auth/v1/user");
  const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
@@ -410,11 +489,11 @@ async function boot(){
   api("/rest/v1/activities?select=*&order=created_at.desc&limit=2000").catch(()=>[]),
   api("/rest/v1/taggings?select=*&order=created_at.desc").catch(()=>[]),
   api("/rest/v1/profiles?select=*").catch(()=>[me])]);
- renderAll(); startReminders(); initAttBtn();
+ renderAll(); startReminders(); initAttBtn(); startAutoRefresh();
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.9</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.0</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button>
@@ -431,7 +510,7 @@ function menuItems(){
  items.push(["reports","incentive"],["reports","attendance"]);
  if(me.role==="owner")items.push(["reports","callers"]); items.push(["reports","alog"],["reports","team"]);
  return items;}
-function goTab(k){closeDrawer();
+function goTab(k){closeDrawer(); if(k==="leads")newLeadBadge=0;
  if(["bySource","byProject","byExec","lost"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
@@ -448,7 +527,7 @@ function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove(
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
- let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.9</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.0</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row" style="flex-wrap:nowrap;justify-content:space-between;align-items:stretch;margin-top:10px"><button id="drawerAtt" class="attTop ${attStatus(myAtt)[0]}" style="flex:1 1 0;min-height:44px;justify-content:center;white-space:normal;text-align:center" title="${t("attendance")}">🕐 ${t("attendance")}<span class="dot"></span></button>
  <button class="dNew" id="drawerNewLead" style="flex:1 1 0;margin:0;min-height:44px">➕ ${t("newLead")}</button></div>`;
@@ -472,7 +551,7 @@ function renderDrawer(){
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.9</span></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.0</span></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -482,7 +561,7 @@ function renderNav(){
  $("#sidebar").innerHTML=side;applySidebar();
  $("#sideToggle").onclick=toggleSidebar;
  $("#sidebar").ondblclick=e=>{if(e.target.closest("button,input,select,textarea,a"))return;toggleSidebar();};
- $("#bottomNav").innerHTML=[["dash",t("dash")],["leads",t("leads")],["projects",L("Projects","प्रोजेक्ट्स")]].map(([k,lab])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${NAVICONS[k]} ${lab}</button>`).join("");
+ $("#bottomNav").innerHTML=[["dash",t("dash")],["leads",t("leads")],["projects",L("Projects","प्रोजेक्ट्स")]].map(([k,lab])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${NAVICONS[k]} ${lab}${k==="leads"&&newLeadBadge?`<span class="leadBadge">${newLeadBadge}</span>`:""}</button>`).join("");
  renderDrawer();
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
  const nl=$("#newLeadBtn"); if(nl)nl.onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
@@ -656,7 +735,8 @@ function renderLeads(){
  const tr=$("#tabRecycle"); if(tr)tr.onclick=()=>{leadTab="recycle";renderLeads();};
  let curList=[];
  const draw=()=>{const q=leadQ.toLowerCase();
-  curList=LV.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!leadPri||l.priority===leadPri)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
+  curList=LV.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!leadPri||l.priority===leadPri)&&(!q||JSON.stringify(l).toLowerCase().includes(q)))
+   .sort((a,b)=>String((b.data||{}).createdAt||b.updated_at||"").localeCompare(String((a.data||{}).createdAt||a.updated_at||""))||b.id-a.id);
   $("#llist").innerHTML=`<p class="muted">${curList.length} ${L("leads","लीड्स")}</p>`+curList.map(l=>leadRow(l,{bulk:owner})).join("");bindLeadRows($("#llist"));};
  $("#lq").oninput=e=>{leadQ=e.target.value;draw();};
  $("#ls").onchange=e=>{leadStage=e.target.value;draw();};
@@ -1710,7 +1790,7 @@ async function openCallerPage(token){
  $("#login").classList.add("hide");$("#app").classList.add("hide");
  const page=$("#callerPage");page.classList.remove("hide");
  page.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:16px">
-  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.9</span></span></div>
+  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.0</span></span></div>
   <div id="callerBody"><p class="muted" style="text-align:center">${L("Loading your calling list…","आपकी calling list आ रही है…")}</p></div></div>`;
  try{
   const j=await api("/rest/v1/rpc/caller_get_leads",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({p_token:callerToken})});
