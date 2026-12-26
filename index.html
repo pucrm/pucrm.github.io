@@ -33,6 +33,23 @@ main{padding:14px 22px 30px;max-width:1240px}
 .kpi{font-size:30px;font-weight:800}.kpi .pct{font-size:15px;color:#2ecc9a}.muted{color:var(--muted);font-size:13px}
 .badge{display:inline-block;padding:2px 9px;border-radius:999px;background:#123c35;color:#2ecc9a;font-size:12px;font-weight:700}
 .badge.hot{background:#4a1d22;color:#ff8f8f}.badge.warn{background:#4a3a14;color:#ffcf7d}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;overflow:hidden;vertical-align:middle;flex:none;border:2px solid rgba(255,255,255,.25)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.avSm{width:26px;height:26px;min-width:26px;font-size:12px}
+.avatar.avLg{width:64px;height:64px;min-width:64px;font-size:26px}
+.nameAv{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+#who{display:inline-flex;align-items:center;gap:8px}
+.priBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.priBtn{padding:5px 12px;font-size:12.5px;font-weight:800;border-radius:999px;border:1.5px solid;background:transparent;cursor:pointer}
+.priBtn.hot{color:#e2607a;border-color:rgba(226,96,122,.55);background:rgba(226,96,122,.10)}
+.priBtn.hot.sel{background:#e2607a;border-color:#e2607a;color:#fff}
+.priBtn.warm{color:#cf8a2e;border-color:rgba(217,154,61,.6);background:rgba(217,154,61,.12)}
+.priBtn.warm.sel{background:#d99a3d;border-color:#d99a3d;color:#fff}
+.priBtn.cold{color:#5b9bd5;border-color:rgba(91,155,213,.6);background:rgba(91,155,213,.12)}
+.priBtn.cold.sel{background:#5b9bd5;border-color:#5b9bd5;color:#fff}
+.priBtn:active{transform:scale(.96)}
+.leadActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.leadActions a.btn{padding:6px 13px;font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
 .modal{position:fixed;inset:0;background:rgba(4,8,18,.7);z-index:40;overflow:auto;padding:14px}
@@ -156,7 +173,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.6</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.7</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -183,7 +200,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.6";
+const CRM_VERSION="PU CRM v1.7";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -196,6 +213,61 @@ const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क 
 const stageLab=s=>STAGE[s]?L(STAGE[s][0],STAGE[s][1]):s;
 const PRI={hot:["Hot","हॉट"],warm:["Warm","वार्म"],cold:["Cold","कोल्ड"]};
 const priLab=s=>PRI[s]?L(PRI[s][0],PRI[s][1]):s;
+/* v1.7 avatar + priority buttons */
+const AV_COLORS=["#0f7a6d","#2f7df6","#8b5cf6","#e2607a","#d99a3d","#0891b2","#65a30d","#db2777"];
+function avatarHtml(u,cls){
+ const raw=String(u||"");const uname=raw.startsWith("caller:")?raw.slice(7):raw;
+ const pr=profiles.find(x=>x.username===uname);
+ const nm=pr?(pr.display_name||uname):(uname||"?");
+ let h=0;for(const c of uname)h=(h*31+c.charCodeAt(0))>>>0;
+ const col=AV_COLORS[h%AV_COLORS.length];
+ const initial=(nm.trim()[0]||"?").toUpperCase();
+ if(pr&&pr.photo_url&&/^(data:image\/|https:\/\/)/.test(pr.photo_url))
+  return `<span class="avatar ${cls||""}" style="background:${col}"><img src="${esc(pr.photo_url)}" alt="${esc(nm)}"></span>`;
+ return `<span class="avatar ${cls||""}" style="background:${col}" title="${esc(nm)}">${esc(initial)}</span>`;}
+const nameAv=(u,cls)=>`<span class="nameAv">${avatarHtml(u,cls)}<span>${esc(dispName(u))}</span></span>`;
+const PRI_BTN=[["hot","🔥"],["warm","🌤️"],["cold","❄️"]];
+const priBtnsHtml=l=>`<div class="priBtns">${PRI_BTN.map(([k,ic])=>
+ `<button type="button" class="priBtn ${k} ${l.priority===k?"sel":""}" data-pri-lead="${l.id}" data-pri-val="${k}" title="${priLab(k)}">${ic} ${priLab(k)}</button>`).join("")}</div>`;
+async function setLeadPriority(id,pri,btn){
+ if(readOnly())return alert(t("readOnly"));
+ const l=leads.find(x=>x.id===id);if(!l||l.priority===pri)return;
+ const old=l.priority;
+ document.querySelectorAll(`[data-pri-lead="${id}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.priVal===pri));
+ try{const[row]=await api("/rest/v1/leads?id=eq."+id,{method:"PATCH",body:JSON.stringify({priority:pri,updated_at:new Date().toISOString()})});
+  Object.assign(l,row);
+  document.querySelectorAll(`[data-pri-badge="${id}"]`).forEach(b=>{b.textContent=priLab(pri);b.className="badge"+(pri==="hot"?" hot":"");});
+  logAct("priority",old+" → "+pri,l);
+ }catch(e){document.querySelectorAll(`[data-pri-lead="${id}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.priVal===old));alert(e.message);}}
+function bindPriBtns(root){(root||document).querySelectorAll("[data-pri-lead]").forEach(b=>{
+ if(b.dataset.priBound)return;b.dataset.priBound="1";
+ b.onclick=e=>{e.stopPropagation();e.preventDefault();setLeadPriority(+b.dataset.priLead,b.dataset.priVal,b);};});}
+async function compressPhoto(file){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  for(const[size,q]of[[256,.82],[192,.78],[160,.72],[128,.68]]){
+   const c=document.createElement("canvas");c.width=size;c.height=size;
+   const ctx=c.getContext("2d"),side=Math.min(img.naturalWidth,img.naturalHeight);
+   ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
+   const out=c.toDataURL("image/jpeg",q);
+   if(out.length<=180000)return out;}
+  throw new Error(L("Photo is too large.","फोटो बहुत बड़ी है।"));
+ }finally{URL.revokeObjectURL(url);}}
+async function setUserPhoto(username,file){
+ if(readOnly())return alert(t("readOnly"));
+ const photo=file?await compressPhoto(file):null;
+ const[row]=await api("/rest/v1/profiles?username=eq."+encodeURIComponent(username),
+  {method:"PATCH",body:JSON.stringify({photo_url:photo})});
+ const pr=profiles.find(x=>x.username===username);if(pr)pr.photo_url=photo;
+ if(me&&me.username===username)me.photo_url=photo;
+ logAct("team_mgmt",(photo?"photo updated: ":"photo removed: ")+username);
+ return row;}
+function pickPhoto(username,after){
+ const inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+ inp.onchange=async()=>{if(!inp.files[0])return;
+  try{await setUserPhoto(username,inp.files[0]);if(after)after();else renderAll();}
+  catch(e){alert(e.message);}};
+ inp.click();}
 function applyStatic(){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
  set("liTitle",L(BRAND+" Login",BRAND+" लॉगिन"));
@@ -368,7 +440,7 @@ function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
  let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
- <div class="dWho">${esc(me.display_name)} · ${roleLabel} · ${esc(me.username)}</div>
+ <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row"><button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>
  <button id="drawerAtt" class="attTop" style="width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;font-size:19px" title="${t("attendance")}">🕐</button>
  <span class="muted" style="font-size:13px;font-weight:700">${t("attendance")}</span></div>`;
@@ -419,16 +491,24 @@ function renderNav(){
 function renderAll(){applyStatic();
  $("#langEn").classList.toggle("on",lang==="en");$("#langHi").classList.toggle("on",lang==="hi");
  const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
- $("#who").textContent=`${me.display_name} · ${roleLabel} (${me.display_name}) · ${me.username}`;
+ $("#who").innerHTML=`${avatarHtml(me.username,"avSm")}<span>${esc(me.display_name)} · ${roleLabel} · ${esc(me.username)}</span>`;
  renderNav();
  ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
    bookings:renderBookings,projects:renderProjects,builders:renderBuilders,
    compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,callers:renderCallers,team:renderTeam,attendance:renderAttendance,incentive:renderIncentive}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
- <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
- <div class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(l.assigned_username)}</div></div>`;}
-function bindLeadRows(root){root.querySelectorAll("[data-lead]").forEach(el=>el.onclick=()=>leadDetail(+el.dataset.lead));}
+ <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
+ <div class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${nameAv(l.assigned_username,"avSm")}</div>
+ <div class="leadActions"><a class="btn" data-stop="call" href="tel:${digits(l.phone)}">${t("call")}</a>
+ <a class="btn wa" data-stop="whatsapp" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
+ <a class="btn ghost" data-stop="sms" href="sms:${digits(l.phone)}">${t("sms")}</a></div>
+ ${priBtnsHtml(l)}</div>`;}
+function bindLeadRows(root){root.querySelectorAll("[data-lead]").forEach(el=>el.onclick=()=>leadDetail(+el.dataset.lead));
+ root.querySelectorAll("[data-stop]").forEach(a=>a.onclick=e=>{e.stopPropagation();
+  const card=a.closest("[data-lead]");const l=card?leads.find(x=>x.id===+card.dataset.lead):null;
+  if(l)logAct(a.dataset.stop==="call"?"call_click":a.dataset.stop,"",l);});
+ bindPriBtns(root);}
 let dashF={period:"all",from:"2026-12-01",to:new Date().toISOString().slice(0,10),emp:"all",proj:"all"};
 function dashLeads(){
  let L=visLeads();
@@ -467,7 +547,7 @@ function renderDash(){
  const fuRows=[[LL("Overdue","बकाया"),overdue,"#ef4444","overdue"],[LL("Today","आज"),todayFu,"#f59e0b","todayFu"],
   [LL("Upcoming","आने वाले"),upcoming,"#22c55e","upcoming"]];
  const team=profiles.filter(x=>x.active!==false).map(x=>{const mine=L.filter(l=>l.assigned_username===x.username);
-  return {name:x.display_name||x.username.toUpperCase(),role:x.role,leads:mine.length,
+  return {username:x.username,name:x.display_name||x.username.toUpperCase(),role:x.role,leads:mine.length,
    hot:mine.filter(l=>l.priority==="hot").length,
    vis:mine.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length,
    bk:mine.filter(l=>l.stage==="booked").length};}).filter(x=>x.leads||x.role!=="user");
@@ -515,7 +595,7 @@ function renderDash(){
    </div></div>
  </div></div>
  <div class="card"><h3 style="margin-top:0">${LL("Team performance","टीम का काम")}</h3>
-  <div class="teamStrip">${team.map(x=>`<div class="teamCard"><div class="tn">${esc(x.name)}</div>
+  <div class="teamStrip">${team.map(x=>`<div class="teamCard"><div class="tn">${avatarHtml(x.username)} ${esc(x.name)}</div>
    <div class="ts"><span>${t("leads")}</span><b>${x.leads}</b></div>
    <div class="ts"><span>🔥 ${priLab("hot")}</span><b>${x.hot}</b></div>
    <div class="ts"><span>${t("visits")}</span><b>${x.vis}</b></div>
@@ -602,12 +682,13 @@ async function leadDetail(id){
  const l=leads.find(x=>x.id===id),d=l.data||{}; if(l)logAct("lead_open","",l);
  const acts=activities.filter(a=>a.lead_id===id);
  const matches=matchProjects(d).slice(0,6);
- modal(`<h3>${esc(l.name)}</h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${esc(l.assigned_username)}</p>
+ modal(`<h3>${esc(l.name)} <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span></h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${nameAv(l.assigned_username,"avSm")}</p>
  <div class="row"><a class="btn" id="ldCall" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" id="ldWa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
  <a class="btn ghost" id="ldSms" href="sms:${digits(l.phone)}">${t("sms")}</a>
  ${!readOnly()?`<button class="ghost" id="editLead">✏️ ${L("Edit Lead","लीड बदलें")}</button>`:""}
  <button class="ghost" id="copyLead">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button></div>
+ ${priBtnsHtml(l)}
  <h4>${t("logCall")}</h4>
  <label>${t("outcome")}</label><select id="oc">${[["Connected","बात हो गई"],["No answer","फोन नहीं उठा"],["Busy","व्यस्त"],["Wrong number","गलत नंबर"],["Site visit fixed","साइट विज़िट तय"],["Site visit done","साइट विज़िट हो गई"],["Callback later","बाद में कॉल करें"],["Not interested","रुचि नहीं है"]].map(([v,h])=>`<option value="${v}">${L(v,h)}</option>`).join("")}</select>
  <label>${t("disc")}</label><textarea id="disc" rows="2"></textarea>
@@ -621,7 +702,7 @@ async function leadDetail(id){
   const type=pd.propertyType&&pd.propertyType!=="flat"?" · "+pd.propertyType:"";
   return `<div class="card lead suitable" data-proj="${p.id}"><span class="badge">${s}%</span> <b>${esc(pd.name)}</b> · ${esc(pd.location||pd.city||p.zone)} · ${esc(cfg)}${type} · ${esc(pd.price||"")} · ${esc(pd.carpetSqft||"")} sq.ft. · ${esc(pd.possession||"")}</div>`;}).join("")||'<p class="muted">—</p>'}
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
- document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));
+ document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));bindPriBtns(document);
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
  $("#copyLead").onclick=e=>copyText(`${l.name}\n${l.phone}\n${d.locationPref||""} · ${rupee(d.budget||"")} · ${d.source||""}`,e.target);
  const lc=$("#ldCall"); if(lc)lc.onclick=()=>logAct("call_click","",l);
@@ -658,7 +739,10 @@ function renderBookings(){
   const dt=dtRaw?new Date(dtRaw).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
   const proj=d.propertyInterest||d.projectName||d.locationPref||"";
   return `<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="badge">${stageLab("booked")}</span> ${repeat?`<span class="badge">${L("Repeat customer","दोबारा ग्राहक")}</span>`:""}
-  <div class="muted">${esc(l.phone)}${proj?" · "+esc(proj):""}${amt?" · "+esc(amt):""}${dt?" · "+esc(dt):""} · ${esc(l.assigned_username)}</div></div>`;};
+  <div class="muted">${esc(l.phone)}${proj?" · "+esc(proj):""}${amt?" · "+esc(amt):""}${dt?" · "+esc(dt):""} · ${nameAv(l.assigned_username,"avSm")}</div>
+  <div class="leadActions"><a class="btn" data-stop="call" href="tel:${digits(l.phone)}">${t("call")}</a>
+  <a class="btn wa" data-stop="whatsapp" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
+  <a class="btn ghost" data-stop="sms" href="sms:${digits(l.phone)}">${t("sms")}</a></div>${priBtnsHtml(l)}</div>`;};
  $("#main").innerHTML=`<h2>${t("bookings")}</h2><p class="muted">${booked.length}</p>`+
   (booked.length?booked.map(card).join("")
   :`<div class="card"><h3>${L("No bookings yet","अभी कोई बुकिंग नहीं है")}</h3><p class="muted">${L("When a lead is booked, that customer will appear here — with project, amount and date.","जब कोई लीड बुक होगी, वह ग्राहक यहाँ दिखेगा — प्रोजेक्ट, राशि और तारीख़ के साथ।")}</p></div>`)+
@@ -672,7 +756,10 @@ function renderFollow(){
  if(followMode==="upcoming")list=list.filter(l=>new Date(l.next_followup).getTime()>new Date(todayStr).getTime()+864e5-1&&!["booked","lost"].includes(l.stage));
  list=list.sort((a,b)=>a.next_followup.localeCompare(b.next_followup));
  const sub=followMode==="today"?L(" — today"," — आज के"):followMode==="overdue"?L(" — overdue"," — बकाया"):followMode==="upcoming"?L(" — upcoming"," — आने वाले"):"";
- $("#main").innerHTML=`<h2>${t("follow")}${sub}</h2>${followMode?`<p class="muted"><button class="ghost small" id="clrFollow">${L("Show all follow-ups","सभी फॉलो-अप दिखाएँ")}</button></p>`:""}`+(list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${esc(l.assigned_username)}</span></div>`).join("")||`<div class="card">${L("No follow-ups here.","यहाँ कोई फॉलो-अप नहीं है।")}</div>`);
+ $("#main").innerHTML=`<h2>${t("follow")}${sub}</h2>${followMode?`<p class="muted"><button class="ghost small" id="clrFollow">${L("Show all follow-ups","सभी फॉलो-अप दिखाएँ")}</button></p>`:""}`+(list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${nameAv(l.assigned_username,"avSm")}</span>
+  <div class="leadActions"><a class="btn" data-stop="call" href="tel:${digits(l.phone)}">${t("call")}</a>
+  <a class="btn wa" data-stop="whatsapp" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
+  <a class="btn ghost" data-stop="sms" href="sms:${digits(l.phone)}">${t("sms")}</a></div>${priBtnsHtml(l)}</div>`).join("")||`<div class="card">${L("No follow-ups here.","यहाँ कोई फॉलो-अप नहीं है।")}</div>`);
  const cf=$("#clrFollow"); if(cf)cf.onclick=()=>{followMode="";renderFollow();};
  bindLeadRows($("#main"));}
 let reminded=new Set();
@@ -876,7 +963,7 @@ function renderReports(){
    const calls=activities.filter(a=>a.username===u).length;
    const visits=ul.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length;
    const bk=ul.filter(l=>l.stage==="booked").length;
-   return `<tr><td><b>${esc(dispName(u))}</b></td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
+   return `<tr><td>${nameAv(u,"avSm")}</td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
   </table></div>
   <div class="card"><h3>${L("Stage-wise","स्थिति के अनुसार")}</h3>${barList(groupCount(LV,l=>l.stage),LV.length)}</div>`;}
  $("#main").innerHTML=`<h2>${t("reports")}</h2><div class="row" style="margin-bottom:12px">`+
@@ -902,7 +989,7 @@ function renderTagging(){
   taggings.unshift(row);logAct("tagging",$("#tgDev").value+" · "+$("#tgProj").value,leads.find(x=>x.id===row.lead_id),$("#tgProj").value);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
 
 let alogF={user:"all",period:"mtd",from:"",to:"",type:"all",q:""}, alogRows=[];
-const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"]};
+const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"],priority:["Priority changed","प्राथमिकता बदली"]};
 const alogLab=k=>ALOG_TYPES[k]?L(ALOG_TYPES[k][0],ALOG_TYPES[k][1]):k;
 function alogRange(){const now=new Date(),iso=d=>d.toISOString();
  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -936,7 +1023,7 @@ async function renderActivityLog(){
  </div><div id="alList"><p class="muted">${L("Loading…","लोड हो रहा है…")}</p></div>`;
  const draw=()=>{const rows=alogFiltered();
   $("#alList").innerHTML=`<p class="muted">${rows.length} ${L("entries","एंट्री")}</p>`+
-   (rows.map(r=>`<div class="card" style="margin-bottom:6px"><b>${esc(r.username.toUpperCase())}</b>
+   (rows.map(r=>`<div class="card" style="margin-bottom:6px">${avatarHtml(r.username,"avSm")} <b>${esc(dispName(r.username))}</b>
     <span class="badge">${esc(alogLab(r.type))}</span>
     <span class="muted">${new Date(r.created_at).toLocaleString("en-IN")}</span>
     <div>${esc(r.lead_name||"")}${r.project_name?" · "+esc(r.project_name):""}${r.detail?" · "+esc(r.detail):""}</div></div>`).join("")||
@@ -986,14 +1073,22 @@ function renderTeam(){
  <input id="thAccHex" value="${customPair?customPair[1]:"#14b8a6"}" style="margin-top:6px"></div>
  <button id="thCustom" class="${themeName==="custom"?"":"ghost"}">${L("Apply custom theme","अपनी थीम लगाएँ")}</button>
  </div></div>
+ <div class="card"><h3>📷 ${L("My Photo","मेरी फोटो")}</h3>
+ <div class="row" style="gap:14px">${avatarHtml(me.username,"avLg")}
+ <div><b>${esc(me.display_name||me.username)}</b><div class="muted">${esc(me.username)}</div>
+ <div class="row" style="margin-top:8px"><button class="small" id="myPhotoBtn" ${readOnly()?"disabled":""}>📷 ${L("Add / Change Photo","फोटो लगाएँ / बदलें")}</button>
+ ${(profiles.find(x=>x.username===me.username)||me).photo_url?`<button class="small ghost" id="myPhotoDel" ${readOnly()?"disabled":""}>✕ ${L("Remove Photo","फोटो हटाएँ")}</button>`:""}</div></div></div>
+ <p class="muted">${L("Your photo shows next to your name on the dashboard, attendance, activity log and team list.","आपकी फोटो dashboard, हाज़िरी, activity log और team list में नाम के पास दिखेगी।")}</p></div>
  <div class="card"><h3>${L("Change password","पासवर्ड बदलें")}</h3><p class="muted">${L("Change your login password here.","अपना लॉगिन पासवर्ड यहाँ से बदलें।")}</p>
  <button id="chPwd2">${L("Change password","पासवर्ड बदलें")}</button></div>
  ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>👥 ${L("Team Management","टीम मैनेजमेंट")} (${profiles.length})</h3><table>
  <tr><th>${t("name")}</th><th>User ID</th><th>${L("Tier / Role","Tier / भूमिका")}</th><th>${L("Reports to","किसके नीचे")}</th><th>${t("leads")}</th><th>${L("Login (1 web + 1 phone)","लॉगिन (1 वेब + 1 फ़ोन)")}</th><th></th></tr>
  ${[...profiles].sort((a,b)=>tierRank(a.role)-tierRank(b.role)||a.username.localeCompare(b.username)).map(pr=>{const u=pr.username;
-  return `<tr style="${pr.active===false?"opacity:.5":""}"><td><b>${esc(pr.display_name||u.toUpperCase())}</b>${pr.active===false?` <span class="badge">${L("Deactivated","बंद")}</span>`:""}</td><td>${esc(u)}</td><td>${esc(tierLab(pr.role))}</td><td>${esc(pr.manager_username?dispName(pr.manager_username):"—")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
+  return `<tr style="${pr.active===false?"opacity:.5":""}"><td>${avatarHtml(u)} <b>${esc(pr.display_name||u.toUpperCase())}</b>${pr.active===false?` <span class="badge">${L("Deactivated","बंद")}</span>`:""}</td><td>${esc(u)}</td><td>${esc(tierLab(pr.role))}</td><td>${esc(pr.manager_username?dispName(pr.manager_username):"—")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
   <td class="muted" data-dev="${esc(u)}">…</td>
   <td><button class="small ghost" data-edituser="${esc(u)}">✏️ ${L("Edit","बदलें")}</button>
+  <button class="small ghost" data-photo="${esc(u)}">📷 ${L("Photo","फोटो")}</button>
+  ${pr.photo_url?`<button class="small ghost" data-photodel="${esc(u)}">✕ ${L("Remove Photo","फोटो हटाएँ")}</button>`:""}
   ${u!=="admin"?`<button class="small ghost" data-resetpwd="${esc(u)}">🔑 ${L("Reset password","पासवर्ड रीसेट")}</button>
   <button class="small ghost" data-reset="${esc(u)}">${L("Reset login","लॉगिन रीसेट")}</button>`:""}</td></tr>`;}).join("")}
  </table><p class="muted">${L("Admin can create users, change name / User ID / tier / reporting manager, reset password and deactivate. New user sets own password on first login.","Admin नया user बना सकता है, नाम / User ID / tier / reporting manager बदल सकता है, password reset और deactivate कर सकता है। नया user पहले login पर अपना password बनाएगा।")}</p></div>
@@ -1018,6 +1113,8 @@ function renderTeam(){
  const tc=$("#thCustom"); if(tc)tc.onclick=()=>{applyTheme("custom",[$("#thPri").value,$("#thAcc").value]);saveTheme();renderTeam();};
  const tt=$("#thCustomTile"); if(tt)tt.onclick=()=>{applyTheme("custom",[$("#thPri").value,$("#thAcc").value]);saveTheme();renderTeam();};
  const cp=$("#chPwd2"); if(cp)cp.onclick=changePasswordModal;
+ const mpb=$("#myPhotoBtn"); if(mpb)mpb.onclick=()=>pickPhoto(me.username,()=>renderAll());
+ const mpd=$("#myPhotoDel"); if(mpd)mpd.onclick=async()=>{try{await setUserPhoto(me.username,null);renderAll();}catch(e){alert(e.message);}};
  const ex=$("#expCsv2"); if(ex)ex.onclick=exportCsv;
  const es=$("#expStatus"); if(es)es.onclick=exportStatus;
  const ga=$("#goAlog"); if(ga)ga.onclick=()=>goTab("alog");
@@ -1028,6 +1125,8 @@ function renderTeam(){
   }).catch(()=>{});
   const nc=$("#nuCreate"); if(nc)nc.onclick=createUser;
   document.querySelectorAll("[data-edituser]").forEach(b=>b.onclick=()=>editUserForm(b.dataset.edituser));
+  document.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>pickPhoto(b.dataset.photo,()=>renderAll()));
+  document.querySelectorAll("[data-photodel]").forEach(b=>b.onclick=async()=>{try{await setUserPhoto(b.dataset.photodel,null);renderAll();}catch(e){alert(e.message);}});
   document.querySelectorAll("[data-resetpwd]").forEach(b=>b.onclick=()=>resetUserPassword(b.dataset.resetpwd));
   document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{
    if(!confirm(L("Reset login for "+b.dataset.reset.toUpperCase()+"? Their web + phone login slots will be freed.",
@@ -1152,6 +1251,9 @@ async function createUser(){
 function editUserForm(u){
  const pr=profiles.find(x=>x.username===u);if(!pr)return;
  modal(`<h3>✏️ ${L("Edit User","User बदलें")} — ${esc(pr.display_name||u)}</h3>
+ <div class="row" style="gap:14px;margin-bottom:6px">${avatarHtml(u,"avLg")}
+ <div class="row"><button class="small" id="euPhoto">📷 ${L("Add / Change Photo","फोटो लगाएँ / बदलें")}</button>
+ ${pr.photo_url?`<button class="small ghost" id="euPhotoDel">✕ ${L("Remove Photo","फोटो हटाएँ")}</button>`:""}</div></div>
  <label>${L("Full name","पूरा नाम")}</label><input id="euName" value="${esc(pr.display_name||"")}">
  <label>User ID</label><input id="euId" value="${esc(u)}" ${u==="admin"?"disabled":""}>
  <label>${L("Tier / Role","Tier / भूमिका")}</label><select id="euRole" ${u==="admin"?"disabled":""}>${tierOptions(pr.role)}</select>
@@ -1159,6 +1261,8 @@ function editUserForm(u){
  <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="euActive" style="width:auto" ${pr.active!==false?"checked":""} ${u==="admin"?"disabled":""}> ${L("Active (uncheck = deactivate, login blocked)","Active (बंद करने पर login रुक जाएगा)")}</label>
  <p class="err" id="euErr"></p><div class="row"><button id="euSave">${t("save")}</button>
  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ $("#euPhoto").onclick=()=>pickPhoto(u,async()=>{await refreshProfiles();editUserForm(u);});
+ const epd=$("#euPhotoDel"); if(epd)epd.onclick=async()=>{try{await setUserPhoto(u,null);await refreshProfiles();editUserForm(u);}catch(e){alert(e.message);}};
  $("#euSave").onclick=async()=>{try{
   const nid=$("#euId").value.trim().toLowerCase(),role=$("#euRole").value,act=$("#euActive").checked;
   if(role==="owner"&&pr.role!=="owner"&&!confirm(L("Give full Admin access to this user?","इस user को पूरा Admin access दें?")))return;
@@ -1225,7 +1329,7 @@ async function attPopup(){
  await loadMyAtt();const row=myAtt,[cls,lab]=attStatus(row),ob=attOpenBreak(row);
  const lunchM=attBreakMins(row,["lunch"]),otherM=attBreakMins(row,["tea","short","personal","prayer"]);
  const workM=row&&row.punch_in?Math.max(0,((row.punch_out?new Date(row.punch_out):new Date())-new Date(row.punch_in))/60000-attBreakMins(row,null,row.punch_out?new Date(row.punch_out):null)):0;
- modal(`<h3>🕐 ${t("attendance")}</h3>
+ modal(`<h3>${avatarHtml(me.username)} 🕐 ${t("attendance")} — ${esc(me.display_name||me.username)}</h3>
  <p><span class="badge">${esc(lab)}</span> <span class="muted">${istDateStr()}</span></p>
  <div class="boxes">
   <div class="box"><b>Punch In</b>${row?istTime(row.punch_in):"—"}${row&&row.punch_in&&istHM(row.punch_in)>600?` <span class="badge hot">${L("Late","देर से")}</span>`:""}</div>
@@ -1292,14 +1396,14 @@ async function renderAttendance(){
   s.days++;s.work+=work;if(r.punch_in&&istHM(r.punch_in)>600)s.late++;});
  $("#atList").innerHTML=
   (Object.keys(sum).length?`<div class="boxes">${Object.entries(sum).map(([u,s])=>
-   `<div class="box"><b>${esc(dispName(u))}</b>${s.days} ${L("days","दिन")} · ${fmtHrs(s.work)} ${L("work","काम")} · ${s.late} ${L("late","देर से")}</div>`).join("")}</div>`:"")+
+   `<div class="box"><b>${nameAv(u,"avSm")}</b>${s.days} ${L("days","दिन")} · ${fmtHrs(s.work)} ${L("work","काम")} · ${s.late} ${L("late","देर से")}</div>`).join("")}</div>`:"")+
   (rows.length?`<div class="card" style="overflow:auto"><table>
   <tr><th>${L("Date","तारीख़")}</th><th>${t("name")}</th><th>Punch In</th><th>Punch Out</th>
   <th>${L("Work","काम")}</th><th>Lunch</th><th>${L("Other breaks","बाकी breaks")}</th><th>${L("Status","स्थिति")}</th></tr>
   ${rows.map(r=>{const end=r.punch_out?new Date(r.punch_out):null;
    const work=r.punch_in?Math.max(0,(((end||new Date())-new Date(r.punch_in))/60000)-attBreakMins(r,null,end)):0;
    const[cls,lab]=attStatus(r);
-   return `<tr><td>${esc(r.work_date)}</td><td><b>${esc(dispName(r.username))}</b></td>
+   return `<tr><td>${esc(r.work_date)}</td><td>${nameAv(r.username,"avSm")}</td>
    <td>${istTime(r.punch_in)}${r.punch_in&&istHM(r.punch_in)>600?` <span class="badge hot">${L("Late","देर से")}</span>`:""}</td>
    <td>${istTime(r.punch_out)}</td><td>${fmtHrs(work)}</td>
    <td>${fmtHrs(attBreakMins(r,["lunch"],end))}</td><td>${fmtHrs(attBreakMins(r,["tea","short","personal","prayer"],end))}</td>
@@ -1315,8 +1419,8 @@ async function renderIncentive(){
  const tot={};inc.forEach(x=>{tot[x.username]=(tot[x.username]||0)+(+x.amount||0);});
  const myTot=tot[me.username]||0;
  $("#incBody").innerHTML=`
- <div class="boxes"><div class="box"><b>${L("My incentive","मेरा इंसेंटिव")}</b>₹${myTot.toLocaleString("en-IN")}</div>
- ${Object.entries(tot).filter(([u])=>u!==me.username).map(([u,v])=>`<div class="box"><b>${esc(dispName(u))}</b>₹${v.toLocaleString("en-IN")}</div>`).join("")}</div>
+ <div class="boxes"><div class="box"><b>${avatarHtml(me.username,"avSm")} ${L("My incentive","मेरा इंसेंटिव")}</b>₹${myTot.toLocaleString("en-IN")}</div>
+ ${Object.entries(tot).filter(([u])=>u!==me.username).map(([u,v])=>`<div class="box"><b>${nameAv(u,"avSm")}</b>₹${v.toLocaleString("en-IN")}</div>`).join("")}</div>
  ${canAdd?`<div class="card"><h3>＋ ${L("Add Incentive","इंसेंटिव जोड़ें")}</h3><div class="filters">
   <div><label>${t("name")}</label><select id="incUser">${targets.map(x=>`<option value="${esc(x.username)}">${esc(x.display_name||x.username)} (${tierLab(x.role)})</option>`).join("")}</select></div>
   <div><label>${L("Amount (₹)","राशि (₹)")}</label><input id="incAmt" type="number" min="0" placeholder="₹"></div>
@@ -1324,7 +1428,7 @@ async function renderIncentive(){
   <button id="incAdd">${t("save")}</button></div><p class="err" id="incErr"></p></div>`:""}
  <div class="card" style="overflow:auto"><h3>${t("incentive")}</h3>
  ${inc.length?`<table><tr><th>${L("Date","तारीख़")}</th><th>${t("name")}</th><th>${L("Amount","राशि")}</th><th>${L("Note","नोट")}</th><th>${L("By","किसने")}</th>${me.role==="owner"?"<th></th>":""}</tr>
- ${inc.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString("en-IN")}</td><td><b>${esc(dispName(x.username))}</b></td>
+ ${inc.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString("en-IN")}</td><td>${nameAv(x.username,"avSm")}</td>
  <td>₹${(+x.amount||0).toLocaleString("en-IN")}</td><td>${esc(x.note||"")}</td><td>${esc(dispName(x.created_by))}</td>
  ${me.role==="owner"?`<td><button class="small ghost" data-incdel="${x.id}">✕</button></td>`:""}</tr>`).join("")}</table>`
  :`<p class="muted">${L("No incentive entries yet.","अभी कोई इंसेंटिव एंट्री नहीं है।")}</p>`}</div>
@@ -1493,6 +1597,7 @@ function drawCallerPage(){
    <div class="row" style="margin:10px 0"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
    <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
    <a class="btn ghost" href="sms:${digits(l.phone)}">SMS</a></div>
+   <div class="priBtns">${PRI_BTN.map(([k,ic])=>`<button type="button" class="priBtn ${k} ${l.priority===k?"sel":""}" data-cpri="${k}">${ic} ${priLab(k)}</button>`).join("")}</div>
    <label>${t("outcome")}</label><select class="cOc">${[["Connected","बात हो गई"],["No answer","फोन नहीं उठा"],["Busy","व्यस्त"],["Wrong number","गलत नंबर"],["Site visit fixed","साइट विज़िट तय"],["Site visit done","साइट विज़िट हो गई"],["Callback later","बाद में कॉल करें"],["Not interested","रुचि नहीं है"]].map(([v,h])=>`<option value="${v}">${L(v,h)}</option>`).join("")}</select>
    <div class="filters">
     <div><label>${t("status")}</label><select class="cSt">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","lost"].map(s=>`<option value="${s}" ${s===l.stage?"selected":""}>${stageLab(s)}</option>`).join("")}</select></div>
@@ -1510,6 +1615,9 @@ function drawCallerPage(){
  $("#cLangHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);drawCallerPage();};
  $("#cReload").onclick=()=>openCallerPage(callerToken);
  document.querySelectorAll("[data-clead]").forEach(card=>{
+  card.querySelectorAll("[data-cpri]").forEach(b=>b.onclick=()=>{
+   card.querySelector(".cPri").value=b.dataset.cpri;
+   card.querySelectorAll("[data-cpri]").forEach(x=>x.classList.toggle("sel",x===b));});
   card.querySelector(".cSave").onclick=async ev=>{
    const btn=ev.target;btn.disabled=true;
    try{const j2=await api("/rest/v1/rpc/caller_update_lead",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({
