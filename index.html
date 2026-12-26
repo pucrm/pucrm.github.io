@@ -207,9 +207,10 @@ function dashLeads(){
  if(dashF.emp!=="all")L=L.filter(l=>l.assigned_username===dashF.emp);
  if(dashF.proj!=="all")L=L.filter(l=>String((l.data||{}).projectId||"")===dashF.proj||String((l.data||{}).propertyInterest||"").toLowerCase().includes(dashF.proj.toLowerCase()));
  if(dashF.period!=="all"){const now=new Date();let from=new Date(dashF.from),to=new Date(dashF.to+"T23:59:59");
-  if(dashF.period==="today"){from=new Date(now.toDateString());to=new Date(from.getTime()+864e5-1);}
-  if(dashF.period==="week"){from=new Date(now-7*864e5);to=now;}
-  if(dashF.period==="month"){from=new Date(now.getFullYear(),now.getMonth(),1);to=now;}
+  if(dashF.period==="ftd"){from=new Date(now.toDateString());to=new Date(from.getTime()+864e5-1);}
+  if(dashF.period==="mtd"){from=new Date(now.getFullYear(),now.getMonth(),1);to=now;}
+  if(dashF.period==="qtd"){from=new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3,1);to=now;}
+  if(dashF.period==="ytd"){from=new Date(now.getFullYear(),0,1);to=now;}
   L=L.filter(l=>{const c=new Date((l.data||{}).createdAt||l.updated_at||0);return c>=from&&c<=to;});}
  return L;}
 function renderDash(){
@@ -233,7 +234,7 @@ function renderDash(){
  const emps=["all","admin","tl","user1","user2","user3","user4","user5"];
  $("#main").innerHTML=`
  <div class="card"><div class="filters">
-  <div><label>Period</label><select id="dPeriod">${[["all","All time"],["today","Today"],["week","Last 7 days"],["month","This month"],["custom","Custom"]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
+  <div><label>Period</label><select id="dPeriod">${[["ftd","FTD (For the Day)"],["mtd","MTD (Month Till Date)"],["qtd","QTD (Quarter Till Date)"],["ytd","YTD (Year Till Date)"],["all","All Time"],["custom","Custom (From–To)"]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
   <div><label>From</label><input type="date" id="dFrom" value="${dashF.from}"></div>
   <div><label>To</label><input type="date" id="dTo" value="${dashF.to}"></div>
   <div><label>Employee</label><select id="dEmp">${emps.map(e=>`<option value="${e}" ${dashF.emp===e?"selected":""}>${e==="all"?"All employees":e.toUpperCase()}</option>`).join("")}</select></div>
