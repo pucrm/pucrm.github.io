@@ -82,8 +82,8 @@ aside.collapsed .newLead .navLabel{display:none}
 aside.collapsed #sideToggle{margin:0 auto 10px}
 .layout.sbCollapsed main{max-width:1560px}
 @media(max-width:860px){#sideToggle{display:none}}
-.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--accent,#14264a);color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puMark:before{content:'';position:absolute;top:7px;left:10px;right:10px;height:3px;border-radius:2px;background:#14b8a6;transform:rotate(-4deg)}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}</style></head><body>
-<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div>
+.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#14b8a6;color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}</style></head><body>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
@@ -96,7 +96,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div><span class="tagline" id="taglineM"></span></div>
+<div class="brandRow"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><span class="tagline" id="taglineM"></span></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -233,7 +233,7 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button></div>`;
@@ -261,7 +261,7 @@ function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed
 function toggleSidebar(){sbCollapsed=!sbCollapsed;localStorage.setItem("pu_sidebar_collapsed",sbCollapsed?"1":"0");applySidebar();}
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="puName">PU <b>CRM</b></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
