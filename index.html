@@ -45,6 +45,10 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:var(--surface2);color:var(--t
 #login{max-width:400px;margin:8vh auto;padding:16px}#login img{width:100%;background:#fff;border-radius:10px;padding:6px}
 .err{color:#ff8f8f;font-size:14px;min-height:18px}.hide{display:none!important}
 .lead{cursor:pointer}.lead:hover{outline:2px solid var(--accent2)}
+#attBtn{position:fixed;left:14px;bottom:22px;z-index:35;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;background:var(--side);color:var(--text);border:2px solid rgba(45,212,191,.65);box-shadow:0 4px 14px rgba(0,0,0,.40)}
+#attBtn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#94a3b8;margin-right:6px}
+#attBtn.in .dot{background:#22c55e}#attBtn.brk .dot{background:#f59e0b}#attBtn.out .dot{background:#64748b}
+@media(max-width:860px){#attBtn{bottom:76px;left:10px;padding:8px 12px}}
 #calcFab{position:fixed;right:16px;bottom:22px;z-index:35;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,var(--calc1),var(--calc2));color:#ffffff;border:2px solid var(--accent);box-shadow:0 6px 16px rgba(20,184,166,.40),0 3px 8px rgba(0,0,0,.45);font-size:11px;font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.15;padding:0}
 .calcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .calcTile{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:14px;padding:16px;text-align:left}
@@ -121,7 +125,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.4</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.5</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -141,19 +145,20 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <main id="main"></main>
 </div></div>
 <nav id="bottomNav"></nav>
+<button id="attBtn" class="hide"><span class="dot"></span><span id="attBtnLab">Attendance</span></button>
 <div id="drawerWrap"><div id="drawerBack"></div><nav id="drawer" aria-label="Menu"></nav></div>
 <button id="calcFab" title="Calculators">🧮<br><span id="calcFabLab">Calc</span></button>
 </div>
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.4";
+const CRM_VERSION="PU CRM v1.5";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
 const $=s=>document.querySelector(s), esc=s=>rupee(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare",alog:"Activity Log",callers:"Outside Callers"},
-hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें",alog:"गतिविधि लॉग (Activity Log)",callers:"बाहर के Caller"}};
+const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Incentive",incentive:"Incentive",attendance:"Attendance",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare",alog:"Activity Log",callers:"Outside Callers"},
+hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"इंसेंटिव",incentive:"इंसेंटिव",attendance:"हाज़िरी (Attendance)",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें",alog:"गतिविधि लॉग (Activity Log)",callers:"बाहर के Caller"}};
 const t=k=>T[lang][k]||k;
 const L=(en,hi)=>lang==="hi"?hi:en; const LL=L;
 const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क हुआ"],qualified:["Qualified","योग्य"],visit_scheduled:["Visit Scheduled","साइट विज़िट तय"],visit_done:["Visit Done","साइट विज़िट हो गई"],negotiation:["Negotiation","बातचीत चल रही है"],booked:["Booked","बुकिंग हो गई"],lost:["Lost","खो गई"],all:["All","सभी"]};
@@ -274,6 +279,8 @@ async function boot(){
  const u=await api("/auth/v1/user");
  const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
  me=prof[0]; if(me)loadTheme(me.username); if(!me) throw new Error(L("Profile not found","प्रोफ़ाइल नहीं मिली"));
+ if(me.active===false){localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");tok="";me=null;showLogin();
+  $("#liErr").textContent=L("This User ID is deactivated. Please ask Admin.","यह User ID बंद है। कृपया Admin से पूछें।");return;}
  try{const reg=await api("/rest/v1/rpc/register_device",{method:"POST",body:JSON.stringify({p_device_id:deviceId(),p_kind:deviceKind(),p_label:navigator.userAgent.slice(0,80)})});
   if(reg&&String(reg).startsWith("blocked")){const kind=String(reg).includes("phone")?L("phone app","फ़ोन ऐप"):L("web (laptop/computer)","वेब (लैपटॉप/कंप्यूटर)");
    localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");tok="";me=null;showLogin();
@@ -291,7 +298,7 @@ async function boot(){
   api("/rest/v1/activities?select=*&order=created_at.desc&limit=2000").catch(()=>[]),
   api("/rest/v1/taggings?select=*&order=created_at.desc").catch(()=>[]),
   api("/rest/v1/profiles?select=*").catch(()=>[me])]);
- renderAll(); startReminders();
+ renderAll(); startReminders(); initAttBtn();
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
@@ -308,15 +315,16 @@ function changePassword(){
 function menuItems(){
  const items=[["main","dash"],["main","leads"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
   ["inventory","projects"],["inventory","builders"],["inventory","compare"]];
- if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
+ if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","tagging"]);
+ items.push(["reports","incentive"],["reports","attendance"]);
  if(me.role==="owner")items.push(["reports","callers"]); items.push(["reports","alog"],["reports","team"]);
  return items;}
 function goTab(k){closeDrawer();
- if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
+ if(["bySource","byProject","byExec","lost"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
 const BRAND="PU CRM"; /* temporary brand - change here to restore */
-const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",alog:"🕘",callers:"🔗",team:"⚙️"};
+const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",alog:"🕘",callers:"🔗",team:"⚙️",attendance:"🕐",incentive:"💰"};
 let sbCollapsed=localStorage.getItem("pu_sidebar_collapsed")==="1";
 function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed",sbCollapsed);
  const lay=document.querySelector(".layout");if(lay)lay.classList.toggle("sbCollapsed",sbCollapsed);
@@ -327,7 +335,7 @@ function openDrawer(){$("#drawerWrap").classList.add("open");$("#hambBtn").setAt
 function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove("open");const h=$("#hambBtn");if(h)h.setAttribute("aria-expanded","false");document.body.style.overflow="";}
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":L("User","यूज़र");
+ const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
  let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${esc(me.display_name)} · ${roleLabel} · ${esc(me.username)}</div>
  <button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>`;
@@ -336,7 +344,7 @@ function renderDrawer(){
   const active=(tab===k)||(tab==="reports"&&reportKind===k.replace("by","").toLowerCase());
   h+=`<button class="dNav ${active?"on":""}" data-tab="${k}"><span class="dIcon">${NAVICONS[k]||"•"}</span><span>${t(k)}</span>${k==="leads"?`<span class="muted dCount">${visLeads().length}</span>`:""}</button>`;});
  h+=`<div class="dLab">${L("Language","भाषा")}</div><div class="dLang"><button id="drawerLangEn" class="${lang==="en"?"on":""}">English</button><button id="drawerLangHi" class="${lang==="hi"?"on":""}">हिंदी</button></div>`;
- if(me.role==="owner")h+=`<div class="dLab">${L("View as","इस रूप में देखें")}</div><select id="drawerViewAs"><option value="">${L("Myself (Owner)","मैं स्वयं (Owner)")}</option>${["tl","user1","user2","user3","user4","user5"].map(u=>`<option value="${u}" ${viewAsUser===u?"selected":""}>${u.toUpperCase()}</option>`).join("")}</select>`;
+ if(me.role==="owner")h+=`<div class="dLab">${L("View as","इस रूप में देखें")}</div><select id="drawerViewAs"><option value="">${L("Myself (Owner)","मैं स्वयं (Owner)")}</option>${profiles.filter(x=>x.username!=="admin").map(x=>`<option value="${x.username}" ${viewAsUser===x.username?"selected":""}>${esc(x.display_name||x.username.toUpperCase())}</option>`).join("")}</select>`;
  if(typeof deferredInstall!=="undefined"&&deferredInstall)h+=`<button class="ghost dWide" id="drawerInstall">📲 ${L("App Install","ऐप इंस्टॉल करें")}</button>`;
  h+=`<button class="ghost dWide" id="drawerLogout">${L("Log out","लॉग आउट")}</button>`;
  $("#drawer").innerHTML=h;
@@ -366,7 +374,7 @@ function renderNav(){
  const nl=$("#newLeadBtn"); if(nl)nl.onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
  const va=$("#viewAs");
  if(me.role==="owner"){$("#viewAsWrap").classList.remove("hide");
-  va.innerHTML=`<option value="">${L("Myself (Owner)","मैं स्वयं (Owner)")}</option>`+["tl","user1","user2","user3","user4","user5"].map(u=>`<option value="${u}" ${viewAsUser===u?"selected":""}>${u.toUpperCase()}</option>`).join("");
+  va.innerHTML=`<option value="">${L("Myself (Owner)","मैं स्वयं (Owner)")}</option>`+profiles.filter(x=>x.username!=="admin").map(x=>`<option value="${x.username}" ${viewAsUser===x.username?"selected":""}>${esc(x.display_name||x.username.toUpperCase())}</option>`).join("");
   va.onchange=()=>{viewAsUser=va.value||null;renderAll();};}
  const bn=$("#viewBanner");
  if(viewAsUser){bn.classList.remove("hide");
@@ -376,12 +384,12 @@ function renderNav(){
 }
 function renderAll(){applyStatic();
  $("#langEn").classList.toggle("on",lang==="en");$("#langHi").classList.toggle("on",lang==="hi");
- const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":L("User","यूज़र");
+ const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
  $("#who").textContent=`${me.display_name} · ${roleLabel} (${me.display_name}) · ${me.username}`;
  renderNav();
  ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
    bookings:renderBookings,projects:renderProjects,builders:renderBuilders,
-   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,callers:renderCallers,team:renderTeam}[tab]||renderDash)();
+   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,callers:renderCallers,team:renderTeam,attendance:renderAttendance,incentive:renderIncentive}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
  <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
@@ -417,7 +425,7 @@ function renderDash(){
  const colors=["#2f7df6","#14b8a6","#f5b84c","#e06c9f","#8b7cf6","#5ac46a"];
  let acc=0;const segs=srcE.map(([k,v],i)=>{const a=total?acc/total*360:0;acc+=v;const b=total?acc/total*360:0;
   return `${colors[i%colors.length]} ${a}deg ${b}deg`;}).join(",");
- const emps=["all","admin","tl","user1","user2","user3","user4","user5"];
+ const emps=["all",...profiles.map(x=>x.username)];
  $("#main").innerHTML=`
  <div class="card"><div class="filters">
   <div><label>${LL("Period","अवधि")}</label><select id="dPeriod">${[["ftd",LL("FTD (For the Day)","FTD (आज का)")],["mtd",LL("MTD (Month Till Date)","MTD (महीने की 1 से आज तक)")],["qtd",LL("QTD (Quarter Till Date)","QTD (क्वार्टर शुरू से आज तक)")],["ytd",LL("YTD (Year Till Date)","YTD (साल शुरू से आज तक)")],["all",LL("All Time","पूरा समय")],["custom",LL("Custom (From–To)","अपनी तारीख़ (से–तक)")]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
@@ -523,7 +531,7 @@ async function leadDetail(id){
  <label>${t("feed")}</label><textarea id="feed" rows="2"></textarea>
  <label>${t("status")}</label><select id="st">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","booked","lost"].map(s=>`<option value="${s}" ${s===l.stage?"selected":""}>${stageLab(s)}</option>`).join("")}</select>
  <label>${t("next")}</label><input id="nf" type="datetime-local" value="${esc((l.next_followup||"").slice(0,16))}">
- ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${["admin","tl","user1","user2","user3","user4","user5"].map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
+ ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${profiles.map(x=>x.username).map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
  <p class="err" id="le"></p><div class="row"><button id="saveAct" ${readOnly()?"disabled":""}>${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>
  <h4>${t("suitable")}</h4>${matches.map(({p,s})=>{const pd=p.data;
   const cfg=String(pd.bhk||"").split(",")[0].trim();
@@ -771,23 +779,20 @@ function groupCount(list,keyFn){const m={};list.forEach(x=>{const k=keyFn(x)||"�
  return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
 function renderReports(){
  const LV=visLeads();let body="";
- const tabs=[["source",t("bySource")],["project",t("byProject")],["executive",t("byExec")],["lost",t("lost")],["commission",t("commission")]];
+ const tabs=[["source",t("bySource")],["project",t("byProject")],["executive",t("byExec")],["lost",t("lost")]];
  if(reportKind==="source")body=`<div class="card"><h3>${t("bySource")}</h3>${barList(groupCount(LV,l=>(l.data||{}).source),LV.length)}</div>`;
  else if(reportKind==="project")body=`<div class="card"><h3>${t("byProject")}</h3>${barList(groupCount(LV,l=>(l.data||{}).propertyInterest||(l.data||{}).locationPref),LV.length)}</div>`;
  else if(reportKind==="lost"){const lost=LV.filter(l=>l.stage==="lost");
   body=`<div class="card"><h3>${t("lost")} (${lost.length})</h3>${barList(groupCount(lost,l=>(l.data||{}).lostReason||L("Not recorded","लिखा नहीं है")),lost.length)}</div>`;}
- else if(reportKind==="commission"){
-  const rows=taggings.map(x=>`<tr><td>${esc(x.developer)}</td><td>${esc(x.project_name)}</td><td>${esc(x.cp_code||"")}</td><td>${esc(x.commission||"")}</td><td>${esc(x.created_by||"")}</td></tr>`).join("");
-  body=`<div class="card"><h3>${t("commission")}</h3>${taggings.length?`<table><tr><th>${L("Developer","डेवलपर")}</th><th>${L("Project","प्रोजेक्ट")}</th><th>${L("CP Code","CP कोड")}</th><th>${L("Commission","कमीशन")}</th><th>${L("By","किसने")}</th></tr>${rows}</table>`:`<p class="muted">${L("No tagging/commission entries yet. Add one from Developer Tagging.","अभी कोई टैगिंग/कमीशन एंट्री नहीं है। डेवलपर टैगिंग से एंट्री करें।")}</p>`}</div>`;}
  else{ // executive KPI
-  const users=["admin","tl","user1","user2","user3","user4","user5"];
+  const users=profiles.map(x=>x.username);
   body=`<div class="card" style="overflow:auto"><h3>${t("byExec")} — ${L("Team KPI","टीम KPI")}</h3><table>
   <tr><th>${L("Executive","एग्ज़ीक्यूटिव")}</th><th>${L("Assigned","दिए गए")}</th><th>${L("Calls","कॉल")}</th><th>${L("Visits","साइट विज़िट")}</th><th>${t("bookings")}</th><th>${L("Conversion","कन्वर्ज़न")}</th></tr>
   ${users.map(u=>{const ul=LV.filter(l=>l.assigned_username===u);
    const calls=activities.filter(a=>a.username===u).length;
    const visits=ul.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length;
    const bk=ul.filter(l=>l.stage==="booked").length;
-   return `<tr><td><b>${u.toUpperCase()}</b></td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
+   return `<tr><td><b>${esc(dispName(u))}</b></td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
   </table></div>
   <div class="card"><h3>${L("Stage-wise","स्थिति के अनुसार")}</h3>${barList(groupCount(LV,l=>l.stage),LV.length)}</div>`;}
  $("#main").innerHTML=`<h2>${t("reports")}</h2><div class="row" style="margin-bottom:12px">`+
@@ -803,9 +808,9 @@ function renderTagging(){
  <div><label>${L("Developer","डेवलपर")}</label><input id="tgDev" placeholder="${L("Developer","डेवलपर")}"></div>
  <div><label>${L("Project","प्रोजेक्ट")}</label><input id="tgProj" list="projNames" placeholder="${L("Project","प्रोजेक्ट")}"><datalist id="projNames">${projects.map(p=>`<option value="${esc(p.data.name)}">`).join("")}</datalist></div>
  <div><label>${L("CP Code","CP कोड")}</label><input id="tgCp"></div>
- <div><label>${L("Commission","कमीशन")}</label><input id="tgComm" placeholder="₹ / %"></div>
+ <div><label>${L("Incentive","इंसेंटिव")}</label><input id="tgComm" placeholder="₹ / %"></div>
  <button id="tgSave" ${readOnly()?"disabled":""}>${t("save")}</button></div><p class="err" id="tgErr"></p></div>
- <div class="card" style="overflow:auto">${taggings.length?`<table><tr><th>${L("Customer","ग्राहक")}</th><th>${L("Developer","डेवलपर")}</th><th>${L("Project","प्रोजेक्ट")}</th><th>${L("Date","तारीख़")}</th><th>${L("CP Code","CP कोड")}</th><th>${L("Commission","कमीशन")}</th><th>${L("By","किसने")}</th></tr>${rows}</table>`:`<p class="muted">${L("No tagging yet.","अभी कोई टैगिंग नहीं है।")}</p>`}</div>`;
+ <div class="card" style="overflow:auto">${taggings.length?`<table><tr><th>${L("Customer","ग्राहक")}</th><th>${L("Developer","डेवलपर")}</th><th>${L("Project","प्रोजेक्ट")}</th><th>${L("Date","तारीख़")}</th><th>${L("CP Code","CP कोड")}</th><th>${L("Incentive","इंसेंटिव")}</th><th>${L("By","किसने")}</th></tr>${rows}</table>`:`<p class="muted">${L("No tagging yet.","अभी कोई टैगिंग नहीं है।")}</p>`}</div>`;
  $("#tgSave").onclick=async()=>{if(readOnly())return;try{
   const [row]=await api("/rest/v1/taggings",{method:"POST",body:JSON.stringify({lead_id:+$("#tgLead").value,
    developer:$("#tgDev").value,project_name:$("#tgProj").value,cp_code:$("#tgCp").value,
@@ -813,7 +818,7 @@ function renderTagging(){
   taggings.unshift(row);logAct("tagging",$("#tgDev").value+" · "+$("#tgProj").value,leads.find(x=>x.id===row.lead_id),$("#tgProj").value);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
 
 let alogF={user:"all",period:"mtd",from:"",to:"",type:"all",q:""}, alogRows=[];
-const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"]};
+const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"]};
 const alogLab=k=>ALOG_TYPES[k]?L(ALOG_TYPES[k][0],ALOG_TYPES[k][1]):k;
 function alogRange(){const now=new Date(),iso=d=>d.toISOString();
  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -828,8 +833,7 @@ function alogFiltered(){const q=alogF.q.toLowerCase();
  return alogRows.filter(r=>(alogF.user==="all"||r.username===alogF.user)&&(alogF.type==="all"||r.type===alogF.type)&&
   (!q||[r.username,r.type,alogLab(r.type),r.detail,r.lead_name,r.project_name,new Date(r.created_at).toLocaleString("en-IN"),r.created_at].join(" ").toLowerCase().includes(q)));}
 async function renderActivityLog(){
- const users=me.role==="owner"?["admin","tl","user1","user2","user3","user4","user5"]:
-   me.role==="tl"?["tl","user1","user2","user3","user4","user5"]:[me.username];
+ const users=profiles.map(x=>x.username);
  if(me.role==="user")alogF.user=me.username;
  const [from,to]=alogRange();
  const fmt=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
@@ -878,7 +882,7 @@ function exportStatus(){if(me.role!=="owner")return alert(L("Only Admin can down
  downloadFile("pu-crm-status.csv","﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\n"));}
 
 function renderTeam(){
- const users=["admin","tl","user1","user2","user3","user4","user5"];
+ const users=profiles.map(x=>x.username);
  $("#main").innerHTML=`<h2>${t("team")}</h2>
  <p class="muted"><span class="badge">${CRM_VERSION}</span></p>
  <div class="card"><h3>🎨 ${L("Theme","थीम")}</h3>
@@ -900,13 +904,23 @@ function renderTeam(){
  </div></div>
  <div class="card"><h3>${L("Change password","पासवर्ड बदलें")}</h3><p class="muted">${L("Change your login password here.","अपना लॉगिन पासवर्ड यहाँ से बदलें।")}</p>
  <button id="chPwd2">${L("Change password","पासवर्ड बदलें")}</button></div>
- ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>${L("Team","टीम")}</h3><table>
- <tr><th>${t("name")}</th><th>User ID</th><th>${L("Role","भूमिका")}</th><th>${t("leads")}</th><th>${L("Login (1 web + 1 phone)","लॉगिन (1 वेब + 1 फ़ोन)")}</th><th></th></tr>
- ${users.map(u=>{const p=profiles.find(x=>x.username===u)||{};
-  return `<tr><td><b>${esc(p.display_name||u.toUpperCase())}</b></td><td>${u}</td><td>${esc(p.role||"")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
-  <td class="muted" data-dev="${u}">…</td>
-  <td>${u!=="admin"?`<button class="small ghost" data-reset="${u}">${L("Reset login","लॉगिन रीसेट")}</button>`:""}</td></tr>`;}).join("")}
- </table><p class="muted">${L("If someone forgets their password, Admin can reset it. Every user sets their own password on first login.","कोई पासवर्ड भूल जाए तो Admin उसे रीसेट कर सकता है। हर यूज़र पहले लॉगिन पर अपना पासवर्ड बनाता है।")}</p></div>
+ ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>👥 ${L("Team Management","टीम मैनेजमेंट")} (${profiles.length})</h3><table>
+ <tr><th>${t("name")}</th><th>User ID</th><th>${L("Tier / Role","Tier / भूमिका")}</th><th>${L("Reports to","किसके नीचे")}</th><th>${t("leads")}</th><th>${L("Login (1 web + 1 phone)","लॉगिन (1 वेब + 1 फ़ोन)")}</th><th></th></tr>
+ ${[...profiles].sort((a,b)=>tierRank(a.role)-tierRank(b.role)||a.username.localeCompare(b.username)).map(pr=>{const u=pr.username;
+  return `<tr style="${pr.active===false?"opacity:.5":""}"><td><b>${esc(pr.display_name||u.toUpperCase())}</b>${pr.active===false?` <span class="badge">${L("Deactivated","बंद")}</span>`:""}</td><td>${esc(u)}</td><td>${esc(tierLab(pr.role))}</td><td>${esc(pr.manager_username?dispName(pr.manager_username):"—")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
+  <td class="muted" data-dev="${esc(u)}">…</td>
+  <td><button class="small ghost" data-edituser="${esc(u)}">✏️ ${L("Edit","बदलें")}</button>
+  ${u!=="admin"?`<button class="small ghost" data-resetpwd="${esc(u)}">🔑 ${L("Reset password","पासवर्ड रीसेट")}</button>
+  <button class="small ghost" data-reset="${esc(u)}">${L("Reset login","लॉगिन रीसेट")}</button>`:""}</td></tr>`;}).join("")}
+ </table><p class="muted">${L("Admin can create users, change name / User ID / tier / reporting manager, reset password and deactivate. New user sets own password on first login.","Admin नया user बना सकता है, नाम / User ID / tier / reporting manager बदल सकता है, password reset और deactivate कर सकता है। नया user पहले login पर अपना password बनाएगा।")}</p></div>
+ <div class="card"><h3>＋ ${L("Create New User","नया User बनाएँ")}</h3><div class="filters">
+ <div><label>${L("Full name","पूरा नाम")}</label><input id="nuName" placeholder="${L("e.g. Rahul Sharma","जैसे राहुल शर्मा")}"></div>
+ <div><label>User ID</label><input id="nuId" placeholder="${L("e.g. rahul / user6","जैसे rahul / user6")}"></div>
+ <div><label>${L("Temporary password (8+)","अस्थायी पासवर्ड (8+)")}</label><input id="nuPwd" placeholder="••••••••"></div>
+ <div><label>${L("Tier / Role","Tier / भूमिका")}</label><select id="nuRole">${tierOptions("user")}</select></div>
+ <div><label>${L("Reports to (manager)","किसके नीचे (manager)")}</label><select id="nuMgr">${managerOptions("tl")}</select></div>
+ <button id="nuCreate">${L("Create User","User बनाएँ")}</button></div>
+ <p class="err" id="nuErr"></p><p class="muted" id="nuOk"></p></div>
  <div class="card"><h3>${L("Import / Export","इंपोर्ट / एक्सपोर्ट")}</h3><div class="row">
  <button class="ghost" id="expCsv2">⬇ ${L("Export Leads CSV","लीड्स CSV निकालें")}</button>
  <button class="ghost" id="expStatus">⬇ ${L("Download Status CSV","स्टेटस CSV डाउनलोड")}</button>
@@ -928,6 +942,9 @@ function renderTeam(){
    document.querySelectorAll("[data-dev]").forEach(td=>{const mine=devs.filter(d=>d.username===td.dataset.dev);
     td.textContent=mine.length?mine.map(d=>(d.kind==="phone"?"📱":"💻")+" "+new Date(d.last_seen_at).toLocaleDateString("en-IN")).join(" · "):"—";});
   }).catch(()=>{});
+  const nc=$("#nuCreate"); if(nc)nc.onclick=createUser;
+  document.querySelectorAll("[data-edituser]").forEach(b=>b.onclick=()=>editUserForm(b.dataset.edituser));
+  document.querySelectorAll("[data-resetpwd]").forEach(b=>b.onclick=()=>resetUserPassword(b.dataset.resetpwd));
   document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{
    if(!confirm(L("Reset login for "+b.dataset.reset.toUpperCase()+"? Their web + phone login slots will be freed.",
      b.dataset.reset.toUpperCase()+" का लॉगिन रीसेट करें? उनके वेब + फ़ोन लॉगिन खाली हो जाएँगे।")))return;
@@ -1024,6 +1041,220 @@ function editProjectForm(p){
    projects.push(row);p=row;}
   closeModal();renderAll();projectDetail(p.id);
  }catch(e){$("#ep_err").textContent=e.message;}};}
+
+
+/* ===== v1.5 Attendance + Team Management + Incentive ===== */
+const tierRank=r=>({owner:0,senior_tl:1,tl:2,user:3}[r]??4);
+const tierLab=r=>({owner:"Admin",senior_tl:"Senior TL",tl:"TL",user:L("User","यूज़र")}[r]||r||"");
+const dispName=u=>{const p=profiles.find(x=>x.username===u);return p?(p.display_name||u.toUpperCase()):String(u||"").toUpperCase();};
+const tierOptions=sel=>[["user",L("User","यूज़र")],["tl","TL"],["senior_tl","Senior TL"],["owner","Admin"]]
+ .map(([v,lab])=>`<option value="${v}" ${v===sel?"selected":""}>${lab}</option>`).join("");
+const managerOptions=(sel,exclude)=>`<option value="">— ${L("None (directly under Admin)","कोई नहीं (सीधे Admin के नीचे)")} —</option>`+
+ profiles.filter(x=>x.username!==exclude&&x.role!=="user")
+ .map(x=>`<option value="${esc(x.username)}" ${x.username===sel?"selected":""}>${esc(x.display_name||x.username)} (${tierLab(x.role)})</option>`).join("");
+async function refreshProfiles(){try{profiles=await api("/rest/v1/profiles?select=*");}catch(e){}}
+async function createUser(){
+ const name=$("#nuName").value.trim(),uid=$("#nuId").value.trim().toLowerCase(),pwd=$("#nuPwd").value,
+  role=$("#nuRole").value,mgr=$("#nuMgr").value;
+ $("#nuErr").textContent="";$("#nuOk").textContent="";
+ if(!name||!uid||pwd.length<8){$("#nuErr").textContent=L("Name, User ID and 8+ character temporary password are required.","नाम, User ID और 8+ अक्षर का अस्थायी पासवर्ड ज़रूरी है।");return;}
+ if(role==="owner"&&!confirm(L("Create another Admin with full access?","पूरे access वाला एक और Admin बनाएँ?")))return;
+ try{await api("/rest/v1/rpc/admin_create_user",{method:"POST",body:JSON.stringify(
+   {p_username:uid,p_password:pwd,p_display_name:name,p_role:role,p_manager:mgr})});
+  logAct("team_mgmt","user created: "+uid+" ("+role+")");
+  await refreshProfiles();renderTeam();
+  const ok=$("#nuOk");if(ok)ok.textContent=L("✓ User created: ","✓ User बन गया: ")+uid+L(" — give them this User ID + temporary password; they will set their own password on first login."," — उन्हें यह User ID + अस्थायी पासवर्ड दें; पहले login पर वो अपना पासवर्ड बनाएँगे।");
+ }catch(e){$("#nuErr").textContent=e.message;}}
+function editUserForm(u){
+ const pr=profiles.find(x=>x.username===u);if(!pr)return;
+ modal(`<h3>✏️ ${L("Edit User","User बदलें")} — ${esc(pr.display_name||u)}</h3>
+ <label>${L("Full name","पूरा नाम")}</label><input id="euName" value="${esc(pr.display_name||"")}">
+ <label>User ID</label><input id="euId" value="${esc(u)}" ${u==="admin"?"disabled":""}>
+ <label>${L("Tier / Role","Tier / भूमिका")}</label><select id="euRole" ${u==="admin"?"disabled":""}>${tierOptions(pr.role)}</select>
+ <label>${L("Reports to (manager)","किसके नीचे (manager)")}</label><select id="euMgr">${managerOptions(pr.manager_username||"",u)}</select>
+ <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="euActive" style="width:auto" ${pr.active!==false?"checked":""} ${u==="admin"?"disabled":""}> ${L("Active (uncheck = deactivate, login blocked)","Active (बंद करने पर login रुक जाएगा)")}</label>
+ <p class="err" id="euErr"></p><div class="row"><button id="euSave">${t("save")}</button>
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ $("#euSave").onclick=async()=>{try{
+  const nid=$("#euId").value.trim().toLowerCase(),role=$("#euRole").value,act=$("#euActive").checked;
+  if(role==="owner"&&pr.role!=="owner"&&!confirm(L("Give full Admin access to this user?","इस user को पूरा Admin access दें?")))return;
+  if(!act&&pr.active!==false&&!confirm(L("Deactivate "+u+"? Their login will stop immediately.",""+u+" को बंद करें? उनका login तुरंत रुक जाएगा।")))return;
+  await api("/rest/v1/rpc/admin_update_user",{method:"POST",body:JSON.stringify(
+   {p_old:u,p_new:nid,p_display_name:$("#euName").value.trim(),p_role:role,
+    p_manager:$("#euMgr").value,p_active:act})});
+  logAct("team_mgmt","user edited: "+u+(nid!==u?" → "+nid:"")+" ("+role+(act?"":", deactivated")+")");
+  await refreshProfiles();closeModal();renderAll();
+ }catch(e){$("#euErr").textContent=e.message;}};}
+function resetUserPassword(u){
+ modal(`<h3>🔑 ${L("Reset password","पासवर्ड रीसेट")} — ${esc(dispName(u))} (${esc(u)})</h3>
+ <p class="muted">${L("Set a temporary password. The user will be logged out everywhere and must set their own password on next login.","अस्थायी पासवर्ड बनाएँ। User हर जगह से logout हो जाएगा और अगले login पर अपना पासवर्ड बनाएगा।")}</p>
+ <label>${L("Temporary password (8+)","अस्थायी पासवर्ड (8+)")}</label><input id="rpPwd" placeholder="••••••••">
+ <p class="err" id="rpErr"></p><div class="row"><button id="rpSave">${L("Reset","रीसेट करें")}</button>
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ $("#rpSave").onclick=async()=>{const pwd=$("#rpPwd").value;
+  if(pwd.length<8){$("#rpErr").textContent=L("Password must be at least 8 characters.","पासवर्ड कम से कम 8 अक्षर का हो।");return;}
+  try{await api("/rest/v1/rpc/admin_reset_password",{method:"POST",body:JSON.stringify({p_username:u,p_password:pwd})});
+   logAct("team_mgmt","password reset: "+u);closeModal();
+   alert(L("✓ Password reset for "+u+". Give them the temporary password.","✓ "+u+" का पासवर्ड रीसेट हो गया। उन्हें अस्थायी पासवर्ड दे दें।"));
+  }catch(e){$("#rpErr").textContent=e.message;}};}
+
+/* ---- Attendance ---- */
+const BREAKS={lunch:["Lunch Break","Lunch Break (खाना)"],tea:["Tea Break","Tea Break (चाय)"],
+ short:["Short Break","Short Break (छोटा break)"],personal:["Personal Break","Personal Break"],
+ prayer:["Prayer Break","Prayer Break (प्रार्थना)"]};
+const breakLab=k=>BREAKS[k]?L(BREAKS[k][0],BREAKS[k][1]):k;
+const istDateStr=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const istTime=d=>d?new Date(d).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}):"—";
+const istHM=d=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(d));
+ return (+p.find(x=>x.type==="hour").value)*60+(+p.find(x=>x.type==="minute").value);};
+let myAtt=null;
+const attBreakMins=(row,types,endCap)=>{let m=0;(row&&row.breaks||[]).forEach(b=>{
+ if(types&&!types.includes(b.type))return;
+ const st=new Date(b.start),en=b.end?new Date(b.end):(endCap||new Date());
+ m+=Math.max(0,(en-st)/60000);});return m;};
+const attOpenBreak=row=>(row&&row.breaks||[]).find(b=>!b.end)||null;
+const fmtHrs=m=>{m=Math.round(m);return Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m";};
+function attStatus(row){
+ if(!row||!row.punch_in)return["",L("Not punched in","Punch In नहीं हुआ")];
+ if(row.punch_out)return["out",L("Punched out","Punch Out हो गया")];
+ if(attOpenBreak(row))return["brk",L("On Break","Break पर")+" · "+breakLab(attOpenBreak(row).type)];
+ return["in",L("Working","काम पर")];}
+async function loadMyAtt(){
+ try{const rows=await api("/rest/v1/attendance?select=*&username=eq."+encodeURIComponent(me.username)+
+   "&work_date=eq."+istDateStr());myAtt=rows[0]||null;}catch(e){myAtt=null;}
+ paintAttBtn();}
+function paintAttBtn(){const b=$("#attBtn");if(!b||!me)return;
+ const[cls,lab]=attStatus(myAtt);b.className=cls;b.classList.remove("hide");
+ b.title=lab;$("#attBtnLab").textContent=L("Attendance","हाज़िरी")+(cls==="brk"?" · "+L("On Break","Break पर"):cls==="in"?" · "+L("In","In"):"");}
+function initAttBtn(){const b=$("#attBtn");if(b)b.onclick=()=>{if(readOnly())return alert(t("readOnly"));attPopup();};
+ loadMyAtt();}
+async function attSave(patch){
+ if(myAtt){const[row]=await api("/rest/v1/attendance?id=eq."+myAtt.id,{method:"PATCH",
+   body:JSON.stringify({...patch,updated_at:new Date().toISOString()})});myAtt=row;}
+ else{const[row]=await api("/rest/v1/attendance",{method:"POST",body:JSON.stringify(
+   {username:me.username,work_date:istDateStr(),breaks:[],...patch})});myAtt=row;}
+ paintAttBtn();}
+async function attPopup(){
+ await loadMyAtt();const row=myAtt,[cls,lab]=attStatus(row),ob=attOpenBreak(row);
+ const lunchM=attBreakMins(row,["lunch"]),otherM=attBreakMins(row,["tea","short","personal","prayer"]);
+ const workM=row&&row.punch_in?Math.max(0,((row.punch_out?new Date(row.punch_out):new Date())-new Date(row.punch_in))/60000-attBreakMins(row,null,row.punch_out?new Date(row.punch_out):null)):0;
+ modal(`<h3>🕐 ${t("attendance")}</h3>
+ <p><span class="badge">${esc(lab)}</span> <span class="muted">${istDateStr()}</span></p>
+ <div class="boxes">
+  <div class="box"><b>Punch In</b>${row?istTime(row.punch_in):"—"}${row&&row.punch_in&&istHM(row.punch_in)>600?` <span class="badge hot">${L("Late","देर से")}</span>`:""}</div>
+  <div class="box"><b>Punch Out</b>${row?istTime(row.punch_out):"—"}</div>
+  <div class="box"><b>${L("Work","काम")}</b>${fmtHrs(workM)}</div>
+  <div class="box"><b>Lunch</b>${fmtHrs(lunchM)} / 1h 00m</div>
+  <div class="box"><b>${L("Other breaks","बाकी breaks")}</b>${fmtHrs(otherM)} / 0h 30m</div>
+ </div>
+ ${row&&row.breaks&&row.breaks.length?`<p class="muted">${row.breaks.map(b=>esc(breakLab(b.type))+" "+istTime(b.start)+"–"+(b.end?istTime(b.end):L("now","अभी"))).join(" · ")}</p>`:""}
+ <p class="err" id="attErr"></p>
+ <div class="row" style="flex-wrap:wrap">
+ ${!row||!row.punch_in?`<button id="attIn">▶ Punch In</button>`:""}
+ ${row&&row.punch_in&&!row.punch_out&&!ob?Object.keys(BREAKS).map(k=>`<button class="ghost" data-break="${k}">☕ ${breakLab(k)}</button>`).join(""):""}
+ ${ob?`<button id="attBreakEnd">⏹ ${L("End Break","Break ख़त्म करें")}</button>`:""}
+ ${row&&row.punch_in&&!row.punch_out?`<button class="ghost" id="attOut">⏏ Punch Out</button>`:""}
+ </div>
+ <div class="row" style="margin-top:12px"><button class="ghost" id="attReport">📋 ${L("Attendance Report","हाज़िरी Report")}</button>
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ const err=e=>{$("#attErr").textContent=e.message;};
+ const bi=$("#attIn");if(bi)bi.onclick=async()=>{try{await attSave({punch_in:new Date().toISOString()});
+   logAct("punch_in",istTime(myAtt.punch_in)+(istHM(myAtt.punch_in)>600?" (late)":""));attPopup();}catch(e){err(e);}};
+ document.querySelectorAll("[data-break]").forEach(b=>b.onclick=async()=>{try{
+   const nb=[...(myAtt.breaks||[]),{type:b.dataset.break,start:new Date().toISOString(),end:null}];
+   await attSave({breaks:nb});logAct("break_start",breakLab(b.dataset.break));attPopup();}catch(e){err(e);}});
+ const be=$("#attBreakEnd");if(be)be.onclick=async()=>{try{
+   const nb=(myAtt.breaks||[]).map(x=>x.end?x:{...x,end:new Date().toISOString()});
+   await attSave({breaks:nb});logAct("break_end",ob?breakLab(ob.type):"");attPopup();}catch(e){err(e);}};
+ const bo=$("#attOut");if(bo)bo.onclick=async()=>{try{
+   const now=new Date().toISOString();
+   const nb=(myAtt.breaks||[]).map(x=>x.end?x:{...x,end:now});
+   await attSave({breaks:nb,punch_out:now});logAct("punch_out",istTime(now));attPopup();}catch(e){err(e);}};
+ $("#attReport").onclick=()=>{closeModal();goTab("attendance");};}
+let attF={user:"all",period:"mtd",from:"",to:""};
+async function renderAttendance(){
+ const users=profiles.map(x=>x.username);
+ if(me.role==="user")attF.user=me.username;
+ const now=new Date();let from,to=now;
+ if(attF.period==="ftd")from=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ else if(attF.period==="qtd")from=new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3,1);
+ else if(attF.period==="ytd")from=new Date(now.getFullYear(),0,1);
+ else if(attF.period==="custom"&&attF.from){from=new Date(attF.from+"T00:00:00");to=attF.to?new Date(attF.to+"T23:59:59"):now;}
+ else from=new Date(now.getFullYear(),now.getMonth(),1);
+ $("#main").innerHTML=`<h2>🕐 ${t("attendance")} ${L("Report","Report")}</h2>
+ <p class="muted">${L("Punch in after 10:00 AM (IST) counts as late. Lunch break 1 hour, other breaks 30 minutes total.","सुबह 10:00 बजे (IST) के बाद Punch In = देर से। Lunch break 1 घंटा, बाकी breaks कुल 30 मिनट।")}</p>
+ <div class="filters">
+ <select id="atUser" ${me.role==="user"?"disabled":""}><option value="all" ${attF.user==="all"?"selected":""}>${L("All users","सभी यूज़र")}</option>
+ ${users.map(u=>`<option value="${esc(u)}" ${attF.user===u?"selected":""}>${esc(dispName(u))}</option>`).join("")}</select>
+ <select id="atPeriod">${[["ftd","FTD"],["mtd","MTD"],["qtd","QTD"],["ytd","YTD"],["custom",L("Custom","अपनी तारीख़")]].map(([k,lab])=>`<option value="${k}" ${attF.period===k?"selected":""}>${lab}</option>`).join("")}</select>
+ ${attF.period==="custom"?`<input type="date" id="atFrom" value="${attF.from}"><input type="date" id="atTo" value="${attF.to}">`:""}
+ <button class="ghost" id="atPunch">🕐 Punch In / Out</button></div>
+ <div id="atList"><p class="muted">${L("Loading…","लोड हो रहा है…")}</p></div>`;
+ $("#atUser").onchange=e=>{attF.user=e.target.value;renderAttendance();};
+ $("#atPeriod").onchange=e=>{attF.period=e.target.value;renderAttendance();};
+ const af=$("#atFrom"),at=$("#atTo");
+ if(af)af.onchange=e=>{attF.from=e.target.value;renderAttendance();};
+ if(at)at.onchange=e=>{attF.to=e.target.value;renderAttendance();};
+ $("#atPunch").onclick=()=>{if(readOnly())return alert(t("readOnly"));attPopup();};
+ let rows=[];try{rows=await api("/rest/v1/attendance?select=*&work_date=gte."+istDateStr(from)+
+   "&work_date=lte."+istDateStr(to)+"&order=work_date.desc,username&limit=3000");}catch(e){}
+ if(attF.user!=="all")rows=rows.filter(r=>r.username===attF.user);
+ const sum={};rows.forEach(r=>{const end=r.punch_out?new Date(r.punch_out):null;
+  const work=r.punch_in?Math.max(0,(((end||new Date())-new Date(r.punch_in))/60000)-attBreakMins(r,null,end)):0;
+  const s=sum[r.username]=sum[r.username]||{days:0,work:0,late:0};
+  s.days++;s.work+=work;if(r.punch_in&&istHM(r.punch_in)>600)s.late++;});
+ $("#atList").innerHTML=
+  (Object.keys(sum).length?`<div class="boxes">${Object.entries(sum).map(([u,s])=>
+   `<div class="box"><b>${esc(dispName(u))}</b>${s.days} ${L("days","दिन")} · ${fmtHrs(s.work)} ${L("work","काम")} · ${s.late} ${L("late","देर से")}</div>`).join("")}</div>`:"")+
+  (rows.length?`<div class="card" style="overflow:auto"><table>
+  <tr><th>${L("Date","तारीख़")}</th><th>${t("name")}</th><th>Punch In</th><th>Punch Out</th>
+  <th>${L("Work","काम")}</th><th>Lunch</th><th>${L("Other breaks","बाकी breaks")}</th><th>${L("Status","स्थिति")}</th></tr>
+  ${rows.map(r=>{const end=r.punch_out?new Date(r.punch_out):null;
+   const work=r.punch_in?Math.max(0,(((end||new Date())-new Date(r.punch_in))/60000)-attBreakMins(r,null,end)):0;
+   const[cls,lab]=attStatus(r);
+   return `<tr><td>${esc(r.work_date)}</td><td><b>${esc(dispName(r.username))}</b></td>
+   <td>${istTime(r.punch_in)}${r.punch_in&&istHM(r.punch_in)>600?` <span class="badge hot">${L("Late","देर से")}</span>`:""}</td>
+   <td>${istTime(r.punch_out)}</td><td>${fmtHrs(work)}</td>
+   <td>${fmtHrs(attBreakMins(r,["lunch"],end))}</td><td>${fmtHrs(attBreakMins(r,["tea","short","personal","prayer"],end))}</td>
+   <td>${esc(lab)}</td></tr>`;}).join("")}</table></div>`
+  :`<p class="muted">${L("No attendance in this period.","इस समय में कोई हाज़िरी नहीं है।")}</p>`);}
+
+/* ---- Incentive ---- */
+async function renderIncentive(){
+ $("#main").innerHTML=`<h2>💰 ${t("incentive")}</h2><div id="incBody"><p class="muted">${L("Loading…","लोड हो रहा है…")}</p></div>`;
+ let inc=[];try{inc=await api("/rest/v1/incentives?select=*&order=created_at.desc&limit=1000");}catch(e){}
+ const canAdd=me.role!=="user"&&!readOnly();
+ const targets=profiles.filter(x=>me.role==="owner"||x.username!==me.username);
+ const tot={};inc.forEach(x=>{tot[x.username]=(tot[x.username]||0)+(+x.amount||0);});
+ const myTot=tot[me.username]||0;
+ $("#incBody").innerHTML=`
+ <div class="boxes"><div class="box"><b>${L("My incentive","मेरा इंसेंटिव")}</b>₹${myTot.toLocaleString("en-IN")}</div>
+ ${Object.entries(tot).filter(([u])=>u!==me.username).map(([u,v])=>`<div class="box"><b>${esc(dispName(u))}</b>₹${v.toLocaleString("en-IN")}</div>`).join("")}</div>
+ ${canAdd?`<div class="card"><h3>＋ ${L("Add Incentive","इंसेंटिव जोड़ें")}</h3><div class="filters">
+  <div><label>${t("name")}</label><select id="incUser">${targets.map(x=>`<option value="${esc(x.username)}">${esc(x.display_name||x.username)} (${tierLab(x.role)})</option>`).join("")}</select></div>
+  <div><label>${L("Amount (₹)","राशि (₹)")}</label><input id="incAmt" type="number" min="0" placeholder="₹"></div>
+  <div><label>${L("Note","नोट")}</label><input id="incNote" placeholder="${L("Booking / project","बुकिंग / प्रोजेक्ट")}"></div>
+  <button id="incAdd">${t("save")}</button></div><p class="err" id="incErr"></p></div>`:""}
+ <div class="card" style="overflow:auto"><h3>${t("incentive")}</h3>
+ ${inc.length?`<table><tr><th>${L("Date","तारीख़")}</th><th>${t("name")}</th><th>${L("Amount","राशि")}</th><th>${L("Note","नोट")}</th><th>${L("By","किसने")}</th>${me.role==="owner"?"<th></th>":""}</tr>
+ ${inc.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString("en-IN")}</td><td><b>${esc(dispName(x.username))}</b></td>
+ <td>₹${(+x.amount||0).toLocaleString("en-IN")}</td><td>${esc(x.note||"")}</td><td>${esc(dispName(x.created_by))}</td>
+ ${me.role==="owner"?`<td><button class="small ghost" data-incdel="${x.id}">✕</button></td>`:""}</tr>`).join("")}</table>`
+ :`<p class="muted">${L("No incentive entries yet.","अभी कोई इंसेंटिव एंट्री नहीं है।")}</p>`}</div>
+ <div class="card" style="overflow:auto"><h3>${L("Developer Tagging incentive","डेवलपर टैगिंग इंसेंटिव")}</h3>
+ ${taggings.length?`<table><tr><th>${L("Developer","डेवलपर")}</th><th>${L("Project","प्रोजेक्ट")}</th><th>CP Code</th><th>${t("incentive")}</th><th>${L("By","किसने")}</th></tr>
+ ${taggings.map(x=>`<tr><td>${esc(x.developer)}</td><td>${esc(x.project_name)}</td><td>${esc(x.cp_code||"")}</td><td>${esc(x.commission||"")}</td><td>${esc(dispName(x.created_by))}</td></tr>`).join("")}</table>`
+ :`<p class="muted">${L("No tagging entries yet.","अभी कोई टैगिंग एंट्री नहीं है।")}</p>`}</div>`;
+ const add=$("#incAdd");if(add)add.onclick=async()=>{try{
+  const amt=parseFloat($("#incAmt").value);if(!amt||amt<=0)throw new Error(L("Enter amount","राशि लिखें"));
+  await api("/rest/v1/incentives",{method:"POST",body:JSON.stringify(
+   {username:$("#incUser").value,amount:amt,note:$("#incNote").value.trim(),created_by:me.username})});
+  logAct("incentive","₹"+amt+" → "+$("#incUser").value);renderIncentive();
+ }catch(e){$("#incErr").textContent=e.message;}};
+ document.querySelectorAll("[data-incdel]").forEach(b=>b.onclick=async()=>{
+  if(!confirm(L("Delete this incentive entry?","यह इंसेंटिव एंट्री हटाएँ?")))return;
+  await api("/rest/v1/incentives?id=eq."+b.dataset.incdel,{method:"DELETE"});renderIncentive();});}
+
 
 /* ===== v1.4 Outside Caller Links ===== */
 let callerShares=[];
