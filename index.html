@@ -69,6 +69,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 #bottomNav button{background:transparent;color:var(--text);border-radius:0;padding:13px 15px;white-space:nowrap}
 #bottomNav button.on{background:var(--active);color:var(--accent)}
 #calcFab{bottom:84px}.sheet{margin:0}.modal{padding:0}.sheet{border-radius:0;min-height:100%}}
+aside{transition:width .25s ease,padding .25s ease}
+aside.collapsed{width:66px;padding:14px 7px;overflow-x:hidden}
+aside.collapsed .tag,aside.collapsed h5,aside.collapsed .navLabel,aside.collapsed .navCount{display:none}
+aside.collapsed .logo{height:46px;object-fit:contain}
+aside.collapsed button.nav{justify-content:center;padding:11px 4px}
+aside.collapsed .navIcon{font-size:21px;line-height:1}
+aside .navIcon{margin-right:9px;font-size:16px;flex:0 0 auto}
+aside.collapsed .newLead{padding:11px 4px;font-size:18px}
+aside.collapsed .newLead .navLabel{display:none}
+#sideToggle{width:100%;margin:0 0 10px;padding:7px 10px;font-size:15px}
+.layout.sbCollapsed main{max-width:1560px}
+@media(max-width:860px){#sideToggle{display:none}}
 .themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}</style></head><body>
 <div id="login" class="hide"><div class="card"><img src="logo.png" alt="PropUptake">
 <h2 id="liTitle">PropUptake CRM Login</h2>
@@ -239,15 +251,24 @@ function goTab(k){
  if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
+const NAVICONS={dash:"🏠",leads:"👥",customers:"🤝",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",team:"⚙️"};
+let sbCollapsed=localStorage.getItem("pu_sidebar_collapsed")==="1";
+function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed",sbCollapsed);
+ const lay=document.querySelector(".layout");if(lay)lay.classList.toggle("sbCollapsed",sbCollapsed);
+ const tg=$("#sideToggle");if(tg){tg.textContent=sbCollapsed?"»":"«";tg.title=sbCollapsed?L("Expand sidebar (double-click)","साइडबार चौड़ा करें (डबल-क्लिक)"):L("Collapse sidebar (double-click)","साइडबार पतला करें (डबल-क्लिक)");}}
+function toggleSidebar(){sbCollapsed=!sbCollapsed;localStorage.setItem("pu_sidebar_collapsed",sbCollapsed?"1":"0");applySidebar();}
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  let side=`<img class="logo" src="logo.png" alt="PropUptake"><div class="tag">${L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक")}</div>
- <button class="newLead" id="newLeadBtn">${t("newLead")}</button>`,last="";
+ <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
+ <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
  items.forEach(([g,k])=>{if(g!==last){side+=`<h5>${groups[g]}</h5>`;last=g;}
   const active=(tab===k)||(tab==="reports"&&reportKind===k.replace("by","").toLowerCase());
-  side+=`<button class="nav ${active?"on":""}" data-tab="${k}"><span>${t(k)}</span>${k==="leads"?`<span class="muted">${visLeads().length}</span>`:""}</button>`;});
- $("#sidebar").innerHTML=side;
+  side+=`<button class="nav ${active?"on":""}" data-tab="${k}" title="${t(k)}"><span><span class="navIcon">${NAVICONS[k]||"•"}</span><span class="navLabel">${t(k)}</span></span>${k==="leads"?`<span class="muted navCount">${visLeads().length}</span>`:""}</button>`;});
+ $("#sidebar").innerHTML=side;applySidebar();
+ $("#sideToggle").onclick=toggleSidebar;
+ $("#sidebar").ondblclick=e=>{if(e.target.closest("button,input,select,textarea,a"))return;toggleSidebar();};
  $("#bottomNav").innerHTML=items.map(([g,k])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${t(k)}</button>`).join("");
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
  const nl=$("#newLeadBtn"); if(nl)nl.onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
