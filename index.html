@@ -53,6 +53,12 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:#16233a;color:#e8eef7;border:
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #22365a;text-align:left;vertical-align:top}
 #viewBanner{background:#4a3a14;color:#ffdf9e;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #bottomNav{display:none}.pitchBtn{width:100%;font-size:17px;padding:14px;background:#0f7a6d;color:#fff}
+.modalX{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;background:#22365a;color:#fff;font-size:18px;z-index:5}
+.sheet{position:relative}
+#lightbox{position:fixed;inset:0;background:rgba(2,6,16,.94);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#lightbox img{max-width:96vw;max-height:82vh;object-fit:contain;cursor:zoom-in;transition:transform .2s;background:#fff;border-radius:8px}
+#lightbox img.zoom{transform:scale(1.8);cursor:zoom-out}
+.lbBtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:#22365a;color:#fff;font-size:22px}
 .suitable{padding:9px 12px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:auto}
 .donutHole{width:104px;height:104px;border-radius:50%;background:#131f36;display:grid;place-items:center;text-align:center}
@@ -313,7 +319,8 @@ async function leadDetail(id){
  <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
  <a class="btn ghost" href="sms:${digits(l.phone)}">${t("sms")}</a>
- ${!readOnly()?'<button class="ghost" id="editLead">✏️ Edit Lead</button>':""}</div>
+ ${!readOnly()?'<button class="ghost" id="editLead">✏️ Edit Lead</button>':""}
+ <button class="ghost" id="copyLead">📋 Copy Details</button></div>
  <h4>${t("logCall")}</h4>
  <label>${t("outcome")}</label><select id="oc"><option>Connected</option><option>No answer</option><option>Busy</option><option>Wrong number</option><option>Site visit fixed</option><option>Site visit done</option><option>Callback later</option><option>Not interested</option></select>
  <label>${t("disc")}</label><textarea id="disc" rows="2"></textarea>
@@ -329,6 +336,7 @@ async function leadDetail(id){
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
  document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
+ $("#copyLead").onclick=e=>copyText(`${l.name}\n${l.phone}\n${d.locationPref||""} · ${d.budget||""} · ${d.source||""}`,e.target);
  $("#saveAct").onclick=async()=>{if(readOnly())return;try{
   const [act]=await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome:$("#oc").value,discussion:$("#disc").value,feedback:$("#feed").value,stage:$("#st").value,next_followup:$("#nf").value})});
   activities.unshift(act);
@@ -461,15 +469,19 @@ function projectDetail(id,lead){
  ${d.amenities?`<p><b>Amenities:</b> ${esc(d.amenities)}</p>`:""}
  ${d.landmarks?`<p><b>Landmarks:</b> ${esc(d.landmarks)}</p>`:""}
  ${d.benefits?`<p><b>Offer:</b> ${esc(d.benefits)}</p>`:""}
- ${ls.length?`<h4>${t("layouts")}</h4><div class="grid">${ls.map(x=>`<div><img src="${esc(x.image_url)}" style="width:100%;border-radius:10px" loading="lazy"><div class="muted">${esc(x.bhk)} ${esc(x.carpet||"")}</div></div>`).join("")}</div>`:""}
+ ${ls.length?`<h4>${t("layouts")} <span class="muted">(click to enlarge)</span></h4><div class="grid">${ls.map((x,i)=>`<div><img src="${esc(x.image_url)}" data-lay="${i}" style="width:100%;border-radius:10px;cursor:zoom-in" loading="lazy"><div class="muted">${esc(x.bhk)} ${esc(x.carpet||"")}</div></div>`).join("")}</div>`:""}
  <div class="row" style="margin-top:12px">
  <a class="btn wa" target="_blank" href="https://wa.me/${lead?waNum(lead.phone):""}?text=${msg}">WhatsApp ${t("send")}</a>
  <button class="ghost" id="sharePoster">📷 Poster Share</button>
- <button class="ghost" id="copyMsg">Copy</button>
+ <button class="ghost" id="copyMsg">📋 Copy Write-up</button>
+ <button class="ghost" id="copyDetails">📋 Copy Details</button>
  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name+" "+(d.location||d.city||""))}">${t("map")}</a>
  ${me.role==="owner"&&!readOnly()?'<button class="ghost" id="editProj">✏️ Edit Project</button>':""}
  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  const ep=$("#editProj"); if(ep)ep.onclick=()=>editProjectForm(p);
+ document.querySelectorAll("[data-lay]").forEach(img=>img.onclick=()=>openLightbox(ls,+img.dataset.lay));
+ const poster=document.querySelector(".sheet img.poster");
+ if(poster)poster.onclick=()=>openLightbox([{image_url:d.posterUrl,bhk:d.name,carpet:""}],0);
  $("#pitchBtn").onclick=()=>{
   modal(`<h3>🎤 ${t("pitch")} — ${esc(d.name)}</h3>
   <p class="muted">${lang==="hi"?"कॉल पर 30–40 सेकंड में बोलने के लिए":"Speak on call in 30–40 seconds"}</p>
@@ -479,7 +491,8 @@ function projectDetail(id,lead){
   <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
   $("#pitchLang").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("pu_lang",lang);projectDetail(id,lead);setTimeout(()=>$("#pitchBtn").click(),50);};
   $("#pitchBack").onclick=()=>projectDetail(id,lead);};
- $("#copyMsg").onclick=async e=>{try{await navigator.clipboard.writeText(sendText(d));e.target.textContent="Copied ✓";}catch{prompt("Copy karein:",sendText(d));}};
+ $("#copyMsg").onclick=e=>copyText(sendText(d),e.target);
+ $("#copyDetails").onclick=e=>copyText(`${d.name} — ${d.developer||""}\n${d.location||""}, ${d.city||""}\n${d.bhk||""} · Carpet ${d.carpetSqft||"—"} sq.ft.\nPrice: ${d.price||"—"}\nPossession: ${d.possession||"—"} · ${d.status||""}\nMahaRERA: ${d.reraNumber||"—"}`,e.target);
  $("#sharePoster").onclick=async()=>{
   if(!d.posterUrl){alert("Is project ka poster abhi nahi hai.");return;}
   try{const r=await fetch(d.posterUrl);const blob=await r.blob();
@@ -679,7 +692,23 @@ function editProjectForm(p){
    projects.push(row);p=row;}
   closeModal();renderAll();projectDetail(p.id);
  }catch(e){$("#ep_err").textContent=e.message;}};}
-function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;}
+function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="Close">✕</button>${html}</div></div>`;}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closeModal();}
+ if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
+let lbList=[],lbIdx=0;
+function openLightbox(list,idx){lbList=list;lbIdx=idx;drawLightbox();}
+function drawLightbox(){const x=lbList[lbIdx];if(!x)return;
+ let el=$("#lightbox"); if(!el){el=document.createElement("div");el.id="lightbox";document.body.appendChild(el);}
+ el.innerHTML=`<button class="modalX" onclick="closeLightbox()" title="Close">✕</button>
+ ${lbList.length>1?'<button class="lbBtn" style="left:12px" onclick="lbNav(-1)">‹</button><button class="lbBtn" style="right:12px" onclick="lbNav(1)">›</button>':""}
+ <img src="${esc(x.image_url)}" onclick="this.classList.toggle('zoom')" title="Click to zoom">
+ <div style="color:#fff;margin-top:12px"><b>${esc(x.bhk||"")}</b> ${esc(x.carpet||"")} <span class="muted">${lbIdx+1} / ${lbList.length} · click image to zoom</span></div>`;
+ el.onclick=e=>{if(e.target===el)closeLightbox();};}
+function lbNav(d){if(!lbList.length||!$("#lightbox"))return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;drawLightbox();}
+function closeLightbox(){const el=$("#lightbox");if(el)el.remove();lbList=[];}
+async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt);if(btn)btn.textContent="Copied ✓";}
+ catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");if(btn)btn.textContent="Copied ✓";}catch(_){prompt("Copy karein:",txt);}ta.remove();}}
 function closeModal(){$("#modal").innerHTML="";}
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").style.display="";});
