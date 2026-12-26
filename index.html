@@ -189,6 +189,17 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 .modal.calcModal .modalX{position:absolute;top:8px;right:8px;width:40px;height:40px;min-width:40px;font-size:19px;z-index:5}
 @media(max-width:860px){.modal.calcModal{align-items:flex-end;justify-content:center;padding:8px 8px calc(76px + env(safe-area-inset-bottom))}
 .sheet.calcSheet,.sheet.calcListSheet{margin:0 auto;max-height:calc(100dvh - 110px);overflow-y:auto}}
+
+.cfg-t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #d7e5e2;border-radius:12px;overflow:hidden;font-size:13.5px;margin:10px 0}
+.cfg-t th{background:#0e9594;color:#fff;text-align:left;padding:9px 10px;font-size:12.5px}
+.cfg-t td{padding:9px 10px;border-top:1px solid #e3eeec;vertical-align:top;line-height:1.45}
+.cfg-t tr:nth-child(even) td{background:#f6faf9}
+.cfg-t .tw{display:block;font-size:11.5px;color:#7a8b96;margin-top:2px}
+.cfg-t .pr{font-weight:800;color:#0b6e5d;white-space:nowrap}
+.conn-l{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}
+.conn-l li{background:#f2f7f6;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5}
+.conn-l li.hl{background:#e6f4f1;border:1px solid #0e9594;font-weight:700}
+@media(max-width:560px){.cfg-t{font-size:12px}.cfg-t th,.cfg-t td{padding:7px 6px}.cfg-t .pr{white-space:normal}}
 </style></head><body>
 <div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.4</span></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
@@ -227,7 +238,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v2.4";
+const CRM_VERSION="PU CRM v2.5";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -1064,6 +1075,40 @@ function pitchText(p){
   lines.push("Please visit the site once and see it yourself — tomorrow or day after, which time suits you?");
  }
  return lines;}
+
+function cfgHtml(raw){
+ const rows=[];
+ String(raw||"").split("\n").forEach(line=>{line=line.trim();if(!line||/sold out/i.test(line))return;
+  const parts=line.split("·").map(x=>x.trim()).filter(x=>x&&x!=="—"&&x!=="-");
+  if(parts.length<3){rows.push({plain:line});return;}
+  const conf=parts[0],area=parts[1],price=parts[2];let status="",date="",tower="";
+  parts.slice(3).forEach(x=>{const dm=x.match(/^(\d{4})-(\d{2})-(\d{2})/);
+   if(dm)date=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+dm[2]-1]+" "+dm[1];
+   else if(/^(RTMI|UC|OC|CC)$/i.test(x)){}
+   else if(/ready|under construction|nearing|new launch|pre-launch|launched/i.test(x)&&!status)status=x;
+   else tower=tower?tower+" · "+x:x;});
+  tower=tower.replace(/\s*Jodi Options$/i,"").trim();
+  let pr=price.replace(/^from\s+/i,"").replace(/\bRs\.?\s*/gi,"₹").trim();
+  if(/^[\d]/.test(pr))pr="₹"+pr;
+  pr=pr.replace(/(\d)\s*L$/,"$1 Lakh").replace(/(\d)\s*Lacs?$/i,"$1 Lakh").replace(/(\d)Cr$/,"$1 Cr").replace(/\bCR\b/,"Cr");
+  rows.push({conf,area:area.replace(/sq\.?\s*ft\.?/i,"sq.ft."),price:(/^from\s/i.test(price)?"From ":"")+pr,status,date,tower});});
+ if(!rows.length)return"";
+ const tab=rows.filter(r=>!r.plain),plain=rows.filter(r=>r.plain);let h="";
+ if(tab.length)h=`<h4>${L("Configurations & prices","Configuration और कीमत")}</h4><table class="cfg-t"><tr><th>Configuration</th><th>${L("Carpet area","Carpet एरिया")}</th><th>${L("Price","कीमत")}</th><th>Status</th></tr>`+
+  tab.map(r=>`<tr><td><b>${esc(r.conf)}</b>${r.tower?`<span class="tw">${esc(r.tower)}</span>`:""}</td><td>${esc(r.area)}</td><td class="pr">${esc(r.price)}</td><td>${esc(r.status||"—")}${r.date?`<span class="tw">${esc(r.date)}</span>`:""}</td></tr>`).join("")+"</table>";
+ if(plain.length)h+=`<p style="white-space:pre-line">${plain.map(r=>"• "+esc(r.plain)).join("\n")}</p>`;
+ return h;}
+function connHtml(p){
+ const raw=String((p.data&&p.data.connectivity)||"").replace(/\s+/g," ").trim();if(!raw)return"";
+ const segs=raw.split(/[·;]/).map(x=>x.trim()).filter(Boolean);
+ const isRoad=x=>/expressway|highway|freeway|road|marg|bridge|sea.?link|coastal|\bNH[-\s]?\d|\bSH[-\s]?\d|bypass/i.test(x);
+ const isRail=x=>/railway|metro|monorail|station|train/i.test(x);
+ const roadFirst=(+p.price_min_lakh||0)>=70;
+ const rank=x=>{const r=isRoad(x),t=isRail(x);if(roadFirst)return r&&!t?0:(t?2:1);return t&&!r?0:(r?2:1);};
+ const sorted=segs.map((x,i)=>[rank(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ return `<h4>${L("Connectivity","आना-जाना / Connectivity")}</h4><ul class="conn-l">`+sorted.map(a=>{
+  const x=a[2],icon=isRoad(x)&&!isRail(x)?"🛣️ ":isRail(x)?"🚆 ":"📍 ";
+  return `<li class="${a[0]===0?"hl":""}">${icon}${esc(x)}</li>`;}).join("")+"</ul>";}
 function projectDetail(id,lead){
  const p=projects.find(x=>x.id===id),d=p.data,ls=layouts.filter(x=>x.project_id===id);
  const msg=encodeURIComponent(sendText(d));
@@ -1079,7 +1124,7 @@ function projectDetail(id,lead){
  <div class="box"><b>${t("area")}</b>${esc(d.zone||"")} · ${esc(d.city||"")}</div>
  <div class="box"><b>${t("rera")}</b>${esc(d.reraNumber||"—")}</div>
  <div class="box"><b>${t("type")}</b>${esc(d.propertyType||"flat")}</div></div>
- ${d.configurations?`<p style="white-space:pre-line">${esc(d.configurations)}</p>`:""}
+ ${cfgHtml(d.configurations)}${connHtml(p)}
  ${d.pitchPoints?`<h4>${t("pitch")}</h4><p style="white-space:pre-line">${esc(d.pitchPoints)}</p>`:""}
  ${d.amenities?`<p><b>${L("Amenities","सुविधाएँ")}:</b> ${esc(d.amenities)}</p>`:""}
  ${d.landmarks?`<p><b>${L("Landmarks","पास की जगहें")}:</b> ${esc(d.landmarks)}</p>`:""}
