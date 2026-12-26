@@ -17,7 +17,7 @@ aside h5{margin:18px 8px 6px;color:#8fa5c4;font-size:11px;letter-spacing:.1em}
 aside button.nav{display:flex;justify-content:space-between;width:100%;text-align:left;background:transparent;color:#e8eef7;border-radius:10px;padding:11px 12px;margin:2px 0;font-weight:600}
 aside button.nav.on{background:#1c3a6e;color:#7db3f5}aside button.nav:hover{background:#16233a}
 .content{flex:1;min-width:0}
-.topbar{padding:18px 22px 4px}
+.topbar{padding:10px 22px 4px}.brandRow{display:none}
 .topbar .brand{display:flex;align-items:center;gap:14px}.topbar .brand img{height:58px;background:#fff;border-radius:12px;padding:5px 12px}
 .topbar .brand b{font-size:30px}.tagline{color:#7db3f5;font-weight:700;margin-top:8px}
 .sub{color:#c6d3e6;font-size:14px;margin-top:2px}
@@ -45,7 +45,7 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:#16233a;color:#e8eef7;border:
 #login{max-width:400px;margin:8vh auto;padding:16px}#login img{width:100%;background:#fff;border-radius:10px;padding:6px}
 .err{color:#ff8f8f;font-size:14px;min-height:18px}.hide{display:none!important}
 .lead{cursor:pointer}.lead:hover{outline:2px solid #0f7a6d}
-#calcFab{position:fixed;right:18px;bottom:22px;z-index:35;width:62px;height:62px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5);font-size:13px}
+#calcFab{position:fixed;right:18px;bottom:22px;z-index:35;width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,#ffc94d,#f59e0b);color:#3a2400;border:3px solid #ffe1a1;box-shadow:0 10px 26px rgba(245,158,11,.55),0 4px 12px rgba(0,0,0,.5);font-size:15px;font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.15;padding:0}
 .calcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .calcTile{background:#0f1a2e;border:1px solid #2a3c5c;color:#e8eef7;border-radius:14px;padding:16px;text-align:left}
 .bar{height:16px;background:#0f1a2e;border:1px solid #22365a;border-radius:99px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:#14b8a6}
@@ -63,19 +63,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 .donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:auto}
 .donutHole{width:104px;height:104px;border-radius:50%;background:#131f36;display:grid;place-items:center;text-align:center}
 .twoCol{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-@media(max-width:860px){aside{display:none}main{padding:12px 12px 96px}.topbar{padding:14px 14px 0}
+@media(max-width:860px){aside{display:none}main{padding:12px 12px 96px}.topbar{padding:14px 14px 0}.brandRow{display:flex;align-items:center;gap:12px}.brandRow img{height:44px;background:#fff;border-radius:10px;padding:4px 10px}.brandRow b{font-size:22px}
 .twoCol{grid-template-columns:1fr}
 #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#101b30;border-top:1px solid #22365a;z-index:35;overflow-x:auto}
 #bottomNav button{background:transparent;color:#e8eef7;border-radius:0;padding:13px 15px;white-space:nowrap}
 #bottomNav button.on{background:#1c3a6e;color:#7db3f5}
-#calcFab{bottom:76px}.sheet{margin:0}.modal{padding:0}.sheet{border-radius:0;min-height:100%}}
+#calcFab{bottom:84px}.sheet{margin:0}.modal{padding:0}.sheet{border-radius:0;min-height:100%}}
 </style></head><body>
 <div id="login" class="hide"><div class="card"><img src="logo.png" alt="PropUptake">
-<h2>PropUptake CRM Login</h2>
+<h2 id="liTitle">PropUptake CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
-<label>Password</label><input id="pwd" type="password" autocomplete="current-password">
+<label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
 <p class="err" id="liErr"></p><button id="liBtn" style="width:100%">Login</button>
-<p class="muted">Property ka sahi uptake</p></div></div>
+<p class="muted" id="liTag">Property ka sahi uptake</p></div></div>
 
 <div id="app" class="hide">
 <div id="viewBanner" class="hide"></div>
@@ -83,20 +83,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brand"><img src="logo.png" alt="PropUptake"><b>CRM</b></div>
-<div class="tagline">Property ka sahi uptake</div>
-<div class="sub">Flat · Plot · Commercial Shop — full MMR (Mumbai, Thane, Navi Mumbai and nearby suburbs), on laptop and phone.</div>
+<div class="brandRow"><img src="logo.png" alt="PropUptake"><b>CRM</b><span class="tagline" id="taglineM">Property ka sahi uptake</span></div>
 <div class="headRow">
-<div><label>Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
-<div id="viewAsWrap" class="hide"><label>View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
-<div><label>Logged in</label><span class="pill" id="who"></span></div>
-<button class="ghost" id="installBtn" style="display:none">📲 App Install</button>
+<div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
+<div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
+<div><label id="whoLab">Logged in</label><span class="pill" id="who"></span></div>
+<button class="ghost" id="installBtn" style="display:none">📲 <span id="installLab">App Install</span></button>
 <button class="ghost" id="logoutBtn">Log out</button>
 </div></div>
 <main id="main"></main>
 </div></div>
 <nav id="bottomNav"></nav>
-<button id="calcFab" title="Calculators">🧮<br>Calc</button>
+<button id="calcFab" title="Calculators">🧮<br><span id="calcFabLab">Calc</span></button>
 </div>
 <div id="modal"></div>
 <script>
@@ -107,6 +105,23 @@ const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>
 const T={en:{dash:"Dashboard",leads:"Leads",customers:"Customers",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
 hi:{dash:"डैशबोर्ड",leads:"लीड्स",customers:"ग्राहक",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
 const t=k=>T[lang][k]||k;
+const L=(en,hi)=>lang==="hi"?hi:en; const LL=L;
+const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क हुआ"],qualified:["Qualified","योग्य"],visit_scheduled:["Visit Scheduled","साइट विज़िट तय"],visit_done:["Visit Done","साइट विज़िट हो गई"],negotiation:["Negotiation","बातचीत चल रही है"],booked:["Booked","बुकिंग हो गई"],lost:["Lost","खो गई"],all:["All","सभी"]};
+const stageLab=s=>STAGE[s]?L(STAGE[s][0],STAGE[s][1]):s;
+const PRI={hot:["Hot","हॉट"],warm:["Warm","वार्म"],cold:["Cold","कोल्ड"]};
+const priLab=s=>PRI[s]?L(PRI[s][0],PRI[s][1]):s;
+function applyStatic(){
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ set("liTitle",L("PropUptake CRM Login","PropUptake CRM लॉगिन"));
+ set("liPwdLab",L("Password","पासवर्ड")); set("liBtn",L("Login","लॉगिन"));
+ set("liTag",L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक"));
+ set("taglineM",L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक"));
+ set("langLab",L("Language","भाषा")); set("viewAsLab",L("View as","इस रूप में देखें"));
+ set("whoLab",L("Logged in","लॉगिन है")); set("installLab",L("App Install","ऐप इंस्टॉल करें"));
+ set("logoutBtn",L("Log out","लॉग आउट"));
+ const cf=document.getElementById("calcFab"); if(cf)cf.title=t("calc"); set("calcFabLab",L("Calc","कैलकु"));
+ document.documentElement.lang=lang==="hi"?"hi":"en";
+}
 const readOnly=()=>!!viewAsUser;
 const visLeads=()=>viewAsUser?leads.filter(l=>l.assigned_username===viewAsUser):leads;
 async function api(path,opts={}){const r=await fetch(SB+path,{...opts,headers:{apikey:ANON,Authorization:"Bearer "+(tok||ANON),"Content-Type":"application/json",Prefer:"return=representation",...(opts.headers||{})}});
@@ -118,21 +133,38 @@ $("#liBtn").onclick=async()=>{ $("#liErr").textContent="";
  try{const uid=$("#uid").value.trim().toLowerCase();
   const j=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:uid+"@pucrm.local",password:$("#pwd").value})});
   tok=j.access_token; localStorage.setItem("pu_tok",tok); localStorage.setItem("pu_refresh",j.refresh_token);
-  await boot();}catch(e){$("#liErr").textContent="Login failed — User ID / password check karein.";}};
+  await boot();}catch(e){$("#liErr").textContent=L("Login failed — please check User ID / password.","लॉगिन नहीं हुआ — User ID / पासवर्ड जाँचें।");}};
 $("#pwd").addEventListener("keydown",e=>{if(e.key==="Enter")$("#liBtn").click();});
 $("#logoutBtn").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
 $("#langEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
 $("#langHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
-$("#calcFab").onclick=()=>showCalcList();
+{const fab=$("#calcFab");let drag=null,moved=false;
+ const clamp=()=>{const r=fab.getBoundingClientRect();let x=Math.min(Math.max(4,r.left),innerWidth-r.width-4),y=Math.min(Math.max(4,r.top),innerHeight-r.height-4);
+  fab.style.left=x+"px";fab.style.top=y+"px";fab.style.right="auto";fab.style.bottom="auto";};
+ try{const pos=JSON.parse(localStorage.getItem("pu_calc_pos")||"null");
+  if(pos){fab.style.left=pos.x+"px";fab.style.top=pos.y+"px";fab.style.right="auto";fab.style.bottom="auto";requestAnimationFrame(clamp);}}catch(e){}
+ fab.addEventListener("pointerdown",e=>{const r=fab.getBoundingClientRect();
+  drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};moved=false;
+  fab.setPointerCapture(e.pointerId);fab.style.cursor="grabbing";});
+ fab.addEventListener("pointermove",e=>{if(!drag)return;
+  if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>7)moved=true;
+  if(moved){fab.style.left=(e.clientX-drag.dx)+"px";fab.style.top=(e.clientY-drag.dy)+"px";
+   fab.style.right="auto";fab.style.bottom="auto";clamp();}});
+ const endDrag=()=>{if(!drag)return;drag=null;fab.style.cursor="grab";
+  if(moved){const r=fab.getBoundingClientRect();
+   localStorage.setItem("pu_calc_pos",JSON.stringify({x:r.left,y:r.top}));}};
+ fab.addEventListener("pointerup",endDrag);fab.addEventListener("pointercancel",endDrag);
+ fab.addEventListener("click",e=>{if(moved){moved=false;e.preventDefault();return;}showCalcList();});
+ addEventListener("resize",()=>{if(fab.style.left)clamp();});}
 function changePasswordModal(){if(readOnly())return alert(t("readOnly"));
- modal(`<h3>Change password</h3><label>New Password</label><input id="np" type="password"><label>Confirm</label><input id="np2" type="password">
+ modal(`<h3>${L("Change password","पासवर्ड बदलें")}</h3><label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><div class="row"><button id="b">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
- $("#b").onclick=async()=>{const a=$("#np").value;if(a.length<8||a!==$("#np2").value){$("#e").textContent="Password 8+ akshar aur dono same.";return;}
-  try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});closeModal();alert("Password badal gaya ✓");}catch(e){$("#e").textContent=e.message;}};}
+ $("#b").onclick=async()=>{const a=$("#np").value;if(a.length<8||a!==$("#np2").value){$("#e").textContent=L("Password must be 8+ characters and both must match.","पासवर्ड कम से कम 8 अक्षर का हो और दोनों एक जैसे हों।");return;}
+  try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});closeModal();alert(L("Password changed ✓","पासवर्ड बदल गया ✓"));}catch(e){$("#e").textContent=e.message;}};}
 async function boot(){
  const u=await api("/auth/v1/user");
  const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
- me=prof[0]; if(!me) throw new Error("profile missing");
+ me=prof[0]; if(!me) throw new Error(L("Profile not found","प्रोफ़ाइल नहीं मिली"));
  if(me.must_change_password){changePassword();return;}
  $("#login").classList.add("hide");$("#app").classList.remove("hide");
  [leads,projects,layouts,activities,taggings,profiles]=await Promise.all([
@@ -146,11 +178,11 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><img src="logo.png" style="width:100%"><h2>Naya password banayein / Set new password</h2>
- <p class="muted">Pehli baar login — apna password set karein (kam se kam 8 akshar).</p>
- <label>New Password</label><input id="np" type="password"><label>Phir se / Confirm</label><input id="np2" type="password">
- <p class="err" id="e"></p><button id="b" style="width:100%">Save</button></div>`;
- $("#b").onclick=async()=>{const a=$("#np").value; if(a.length<8||a!==$("#np2").value){$("#e").textContent="Password 8+ akshar aur dono same hone chahiye.";return;}
+ $("#login").innerHTML=`<div class="card"><img src="logo.png" style="width:100%"><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
+ <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
+ <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button></div>`;
+ $("#b").onclick=async()=>{const a=$("#np").value; if(a.length<8||a!==$("#np2").value){$("#e").textContent=L("Password must be 8+ characters and both must match.","पासवर्ड कम से कम 8 अक्षर का हो और दोनों एक जैसे हों।");return;}
   try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});
    await api("/rest/v1/profiles?id=eq."+me.id,{method:"PATCH",body:JSON.stringify({must_change_password:false})});
    location.reload();}catch(e){$("#e").textContent=e.message;}};
@@ -167,7 +199,7 @@ function goTab(k){
  renderAll();window.scrollTo(0,0);}
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<img class="logo" src="logo.png" alt="PropUptake"><div class="tag">Property ka sahi uptake</div>
+ let side=`<img class="logo" src="logo.png" alt="PropUptake"><div class="tag">${L("Property ka sahi uptake","प्रॉपर्टी का सही अपटेक")}</div>
  <button class="newLead" id="newLeadBtn">${t("newLead")}</button>`,last="";
  const items=menuItems();
  items.forEach(([g,k])=>{if(g!==last){side+=`<h5>${groups[g]}</h5>`;last=g;}
@@ -179,7 +211,7 @@ function renderNav(){
  const nl=$("#newLeadBtn"); if(nl)nl.onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
  const va=$("#viewAs");
  if(me.role==="owner"){$("#viewAsWrap").classList.remove("hide");
-  va.innerHTML=`<option value="">Myself (Owner)</option>`+["tl","user1","user2","user3","user4","user5"].map(u=>`<option value="${u}" ${viewAsUser===u?"selected":""}>${u.toUpperCase()}</option>`).join("");
+  va.innerHTML=`<option value="">${L("Myself (Owner)","मैं स्वयं (Owner)")}</option>`+["tl","user1","user2","user3","user4","user5"].map(u=>`<option value="${u}" ${viewAsUser===u?"selected":""}>${u.toUpperCase()}</option>`).join("");
   va.onchange=()=>{viewAsUser=va.value||null;renderAll();};}
  const bn=$("#viewBanner");
  if(viewAsUser){bn.classList.remove("hide");
@@ -187,9 +219,9 @@ function renderNav(){
   $("#exitView").onclick=()=>{viewAsUser=null;renderAll();};}
  else bn.classList.add("hide");
 }
-function renderAll(){
+function renderAll(){applyStatic();
  $("#langEn").classList.toggle("on",lang==="en");$("#langHi").classList.toggle("on",lang==="hi");
- const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":"User";
+ const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":L("User","यूज़र");
  $("#who").textContent=`${me.display_name} · ${roleLabel} (${me.display_name}) · ${me.username}`;
  renderNav();
  ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,customers:renderCustomers,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
@@ -197,7 +229,7 @@ function renderAll(){
    compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,team:renderTeam}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
- <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(l.priority)}</span> <span class="badge">${esc(l.stage)}</span>
+ <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
  <div class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(l.assigned_username)}</div></div>`;}
 function bindLeadRows(root){root.querySelectorAll("[data-lead]").forEach(el=>el.onclick=()=>leadDetail(+el.dataset.lead));}
 let dashF={period:"all",from:"2026-12-01",to:new Date().toISOString().slice(0,10),emp:"all",proj:"all"};
@@ -218,13 +250,13 @@ function renderDash(){
  const cnt=s=>L.filter(l=>Array.isArray(s)?s.includes(l.stage):l.stage===s).length;
  const todayFu=L.filter(l=>l.next_followup&&new Date(l.next_followup).toDateString()===todayStr).length;
  const overdue=L.filter(l=>l.next_followup&&new Date(l.next_followup)<new Date()&&new Date(l.next_followup).toDateString()!==todayStr&&!["booked","lost"].includes(l.stage)).length;
- const kpis=[[total,"Leads",""],[cnt("new"),"New",1],[cnt("qualified"),"Qualified",1],
-  [L.filter(l=>l.priority==="hot").length,"Hot",1],[todayFu,"Today follow-ups",1],[overdue,"Overdue follow-ups",1],
-  [cnt(["visit_scheduled","visit_done"]),"Site visits",1],[cnt("negotiation"),"Negotiation",1],
-  [cnt("booked"),"Bookings",1],[cnt("booked"),"Won",1],[projects.length,"Available projects",""]];
- const funnel=[["Lead",total],["Qualified",cnt(["qualified","visit_scheduled","visit_done","negotiation","booked"])],
-  ["Site Visit",cnt(["visit_scheduled","visit_done","negotiation","booked"])],["Negotiation",cnt(["negotiation","booked"])],
-  ["Booking",cnt("booked")],["Won",cnt("booked")]];
+ const kpis=[[total,t("leads"),""],[cnt("new"),stageLab("new"),1],[cnt("qualified"),stageLab("qualified"),1],
+  [L.filter(l=>l.priority==="hot").length,priLab("hot"),1],[todayFu,LL("Today follow-ups","आज के फॉलो-अप"),1],[overdue,LL("Overdue follow-ups","बकाया फॉलो-अप"),1],
+  [cnt(["visit_scheduled","visit_done"]),t("visits"),1],[cnt("negotiation"),stageLab("negotiation"),1],
+  [cnt("booked"),t("bookings"),1],[cnt("booked"),LL("Won","जीती हुई"),1],[projects.length,LL("Available projects","उपलब्ध प्रोजेक्ट्स"),""]];
+ const funnel=[[LL("Lead","लीड"),total],[stageLab("qualified"),cnt(["qualified","visit_scheduled","visit_done","negotiation","booked"])],
+  [LL("Site Visit","साइट विज़िट"),cnt(["visit_scheduled","visit_done","negotiation","booked"])],[stageLab("negotiation"),cnt(["negotiation","booked"])],
+  [LL("Booking","बुकिंग"),cnt("booked")],[LL("Won","जीती हुई"),cnt("booked")]];
  const src={};L.forEach(l=>{const s=(l.data||{}).source||"—";src[s]=(src[s]||0)+1;});
  const srcE=Object.entries(src).sort((a,b)=>b[1]-a[1]);
  const colors=["#2f7df6","#14b8a6","#f5b84c","#e06c9f","#8b7cf6","#5ac46a"];
@@ -233,23 +265,23 @@ function renderDash(){
  const emps=["all","admin","tl","user1","user2","user3","user4","user5"];
  $("#main").innerHTML=`
  <div class="card"><div class="filters">
-  <div><label>Period</label><select id="dPeriod">${[["ftd","FTD (For the Day)"],["mtd","MTD (Month Till Date)"],["qtd","QTD (Quarter Till Date)"],["ytd","YTD (Year Till Date)"],["all","All Time"],["custom","Custom (From–To)"]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
-  <div><label>From</label><input type="date" id="dFrom" value="${dashF.from}"></div>
-  <div><label>To</label><input type="date" id="dTo" value="${dashF.to}"></div>
-  <div><label>Employee</label><select id="dEmp">${emps.map(e=>`<option value="${e}" ${dashF.emp===e?"selected":""}>${e==="all"?"All employees":e.toUpperCase()}</option>`).join("")}</select></div>
-  <div><label>Project</label><select id="dProj"><option value="all">All projects</option>${projects.slice(0,401).map(p=>`<option value="${esc(p.data.name)}" ${dashF.proj===p.data.name?"selected":""}>${esc(p.data.name)}</option>`).join("")}</select></div>
-  <button id="dApply">Apply</button></div>
-  <p class="muted">Showing leads ${dashF.period==="all"?"from all time":"for selected period"}.</p></div>
+  <div><label>${LL("Period","अवधि")}</label><select id="dPeriod">${[["ftd",LL("FTD (For the Day)","FTD (आज का)")],["mtd",LL("MTD (Month Till Date)","MTD (महीने की 1 से आज तक)")],["qtd",LL("QTD (Quarter Till Date)","QTD (क्वार्टर शुरू से आज तक)")],["ytd",LL("YTD (Year Till Date)","YTD (साल शुरू से आज तक)")],["all",LL("All Time","पूरा समय")],["custom",LL("Custom (From–To)","अपनी तारीख़ (से–तक)")]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
+  <div><label>${LL("From","से")}</label><input type="date" id="dFrom" value="${dashF.from}"></div>
+  <div><label>${LL("To","तक")}</label><input type="date" id="dTo" value="${dashF.to}"></div>
+  <div><label>${LL("Employee","कर्मचारी")}</label><select id="dEmp">${emps.map(e=>`<option value="${e}" ${dashF.emp===e?"selected":""}>${e==="all"?LL("All employees","सभी कर्मचारी"):e.toUpperCase()}</option>`).join("")}</select></div>
+  <div><label>${LL("Project","प्रोजेक्ट")}</label><select id="dProj"><option value="all">${LL("All projects","सभी प्रोजेक्ट्स")}</option>${projects.slice(0,401).map(p=>`<option value="${esc(p.data.name)}" ${dashF.proj===p.data.name?"selected":""}>${esc(p.data.name)}</option>`).join("")}</select></div>
+  <button id="dApply">${LL("Apply","लागू करें")}</button></div>
+  <p class="muted">${dashF.period==="all"?LL("Showing leads from all time.","पूरे समय की लीड्स दिख रही हैं।"):LL("Showing leads for selected period.","चुनी हुई अवधि की लीड्स दिख रही हैं।")}</p></div>
  <div class="kpis">${kpis.map(([v,s,p])=>`<div class="kpiCard"><div class="kpi">${v}${p?` <span class="pct">${pct(v)}%</span>`:""}</div><div class="muted">${s}</div></div>`).join("")}</div>
  <div class="twoCol">
- <div class="card"><h3>Conversion funnel</h3><p class="muted">% = share of all leads</p>
+ <div class="card"><h3>${LL("Conversion funnel","कन्वर्ज़न फ़नल")}</h3><p class="muted">${LL("% = share of all leads","% = सभी लीड्स में हिस्सा")}</p>
  ${funnel.map(([s,v])=>`<div class="funnelRow"><span class="lab">${s}</span><div class="bar"><i style="width:${pct(v)}%"></i></div><span class="val"><b>${v}</b> <span style="color:#2ecc9a">${pct(v)}%</span></span></div>`).join("")}</div>
- <div class="card"><h3>Leads by source</h3>
+ <div class="card"><h3>${LL("Leads by source","स्रोत के अनुसार लीड्स")}</h3>
  <div class="row" style="justify-content:center;gap:22px">
- <div class="donut" style="background:conic-gradient(${segs||"#22365a 0deg 360deg"})"><div class="donutHole"><div><div class="kpi">${total}</div><div class="muted">leads</div></div></div></div>
+ <div class="donut" style="background:conic-gradient(${segs||"#22365a 0deg 360deg"})"><div class="donutHole"><div><div class="kpi">${total}</div><div class="muted">${LL("leads","लीड्स")}</div></div></div></div>
  <div>${srcE.map(([k,v],i)=>`<div style="margin:8px 0"><span style="color:${colors[i%colors.length]}">■</span> ${esc(k)} &nbsp;<b>${v}</b> <span class="badge">${pct(v)}%</span></div>`).join("")||'<p class="muted">—</p>'}</div>
  </div></div></div>
- <div class="card"><h3>${t("follow")} — due</h3>${dueLeads().slice(0,10).map(leadRow).join("")||'<p class="muted">Koi due follow-up nahi 🎉</p>'}</div>`;
+ <div class="card"><h3>${t("follow")} — ${LL("due","बकाया")}</h3>${dueLeads().slice(0,10).map(leadRow).join("")||`<p class="muted">${LL("No follow-ups due 🎉","कोई बकाया फॉलो-अप नहीं है 🎉")}</p>`}</div>`;
  $("#dApply").onclick=()=>{dashF={period:$("#dPeriod").value,from:$("#dFrom").value,to:$("#dTo").value,emp:$("#dEmp").value,proj:$("#dProj").value};renderDash();};
  bindLeadRows($("#main"));}
 function dueLeads(){const now=new Date();return visLeads().filter(l=>l.next_followup&&new Date(l.next_followup)<=now&&!["booked","lost"].includes(l.stage));}
@@ -257,14 +289,14 @@ let leadQ="",leadStage="all";
 function renderLeads(){
  const L=visLeads(), stages=["all",...new Set(L.map(l=>l.stage))];
  $("#main").innerHTML=`<div class="filters"><input id="lq" placeholder="${t("search")}" value="${esc(leadQ)}">
- <select id="ls">${stages.map(s=>`<option ${s===leadStage?"selected":""}>${s}</option>`).join("")}</select>
+ <select id="ls">${stages.map(s=>`<option value="${s}" ${s===leadStage?"selected":""}>${stageLab(s)}</option>`).join("")}</select>
  <button id="addLead">${t("addLead")}</button>
- ${me.role!=="user"?`<button class="ghost" id="expCsv">⬇ Export CSV</button>`:""}
- ${me.role==="owner"?`<label class="btn ghost" style="cursor:pointer">⬆ Import CSV<input type="file" id="impCsv" accept=".csv" class="hide"></label>`:""}
+ ${me.role!=="user"?`<button class="ghost" id="expCsv">⬇ ${L("Export CSV","CSV निकालें")}</button>`:""}
+ ${me.role==="owner"?`<label class="btn ghost" style="cursor:pointer">⬆ ${L("Import CSV","CSV डालें")}<input type="file" id="impCsv" accept=".csv" class="hide"></label>`:""}
  </div><p class="err" id="impMsg"></p><div id="llist"></div>`;
  const draw=()=>{const q=leadQ.toLowerCase();
   const list=L.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
-  $("#llist").innerHTML=`<p class="muted">${list.length} leads</p>`+list.map(leadRow).join("");bindLeadRows($("#llist"));};
+  $("#llist").innerHTML=`<p class="muted">${list.length} ${L("leads","लीड्स")}</p>`+list.map(leadRow).join("");bindLeadRows($("#llist"));};
  $("#lq").oninput=e=>{leadQ=e.target.value;draw();};
  $("#ls").onchange=e=>{leadStage=e.target.value;draw();};
  $("#addLead").onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
@@ -291,7 +323,7 @@ async function importCsv(file){
   const data={name,phone,locationPref:c[idx("area")]||"",budget:c[idx("budget")]||"",source:c[idx("source")]||"Import",propertyType:"flat",createdAt:new Date().toISOString()};
   try{const [row]=await api("/rest/v1/leads",{method:"POST",body:JSON.stringify({id:(Date.now()+added)%2000000000,name,phone,assigned_username:me.username,stage:"new",priority:"hot",data})});
    leads.unshift(row);existing.add(digits(phone).slice(-10));added++;}catch(e){skipped++;}}
- $("#impMsg").textContent=`Import: ${added} added, ${skipped} skipped (duplicate/blank).`;renderAll();}
+ $("#impMsg").textContent=L(`Import: ${added} added, ${skipped} skipped (duplicate/blank).`,`इंपोर्ट: ${added} जुड़ीं, ${skipped} छूटीं (डुप्लिकेट/खाली)।`);renderAll();}
 function addLeadForm(){
  modal(`<h3>${t("addLead")}</h3><label>${t("name")}</label><input id="an">
  <label>${t("phone")}</label><input id="ap"><label>${t("area")}</label><input id="aa">
@@ -319,13 +351,13 @@ async function leadDetail(id){
  <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
  <a class="btn ghost" href="sms:${digits(l.phone)}">${t("sms")}</a>
- ${!readOnly()?'<button class="ghost" id="editLead">✏️ Edit Lead</button>':""}
- <button class="ghost" id="copyLead">📋 Copy Details</button></div>
+ ${!readOnly()?`<button class="ghost" id="editLead">✏️ ${L("Edit Lead","लीड बदलें")}</button>`:""}
+ <button class="ghost" id="copyLead">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button></div>
  <h4>${t("logCall")}</h4>
- <label>${t("outcome")}</label><select id="oc"><option>Connected</option><option>No answer</option><option>Busy</option><option>Wrong number</option><option>Site visit fixed</option><option>Site visit done</option><option>Callback later</option><option>Not interested</option></select>
+ <label>${t("outcome")}</label><select id="oc">${[["Connected","बात हो गई"],["No answer","फोन नहीं उठा"],["Busy","व्यस्त"],["Wrong number","गलत नंबर"],["Site visit fixed","साइट विज़िट तय"],["Site visit done","साइट विज़िट हो गई"],["Callback later","बाद में कॉल करें"],["Not interested","रुचि नहीं है"]].map(([v,h])=>`<option value="${v}">${L(v,h)}</option>`).join("")}</select>
  <label>${t("disc")}</label><textarea id="disc" rows="2"></textarea>
  <label>${t("feed")}</label><textarea id="feed" rows="2"></textarea>
- <label>${t("status")}</label><select id="st">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","booked","lost"].map(s=>`<option ${s===l.stage?"selected":""}>${s}</option>`).join("")}</select>
+ <label>${t("status")}</label><select id="st">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","booked","lost"].map(s=>`<option value="${s}" ${s===l.stage?"selected":""}>${stageLab(s)}</option>`).join("")}</select>
  <label>${t("next")}</label><input id="nf" type="datetime-local" value="${esc((l.next_followup||"").slice(0,16))}">
  ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${["admin","tl","user1","user2","user3","user4","user5"].map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
  <p class="err" id="le"></p><div class="row"><button id="saveAct" ${readOnly()?"disabled":""}>${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>
@@ -347,39 +379,39 @@ async function leadDetail(id){
 function renderStageList(stages,title){
  const list=visLeads().filter(l=>stages.includes(l.stage));
  $("#main").innerHTML=`<h2>${title}</h2><p class="muted">${list.length}</p>`+
-  (list.map(leadRow).join("")||'<div class="card">Abhi kuch nahi hai yahan.</div>');
+  (list.map(leadRow).join("")||`<div class="card">${L("Nothing here yet.","यहाँ अभी कुछ नहीं है।")}</div>`);
  bindLeadRows($("#main"));}
 function renderCustomers(){
  const booked=visLeads().filter(l=>l.stage==="booked");
  const phones={};visLeads().forEach(l=>{const k=digits(l.phone).slice(-10);phones[k]=(phones[k]||0)+1;});
  $("#main").innerHTML=`<h2>${t("customers")}</h2>`+(booked.length?booked.map(l=>{const d=l.data||{};
   const repeat=phones[digits(l.phone).slice(-10)]>1;
-  return `<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> ${repeat?'<span class="badge">Repeat customer</span>':""}
+  return `<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> ${repeat?`<span class="badge">${L("Repeat customer","दोबारा ग्राहक")}</span>`:""}
   <div class="muted">${esc(l.phone)} · ${esc(d.propertyInterest||d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(l.assigned_username)}</div></div>`;}).join("")
-  :'<div class="card"><h3>Abhi koi booking nahi hai</h3><p class="muted">Jab koi lead "booked" stage par jayegi, woh customer yahan dikhega — project, amount aur date ke saath. Team ko site visit aur follow-up par dhyaan dein.</p></div>');
+  :'<div class="card"><h3>${L("No bookings yet","अभी कोई बुकिंग नहीं है")}</h3><p class="muted">${L("When a lead reaches the booked stage, that customer will appear here — with project, amount and date. Focus the team on site visits and follow-ups.","जब कोई लीड बुकिंग की स्थिति पर पहुँचेगी, वह ग्राहक यहाँ दिखेगा — प्रोजेक्ट, राशि और तारीख़ के साथ। टीम का ध्यान साइट विज़िट और फॉलो-अप पर रखें।")}</p></div>');
  bindLeadRows($("#main"));}
 function renderFollow(){
  const list=visLeads().filter(l=>l.next_followup).sort((a,b)=>a.next_followup.localeCompare(b.next_followup));
- $("#main").innerHTML=`<h2>${t("follow")}</h2>`+(list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${esc(l.assigned_username)}</span></div>`).join("")||'<div class="card">Koi follow-up set nahi hai.</div>');
+ $("#main").innerHTML=`<h2>${t("follow")}</h2>`+(list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${esc(l.assigned_username)}</span></div>`).join("")||`<div class="card">${L("No follow-ups set.","कोई फॉलो-अप तय नहीं है।")}</div>`);
  bindLeadRows($("#main"));}
 let reminded=new Set();
 function startReminders(){
  setInterval(()=>{const now=new Date();
   dueLeads().forEach(l=>{const key=l.id+"_"+l.next_followup;
    if(!reminded.has(key)&&Math.abs(now-new Date(l.next_followup))<12*3600e3){reminded.add(key);
-    modal(`<h3>⏰ Follow-up reminder</h3><p><b>${esc(l.name)}</b> · ${esc(l.phone)}</p>
+    modal(`<h3>⏰ ${L("Follow-up reminder","फॉलो-अप याद दिलाना")}</h3><p><b>${esc(l.name)}</b> · ${esc(l.phone)}</p>
     <p class="muted">${esc(l.next_followup.replace("T"," "))}</p>
     <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
     <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
-    <button class="ghost" onclick="closeModal()">Done / Snooze</button></div>`);}});},60000);}
+    <button class="ghost" onclick="closeModal()">${L("Done / Snooze","हो गया / बाद में")}</button></div>`);}});},60000);}
 let pq="",pZone="all",pBhk="all",pBudget="all",pStatus="all",compareSet=new Set();
 function renderProjects(){
  const zones=["all",...new Set(projects.map(p=>p.zone).filter(Boolean))].sort();
  const statuses=["all",...new Set(projects.map(p=>p.status).filter(Boolean))];
- $("#main").innerHTML=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">${t("projects")}</h2>${me.role==="owner"&&!readOnly()?'<button id="addProj">＋ Add Project</button>':""}</div><div class="filters"><input id="pq" placeholder="${t("searchP")}" value="${esc(pq)}">
+ $("#main").innerHTML=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">${t("projects")}</h2>${me.role==="owner"&&!readOnly()?`<button id="addProj">＋ ${L("Add Project","प्रोजेक्ट जोड़ें")}</button>`:""}</div><div class="filters"><input id="pq" placeholder="${t("searchP")}" value="${esc(pq)}">
  <select id="pz">${zones.map(z=>`<option ${z===pZone?"selected":""}>${esc(z)}</option>`).join("")}</select>
  <select id="pb">${["all","1 BHK","2 BHK","3 BHK","4 BHK","5 BHK"].map(z=>`<option ${z===pBhk?"selected":""}>${z}</option>`).join("")}</select>
- <select id="pbud">${[["all","Budget: "+t("all")],["50","Under ₹50 lakh"],["100","Under ₹1 crore"],["200","Under ₹2 crore"],["500","Under ₹5 crore"]].map(([v,s])=>`<option value="${v}" ${v===pBudget?"selected":""}>${s}</option>`).join("")}</select>
+ <select id="pbud">${[["all",L("Budget: ","बजट: ")+t("all")],["50",L("Under ₹50 lakh","₹50 लाख से कम")],["100",L("Under ₹1 crore","₹1 करोड़ से कम")],["200",L("Under ₹2 crore","₹2 करोड़ से कम")],["500",L("Under ₹5 crore","₹5 करोड़ से कम")]].map(([v,s])=>`<option value="${v}" ${v===pBudget?"selected":""}>${s}</option>`).join("")}</select>
  <select id="pst">${statuses.map(z=>`<option ${z===pStatus?"selected":""}>${esc(z)}</option>`).join("")}</select></div>
  <div class="row" style="margin-bottom:10px"><span class="muted" id="cmpInfo"></span><button class="ghost small" id="goCompare">${t("compare")} (${compareSet.size})</button></div>
  <div id="plist"></div>`;
@@ -388,16 +420,16 @@ function renderProjects(){
   const list=projects.filter(p=>{const hay=JSON.stringify(p).toLowerCase();
    return (pZone==="all"||p.zone===pZone)&&(pBhk==="all"||String(p.bhk).includes(pBhk))&&(pStatus==="all"||p.status===pStatus)
    &&(pBudget==="all"||(p.price_min_lakh&&p.price_min_lakh<=+pBudget))&&toks.every(x=>hay.includes(x));});
-  $("#plist").innerHTML=`<p class="muted">${list.length} projects</p><div class="grid">`+list.slice(0,120).map(p=>{const d=p.data;
+  $("#plist").innerHTML=`<p class="muted">${list.length} ${L("projects","प्रोजेक्ट्स")}</p><div class="grid">`+list.slice(0,120).map(p=>{const d=p.data;
    return `<div class="card lead" data-proj="${p.id}">${d.posterUrl?`<img src="${esc(d.posterUrl)}" style="width:100%;height:130px;object-fit:cover;border-radius:10px" loading="lazy" onerror="this.remove()">`:""}
    <b>${esc(d.name)}</b><div class="muted">${esc(d.developer)} · ${esc(d.location||d.city||"")}</div>
    <div>${esc(d.bhk||"")} · ${esc(d.price||"")}</div><div class="muted">${t("poss")}: ${esc(d.possession||"")} · ${esc(d.status||"")}</div>
    ${p.verification_pending?`<span class="badge warn">${t("verify")}</span>`:""}
-   <div style="margin-top:8px"><button class="ghost small" data-cmp="${p.id}">${compareSet.has(p.id)?"✓ Compare":"＋ Compare"}</button></div></div>`;}).join("")+"</div>";
+   <div style="margin-top:8px"><button class="ghost small" data-cmp="${p.id}">${compareSet.has(p.id)?"✓ "+t("compare"):"＋ "+t("compare")}</button></div></div>`;}).join("")+"</div>";
   document.querySelectorAll("#plist [data-proj]").forEach(el=>el.onclick=e=>{
    if(e.target.dataset.cmp)return;projectDetail(+el.dataset.proj);});
   document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=e=>{e.stopPropagation();
-   const id=+b.dataset.cmp;compareSet.has(id)?compareSet.delete(id):(compareSet.size<3?compareSet.add(id):alert("Max 3 projects"));
+   const id=+b.dataset.cmp;compareSet.has(id)?compareSet.delete(id):(compareSet.size<3?compareSet.add(id):alert(L("Maximum 3 projects","अधिकतम 3 प्रोजेक्ट्स")));
    renderProjects();});};
  $("#pq").oninput=e=>{pq=e.target.value;draw();};
  $("#pz").onchange=e=>{pZone=e.target.value;draw();};$("#pb").onchange=e=>{pBhk=e.target.value;draw();};
@@ -409,14 +441,14 @@ function renderBuilders(){
  const map={};projects.forEach(p=>{const d=p.data.developer||"—";map[d]=(map[d]||0)+1;});
  const list=Object.entries(map).sort((a,b)=>b[1]-a[1]);
  $("#main").innerHTML=`<h2>${t("builders")}</h2><div class="grid">`+list.map(([d,c])=>
-  `<div class="card lead" data-dev="${esc(d)}"><b>${esc(d)}</b><div class="muted">${c} projects</div></div>`).join("")+"</div>";
+  `<div class="card lead" data-dev="${esc(d)}"><b>${esc(d)}</b><div class="muted">${c} ${L("projects","प्रोजेक्ट्स")}</div></div>`).join("")+"</div>";
  document.querySelectorAll("[data-dev]").forEach(el=>el.onclick=()=>{pq=el.dataset.dev;goTab("projects");});}
 function renderCompare(){
  const list=projects.filter(p=>compareSet.has(p.id));
- if(list.length<2){$("#main").innerHTML=`<div class="card"><h3>${t("compare")}</h3><p class="muted">Projects mein jaakar 2–3 projects par "＋ Compare" dabayein, phir yahan side-by-side dikhenge.</p><button onclick="goTab('projects')">${t("projects")}</button></div>`;return;}
- const rows=[["Developer",d=>d.developer],["Area",d=>(d.location||"")+" "+(d.city||"")],["BHK",d=>d.bhk],
-  ["Price",d=>d.price],["Carpet sq.ft.",d=>d.carpetSqft],["₹/sq.ft. approx", (d,p)=>p.price_min_lakh&&d.carpetSqft?"₹"+Math.round(p.price_min_lakh*100000/d.carpetSqft).toLocaleString("en-IN"):"—"],
-  ["Possession",d=>d.possession],["Status",d=>d.status],["MahaRERA",d=>String(d.reraNumber||"").split(",")[0]]];
+ if(list.length<2){$("#main").innerHTML=`<div class="card"><h3>${t("compare")}</h3><p class="muted">${L("Go to Projects and tap \u201c＋ Compare\u201d on 2–3 projects, then they will appear here side by side.","प्रोजेक्ट्स में जाकर 2–3 प्रोजेक्ट्स पर \u201c＋ तुलना करें\u201d दबाएँ, फिर वे यहाँ साथ-साथ दिखेंगे।")}</p><button onclick="goTab('projects')">${t("projects")}</button></div>`;return;}
+ const rows=[[L("Developer","डेवलपर"),d=>d.developer],[t("area"),d=>(d.location||"")+" "+(d.city||"")],["BHK",d=>d.bhk],
+  [t("price"),d=>d.price],[L("Carpet sq.ft.","कार्पेट sq.ft."),d=>d.carpetSqft],[L("₹/sq.ft. approx","₹/sq.ft. करीब"), (d,p)=>p.price_min_lakh&&d.carpetSqft?"₹"+Math.round(p.price_min_lakh*100000/d.carpetSqft).toLocaleString("en-IN"):"—"],
+  [t("poss"),d=>d.possession],[L("Status","स्थिति"),d=>d.status],[t("rera"),d=>String(d.reraNumber||"").split(",")[0]]];
  $("#main").innerHTML=`<h2>${t("compare")}</h2><div class="card" style="overflow:auto"><table>
  <tr><th></th>${list.map(p=>`<th>${esc(p.data.name)}<br><button class="ghost small" data-rm="${p.id}">✕</button></th>`).join("")}</tr>
  ${rows.map(([lab,f])=>`<tr><td class="muted">${lab}</td>${list.map(p=>`<td>${esc(f(p.data,p)||"—")}</td>`).join("")}</tr>`).join("")}
@@ -424,7 +456,7 @@ function renderCompare(){
  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{compareSet.delete(+b.dataset.rm);renderCompare();});}
 function sendText(d){
  const rera=String(d.reraNumber||"").split(",")[0].trim();
- return `🏠 *${d.name}* — ${d.developer||""}\n📍 ${d.location||d.city||""}\n🛏️ ${d.bhk||""}${d.carpetSqft?" · Carpet "+d.carpetSqft+" sq.ft.":""}\n💰 ${d.price||"Price on request"}\n🗓️ Possession: ${d.possession||""}${d.benefits?"\n🎁 "+d.benefits:""}${rera?"\n✅ MahaRERA: "+rera:""}\n🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name||"")+" "+(d.location||d.city||""))}\n— PropUptake`;}
+ return `🏠 *${d.name}* — ${d.developer||""}\n📍 ${d.location||d.city||""}\n🛏️ ${d.bhk||""}${d.carpetSqft?" · "+L("Carpet","कार्पेट")+" "+d.carpetSqft+" sq.ft.":""}\n💰 ${d.price||L("Price on request","कीमत पूछने पर")}\n🗓️ ${t("poss")}: ${d.possession||""}${d.benefits?"\n🎁 "+d.benefits:""}${rera?"\n✅ "+t("rera")+": "+rera:""}\n🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name||"")+" "+(d.location||d.city||""))}\n— PropUptake`;}
 function pitchText(p){
  const d=p.data, hi=lang==="hi";
  const points=String(d.pitchPoints||"").split(/\n|•|;/).map(s=>s.trim()).filter(Boolean).slice(0,4);
@@ -460,23 +492,23 @@ function projectDetail(id,lead){
  <div class="box"><b>BHK</b>${esc(d.bhk||"—")}</div>
  <div class="box"><b>${t("carpet")}</b>${esc(d.carpetSqft||"—")} sq.ft.</div>
  <div class="box"><b>${t("poss")}</b>${esc(d.possession||"—")}</div>
- <div class="box"><b>Status</b>${esc(d.status||"—")}</div>
+ <div class="box"><b>${L("Status","स्थिति")}</b>${esc(d.status||"—")}</div>
  <div class="box"><b>${t("area")}</b>${esc(d.zone||"")} · ${esc(d.city||"")}</div>
  <div class="box"><b>${t("rera")}</b>${esc(d.reraNumber||"—")}</div>
  <div class="box"><b>${t("type")}</b>${esc(d.propertyType||"flat")}</div></div>
  ${d.configurations?`<p style="white-space:pre-line">${esc(d.configurations)}</p>`:""}
  ${d.pitchPoints?`<h4>${t("pitch")}</h4><p style="white-space:pre-line">${esc(d.pitchPoints)}</p>`:""}
- ${d.amenities?`<p><b>Amenities:</b> ${esc(d.amenities)}</p>`:""}
- ${d.landmarks?`<p><b>Landmarks:</b> ${esc(d.landmarks)}</p>`:""}
- ${d.benefits?`<p><b>Offer:</b> ${esc(d.benefits)}</p>`:""}
- ${ls.length?`<h4>${t("layouts")} <span class="muted">(click to enlarge)</span></h4><div class="grid">${ls.map((x,i)=>`<div><img src="${esc(x.image_url)}" data-lay="${i}" style="width:100%;border-radius:10px;cursor:zoom-in" loading="lazy"><div class="muted">${esc(x.bhk)} ${esc(x.carpet||"")}</div></div>`).join("")}</div>`:""}
+ ${d.amenities?`<p><b>${L("Amenities","सुविधाएँ")}:</b> ${esc(d.amenities)}</p>`:""}
+ ${d.landmarks?`<p><b>${L("Landmarks","पास की जगहें")}:</b> ${esc(d.landmarks)}</p>`:""}
+ ${d.benefits?`<p><b>${L("Offer","ऑफ़र")}:</b> ${esc(d.benefits)}</p>`:""}
+ ${ls.length?`<h4>${t("layouts")} <span class="muted">(${L("click to enlarge","बड़ा देखने के लिए दबाएँ")})</span></h4><div class="grid">${ls.map((x,i)=>`<div><img src="${esc(x.image_url)}" data-lay="${i}" style="width:100%;border-radius:10px;cursor:zoom-in" loading="lazy"><div class="muted">${esc(x.bhk)} ${esc(x.carpet||"")}</div></div>`).join("")}</div>`:""}
  <div class="row" style="margin-top:12px">
  <a class="btn wa" target="_blank" href="https://wa.me/${lead?waNum(lead.phone):""}?text=${msg}">WhatsApp ${t("send")}</a>
- <button class="ghost" id="sharePoster">📷 Poster Share</button>
- <button class="ghost" id="copyMsg">📋 Copy Write-up</button>
- <button class="ghost" id="copyDetails">📋 Copy Details</button>
+ <button class="ghost" id="sharePoster">📷 ${L("Share Poster","पोस्टर भेजें")}</button>
+ <button class="ghost" id="copyMsg">📋 ${L("Copy Write-up","लिखा हुआ कॉपी करें")}</button>
+ <button class="ghost" id="copyDetails">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button>
  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name+" "+(d.location||d.city||""))}">${t("map")}</a>
- ${me.role==="owner"&&!readOnly()?'<button class="ghost" id="editProj">✏️ Edit Project</button>':""}
+ ${me.role==="owner"&&!readOnly()?`<button class="ghost" id="editProj">✏️ ${L("Edit Project","प्रोजेक्ट बदलें")}</button>`:""}
  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  const ep=$("#editProj"); if(ep)ep.onclick=()=>editProjectForm(p);
  document.querySelectorAll("[data-lay]").forEach(img=>img.onclick=()=>openLightbox(ls,+img.dataset.lay));
@@ -492,9 +524,9 @@ function projectDetail(id,lead){
   $("#pitchLang").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("pu_lang",lang);projectDetail(id,lead);setTimeout(()=>$("#pitchBtn").click(),50);};
   $("#pitchBack").onclick=()=>projectDetail(id,lead);};
  $("#copyMsg").onclick=e=>copyText(sendText(d),e.target);
- $("#copyDetails").onclick=e=>copyText(`${d.name} — ${d.developer||""}\n${d.location||""}, ${d.city||""}\n${d.bhk||""} · Carpet ${d.carpetSqft||"—"} sq.ft.\nPrice: ${d.price||"—"}\nPossession: ${d.possession||"—"} · ${d.status||""}\nMahaRERA: ${d.reraNumber||"—"}`,e.target);
+ $("#copyDetails").onclick=e=>copyText(`${d.name} — ${d.developer||""}\n${d.location||""}, ${d.city||""}\n${d.bhk||""} · ${L("Carpet","कार्पेट")} ${d.carpetSqft||"—"} sq.ft.\n${t("price")}: ${d.price||"—"}\n${t("poss")}: ${d.possession||"—"} · ${d.status||""}\n${t("rera")}: ${d.reraNumber||"—"}`,e.target);
  $("#sharePoster").onclick=async()=>{
-  if(!d.posterUrl){alert("Is project ka poster abhi nahi hai.");return;}
+  if(!d.posterUrl){alert(L("This project has no poster yet.","इस प्रोजेक्ट का पोस्टर अभी नहीं है।"));return;}
   try{const r=await fetch(d.posterUrl);const blob=await r.blob();
    const file=new File([blob],"poster.jpg",{type:blob.type||"image/jpeg"});
    if(navigator.canShare&&navigator.canShare({files:[file]})){
@@ -503,37 +535,37 @@ function projectDetail(id,lead){
   }catch(e){
    const a=document.createElement("a");a.href=d.posterUrl;a.download="poster.jpg";a.target="_blank";a.click();
    try{await navigator.clipboard.writeText(sendText(d));}catch(_){}
-   alert("Poster download ho gaya aur write-up copy ho gaya — WhatsApp mein photo ke saath caption paste kar dein.");}};}
+   alert(L("Poster downloaded and write-up copied — paste it as the caption with the photo on WhatsApp.","पोस्टर डाउनलोड हो गया और लिखा हुआ कॉपी हो गया — WhatsApp में फोटो के साथ कैप्शन में चिपका दें।"));}};}
 const CALCS=[
- ["emi","EMI Calculator",[["Loan amount ₹","amt",5000000],["Interest % / year","rate",8.5],["Years","yrs",20]],
+ ["emi",["EMI Calculator","EMI कैलकुलेटर"],[[["Loan amount ₹","लोन राशि ₹"],"amt",5000000],[["Interest % / year","ब्याज % / साल"],"rate",8.5],[["Years","साल"],"yrs",20]],
   v=>{const r=v.rate/1200,n=v.yrs*12,e=v.amt*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
-   return `Monthly EMI: ₹${Math.round(e).toLocaleString("en-IN")}<br>Total interest: ₹${Math.round(e*n-v.amt).toLocaleString("en-IN")}<br>Total payment: ₹${Math.round(e*n).toLocaleString("en-IN")}`;}],
- ["area","Area Calculator",[["Carpet sq.ft.","carpet",700],["Loading %","load",30]],
-  v=>{const bu=v.carpet*(1+v.load/100);return `Carpet: ${v.carpet} sq.ft. (${(v.carpet*0.092903).toFixed(1)} sq.m.)<br>Built-up approx: ${Math.round(bu)} sq.ft.<br>Saleable approx: ${Math.round(bu*1.1)} sq.ft.`;}],
- ["rate","Rate / sq.ft.",[["Price ₹","price",10000000],["Area sq.ft.","area",1000]],
-  v=>`Rate: ₹${Math.round(v.price/v.area).toLocaleString("en-IN")} / sq.ft.`],
- ["pprice","Property Price",[["Rate ₹/sq.ft.","rate",15000],["Area sq.ft.","area",800]],
-  v=>`Price: ₹${(v.rate*v.area).toLocaleString("en-IN")} (₹${(v.rate*v.area/100000).toFixed(2)} lakh)`],
- ["land","Land Value",[["Plot sq.ft.","area",2000],["Rate ₹/sq.ft.","rate",5000]],
-  v=>`Land value: ₹${(v.area*v.rate).toLocaleString("en-IN")} (₹${(v.area*v.rate/100000).toFixed(2)} lakh)<br>${(v.area/43560).toFixed(3)} acre · ${(v.area/107639).toFixed(3)} hectare`],
- ["yield","Rental Yield",[["Property price ₹","price",10000000],["Monthly rent ₹","rent",30000]],
-  v=>`Yearly rent: ₹${(v.rent*12).toLocaleString("en-IN")}<br>Gross yield: ${(v.rent*12/v.price*100).toFixed(2)}%`],
- ["unit","Area Unit Converter",[["Value","val",1],["From (1=sq.ft,2=sq.m,3=acre,4=guntha,5=hectare)","from",3]],
+   return `${L("Monthly EMI","हर महीने की EMI")}: ₹${Math.round(e).toLocaleString("en-IN")}<br>${L("Total interest","कुल ब्याज")}: ₹${Math.round(e*n-v.amt).toLocaleString("en-IN")}<br>${L("Total payment","कुल भुगतान")}: ₹${Math.round(e*n).toLocaleString("en-IN")}`;}],
+ ["area",["Area Calculator","एरिया कैलकुलेटर"],[[["Carpet sq.ft.","कार्पेट sq.ft."],"carpet",700],[["Loading %","लोडिंग %"],"load",30]],
+  v=>{const bu=v.carpet*(1+v.load/100);return `${L("Carpet","कार्पेट")}: ${v.carpet} sq.ft. (${(v.carpet*0.092903).toFixed(1)} sq.m.)<br>${L("Built-up approx","बिल्ट-अप करीब")}: ${Math.round(bu)} sq.ft.<br>${L("Saleable approx","सेलेबल करीब")}: ${Math.round(bu*1.1)} sq.ft.`;}],
+ ["rate",["Rate / sq.ft.","रेट / sq.ft."],[[["Price ₹","कीमत ₹"],"price",10000000],[["Area sq.ft.","एरिया sq.ft."],"area",1000]],
+  v=>`${L("Rate","रेट")}: ₹${Math.round(v.price/v.area).toLocaleString("en-IN")} / sq.ft.`],
+ ["pprice",["Property Price","प्रॉपर्टी की कीमत"],[[["Rate ₹/sq.ft.","रेट ₹/sq.ft."],"rate",15000],[["Area sq.ft.","एरिया sq.ft."],"area",800]],
+  v=>`${t("price")}: ₹${(v.rate*v.area).toLocaleString("en-IN")} (₹${(v.rate*v.area/100000).toFixed(2)} ${L("lakh","लाख")})`],
+ ["land",["Land Value","ज़मीन की कीमत"],[[["Plot sq.ft.","प्लॉट sq.ft."],"area",2000],[["Rate ₹/sq.ft.","रेट ₹/sq.ft."],"rate",5000]],
+  v=>`${L("Land value","ज़मीन की कीमत")}: ₹${(v.area*v.rate).toLocaleString("en-IN")} (₹${(v.area*v.rate/100000).toFixed(2)} ${L("lakh","लाख")})<br>${(v.area/43560).toFixed(3)} ${L("acre","एकड़")} · ${(v.area/107639).toFixed(3)} ${L("hectare","हेक्टेयर")}`],
+ ["yield",["Rental Yield","किराया यील्ड"],[[["Property price ₹","प्रॉपर्टी की कीमत ₹"],"price",10000000],[["Monthly rent ₹","हर महीने का किराया ₹"],"rent",30000]],
+  v=>`${L("Yearly rent","साल का किराया")}: ₹${(v.rent*12).toLocaleString("en-IN")}<br>${L("Gross yield","कुल यील्ड")}: ${(v.rent*12/v.price*100).toFixed(2)}%`],
+ ["unit",["Area Unit Converter","एरिया यूनिट बदलें"],[[["Value","मान"],"val",1],[["From (1=sq.ft,2=sq.m,3=acre,4=guntha,5=hectare)","किससे (1=sq.ft,2=sq.m,3=एकड़,4=गुंठा,5=हेक्टेयर)"],"from",3]],
   v=>{const f={1:1,2:10.7639,3:43560,4:1089,5:107639};const sqft=v.val*(f[v.from]||1);
-   return `${sqft.toLocaleString("en-IN")} sq.ft.<br>${(sqft/10.7639).toFixed(2)} sq.m. · ${(sqft/43560).toFixed(4)} acre<br>${(sqft/1089).toFixed(2)} guntha · ${(sqft/107639).toFixed(4)} hectare`;}]
+   return `${sqft.toLocaleString("en-IN")} sq.ft.<br>${(sqft/10.7639).toFixed(2)} sq.m. · ${(sqft/43560).toFixed(4)} ${L("acre","एकड़")}<br>${(sqft/1089).toFixed(2)} ${L("guntha","गुंठा")} · ${(sqft/107639).toFixed(4)} ${L("hectare","हेक्टेयर")}`;}]
 ];
 function renderCalc(){
  $("#main").innerHTML=`<h2>${t("calc")}</h2><div class="calcGrid">`+
-  CALCS.map(([id,name])=>`<button class="calcTile" data-calc="${id}"><b>🧮 ${name}</b></button>`).join("")+"</div>";
+  CALCS.map(([id,name])=>`<button class="calcTile" data-calc="${id}"><b>🧮 ${L(name[0],name[1])}</b></button>`).join("")+"</div>";
  document.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>openCalc(b.dataset.calc));}
 function showCalcList(){
  modal(`<h3>🧮 ${t("calc")}</h3><div class="calcGrid">`+
-  CALCS.map(([id,name])=>`<button class="calcTile" data-calc="${id}"><b>${name}</b></button>`).join("")+
+  CALCS.map(([id,name])=>`<button class="calcTile" data-calc="${id}"><b>${L(name[0],name[1])}</b></button>`).join("")+
   `</div><div class="row" style="margin-top:12px"><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  document.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>openCalc(b.dataset.calc));}
 function openCalc(id){
  const [cid,name,fields,fn]=CALCS.find(c=>c[0]===id);
- modal(`<h3>🧮 ${name}</h3>`+fields.map(([lab,k,def])=>`<label>${lab}</label><input id="cf_${k}" type="number" step="any" value="${def}">`).join("")+
+ modal(`<h3>🧮 ${L(name[0],name[1])}</h3>`+fields.map(([lab,k,def])=>`<label>${L(lab[0],lab[1])}</label><input id="cf_${k}" type="number" step="any" value="${def}">`).join("")+
  `<div class="card" id="calcOut" style="margin-top:14px;font-size:17px"></div>
  <div class="row"><button class="ghost" id="calcBack">← ${t("calc")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  const calc=()=>{const v={};fields.forEach(([lab,k])=>v[k]=parseFloat($("#cf_"+k).value)||0);
@@ -553,21 +585,21 @@ function renderReports(){
  if(reportKind==="source")body=`<div class="card"><h3>${t("bySource")}</h3>${barList(groupCount(L,l=>(l.data||{}).source),L.length)}</div>`;
  else if(reportKind==="project")body=`<div class="card"><h3>${t("byProject")}</h3>${barList(groupCount(L,l=>(l.data||{}).propertyInterest||(l.data||{}).locationPref),L.length)}</div>`;
  else if(reportKind==="lost"){const lost=L.filter(l=>l.stage==="lost");
-  body=`<div class="card"><h3>${t("lost")} (${lost.length})</h3>${barList(groupCount(lost,l=>(l.data||{}).lostReason||"Not recorded"),lost.length)}</div>`;}
+  body=`<div class="card"><h3>${t("lost")} (${lost.length})</h3>${barList(groupCount(lost,l=>(l.data||{}).lostReason||L("Not recorded","लिखा नहीं है")),lost.length)}</div>`;}
  else if(reportKind==="commission"){
   const rows=taggings.map(x=>`<tr><td>${esc(x.developer)}</td><td>${esc(x.project_name)}</td><td>${esc(x.cp_code||"")}</td><td>${esc(x.commission||"")}</td><td>${esc(x.created_by||"")}</td></tr>`).join("");
-  body=`<div class="card"><h3>${t("commission")}</h3>${taggings.length?`<table><tr><th>Developer</th><th>Project</th><th>CP Code</th><th>Commission</th><th>By</th></tr>${rows}</table>`:'<p class="muted">Abhi koi tagging/commission entry nahi hai. Developer Tagging se entry karein.</p>'}</div>`;}
+  body=`<div class="card"><h3>${t("commission")}</h3>${taggings.length?`<table><tr><th>${L("Developer","डेवलपर")}</th><th>${L("Project","प्रोजेक्ट")}</th><th>${L("CP Code","CP कोड")}</th><th>${L("Commission","कमीशन")}</th><th>${L("By","किसने")}</th></tr>${rows}</table>`:`<p class="muted">${L("No tagging/commission entries yet. Add one from Developer Tagging.","अभी कोई टैगिंग/कमीशन एंट्री नहीं है। डेवलपर टैगिंग से एंट्री करें।")}</p>`}</div>`;}
  else{ // executive KPI
   const users=["admin","tl","user1","user2","user3","user4","user5"];
-  body=`<div class="card" style="overflow:auto"><h3>${t("byExec")} — Team KPI</h3><table>
-  <tr><th>Executive</th><th>Assigned</th><th>Calls</th><th>Visits</th><th>Bookings</th><th>Conversion</th></tr>
+  body=`<div class="card" style="overflow:auto"><h3>${t("byExec")} — ${L("Team KPI","टीम KPI")}</h3><table>
+  <tr><th>${L("Executive","एग्ज़ीक्यूटिव")}</th><th>${L("Assigned","दिए गए")}</th><th>${L("Calls","कॉल")}</th><th>${L("Visits","साइट विज़िट")}</th><th>${t("bookings")}</th><th>${L("Conversion","कन्वर्ज़न")}</th></tr>
   ${users.map(u=>{const ul=L.filter(l=>l.assigned_username===u);
    const calls=activities.filter(a=>a.username===u).length;
    const visits=ul.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length;
    const bk=ul.filter(l=>l.stage==="booked").length;
    return `<tr><td><b>${u.toUpperCase()}</b></td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
   </table></div>
-  <div class="card"><h3>Stage-wise</h3>${barList(groupCount(L,l=>l.stage),L.length)}</div>`;}
+  <div class="card"><h3>${L("Stage-wise","स्थिति के अनुसार")}</h3>${barList(groupCount(L,l=>l.stage),L.length)}</div>`;}
  $("#main").innerHTML=`<h2>${t("reports")}</h2><div class="row" style="margin-bottom:12px">`+
   tabs.map(([k,s])=>`<button class="${reportKind===k?"":"ghost"} small" data-rep="${k}">${s}</button>`).join("")+`</div>`+body;
  document.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{reportKind=b.dataset.rep;renderReports();renderNav();});}
@@ -575,15 +607,15 @@ function renderTagging(){
  const rows=taggings.map(x=>{const lead=leads.find(l=>l.id===x.lead_id);
   return `<tr><td>${esc(lead?lead.name:x.lead_id||"")}</td><td>${esc(x.developer)}</td><td>${esc(x.project_name)}</td>
   <td>${esc(x.tagged_at||"")}</td><td>${esc(x.cp_code||"")}</td><td>${esc(x.commission||"")}</td><td>${esc(x.created_by||"")}</td></tr>`;}).join("");
- $("#main").innerHTML=`<h2>${t("tagging")} / CP Tagging</h2>
- <div class="card"><h3>＋ New Tagging</h3><div class="filters">
- <div><label>Customer (Lead)</label><select id="tgLead">${visLeads().map(l=>`<option value="${l.id}">${esc(l.name)} · ${esc(l.phone)}</option>`).join("")}</select></div>
- <div><label>Developer</label><input id="tgDev" placeholder="Developer"></div>
- <div><label>Project</label><input id="tgProj" list="projNames" placeholder="Project"><datalist id="projNames">${projects.map(p=>`<option value="${esc(p.data.name)}">`).join("")}</datalist></div>
- <div><label>CP Code</label><input id="tgCp"></div>
- <div><label>Commission</label><input id="tgComm" placeholder="₹ / %"></div>
+ $("#main").innerHTML=`<h2>${t("tagging")} / ${L("CP Tagging","CP टैगिंग")}</h2>
+ <div class="card"><h3>＋ ${L("New Tagging","नई टैगिंग")}</h3><div class="filters">
+ <div><label>${L("Customer (Lead)","ग्राहक (लीड)")}</label><select id="tgLead">${visLeads().map(l=>`<option value="${l.id}">${esc(l.name)} · ${esc(l.phone)}</option>`).join("")}</select></div>
+ <div><label>${L("Developer","डेवलपर")}</label><input id="tgDev" placeholder="${L("Developer","डेवलपर")}"></div>
+ <div><label>${L("Project","प्रोजेक्ट")}</label><input id="tgProj" list="projNames" placeholder="${L("Project","प्रोजेक्ट")}"><datalist id="projNames">${projects.map(p=>`<option value="${esc(p.data.name)}">`).join("")}</datalist></div>
+ <div><label>${L("CP Code","CP कोड")}</label><input id="tgCp"></div>
+ <div><label>${L("Commission","कमीशन")}</label><input id="tgComm" placeholder="₹ / %"></div>
  <button id="tgSave" ${readOnly()?"disabled":""}>${t("save")}</button></div><p class="err" id="tgErr"></p></div>
- <div class="card" style="overflow:auto">${taggings.length?`<table><tr><th>Customer</th><th>Developer</th><th>Project</th><th>Date</th><th>CP Code</th><th>Commission</th><th>By</th></tr>${rows}</table>`:'<p class="muted">Abhi koi tagging nahi hai.</p>'}</div>`;
+ <div class="card" style="overflow:auto">${taggings.length?`<table><tr><th>${L("Customer","ग्राहक")}</th><th>${L("Developer","डेवलपर")}</th><th>${L("Project","प्रोजेक्ट")}</th><th>${L("Date","तारीख़")}</th><th>${L("CP Code","CP कोड")}</th><th>${L("Commission","कमीशन")}</th><th>${L("By","किसने")}</th></tr>${rows}</table>`:`<p class="muted">${L("No tagging yet.","अभी कोई टैगिंग नहीं है।")}</p>`}</div>`;
  $("#tgSave").onclick=async()=>{if(readOnly())return;try{
   const [row]=await api("/rest/v1/taggings",{method:"POST",body:JSON.stringify({lead_id:+$("#tgLead").value,
    developer:$("#tgDev").value,project_name:$("#tgProj").value,cp_code:$("#tgCp").value,
@@ -592,16 +624,16 @@ function renderTagging(){
 function renderTeam(){
  const users=["admin","tl","user1","user2","user3","user4","user5"];
  $("#main").innerHTML=`<h2>${t("team")}</h2>
- <div class="card"><h3>Change password</h3><p class="muted">Apna login password yahan se badlein.</p>
- <button id="chPwd2">Change password</button></div>
- ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>Team</h3><table>
- <tr><th>Name</th><th>User ID</th><th>Role</th><th>Leads</th></tr>
+ <div class="card"><h3>${L("Change password","पासवर्ड बदलें")}</h3><p class="muted">${L("Change your login password here.","अपना लॉगिन पासवर्ड यहाँ से बदलें।")}</p>
+ <button id="chPwd2">${L("Change password","पासवर्ड बदलें")}</button></div>
+ ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>${L("Team","टीम")}</h3><table>
+ <tr><th>${t("name")}</th><th>User ID</th><th>${L("Role","भूमिका")}</th><th>${t("leads")}</th></tr>
  ${users.map(u=>{const p=profiles.find(x=>x.username===u)||{};
   return `<tr><td><b>${esc(p.display_name||u.toUpperCase())}</b></td><td>${u}</td><td>${esc(p.role||"")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td></tr>`;}).join("")}
- </table><p class="muted">Password bhool jayein to Admin reset kar sakta hai. Har user pehle login par apna password banata hai.</p></div>
- <div class="card"><h3>Import / Export</h3><div class="row">
- <button class="ghost" id="expCsv2">⬇ Export Leads CSV</button>
- <label class="btn ghost" style="cursor:pointer">⬆ Import Leads CSV<input type="file" id="impCsv2" accept=".csv" class="hide"></label>
+ </table><p class="muted">${L("If someone forgets their password, Admin can reset it. Every user sets their own password on first login.","कोई पासवर्ड भूल जाए तो Admin उसे रीसेट कर सकता है। हर यूज़र पहले लॉगिन पर अपना पासवर्ड बनाता है।")}</p></div>
+ <div class="card"><h3>${L("Import / Export","इंपोर्ट / एक्सपोर्ट")}</h3><div class="row">
+ <button class="ghost" id="expCsv2">⬇ ${L("Export Leads CSV","लीड्स CSV निकालें")}</button>
+ <label class="btn ghost" style="cursor:pointer">⬆ ${L("Import Leads CSV","लीड्स CSV डालें")}<input type="file" id="impCsv2" accept=".csv" class="hide"></label>
  </div><p class="err" id="impMsg"></p></div>`:""}`;
  const cp=$("#chPwd2"); if(cp)cp.onclick=changePasswordModal;
  const ex=$("#expCsv2"); if(ex)ex.onclick=exportCsv;
@@ -609,15 +641,15 @@ function renderTeam(){
 
 function editLeadForm(l){
  const d=l.data||{};
- modal(`<h3>✏️ Edit Lead</h3>
+ modal(`<h3>✏️ ${L("Edit Lead","लीड बदलें")}</h3>
  <label>${t("name")}</label><input id="el_name" value="${esc(l.name)}">
  <label>${t("phone")}</label><input id="el_phone" value="${esc(l.phone)}">
  <label>${t("area")}</label><input id="el_area" value="${esc(d.locationPref||"")}">
  <label>${t("budget")}</label><input id="el_budget" value="${esc(d.budget||"")}">
  <label>${t("source")}</label><input id="el_source" value="${esc(d.source||"")}">
- <label>Property Type</label><select id="el_type">${["flat","plot","shop","office","villa"].map(x=>`<option ${x===d.propertyType?"selected":""}>${x}</option>`).join("")}</select>
- <label>Priority</label><select id="el_pri">${["hot","warm","cold"].map(x=>`<option ${x===l.priority?"selected":""}>${x}</option>`).join("")}</select>
- <label>Notes</label><textarea id="el_notes" rows="2">${esc(d.notes||"")}</textarea>
+ <label>${L("Property Type","प्रॉपर्टी का प्रकार")}</label><select id="el_type">${[["flat","फ्लैट"],["plot","प्लॉट"],["shop","दुकान"],["office","ऑफ़िस"],["villa","विला"]].map(([x,h])=>`<option value="${x}" ${x===d.propertyType?"selected":""}>${L(x[0].toUpperCase()+x.slice(1),h)}</option>`).join("")}</select>
+ <label>${L("Priority","प्राथमिकता")}</label><select id="el_pri">${["hot","warm","cold"].map(x=>`<option value="${x}" ${x===l.priority?"selected":""}>${priLab(x)}</option>`).join("")}</select>
+ <label>${L("Notes","नोट्स")}</label><textarea id="el_notes" rows="2">${esc(d.notes||"")}</textarea>
  <p class="err" id="el_err"></p><div class="row"><button id="el_save">${t("save")}</button>
  <button class="ghost" id="el_back">← ${esc(l.name)}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  $("#el_back").onclick=()=>leadDetail(l.id);
@@ -634,29 +666,29 @@ function editProjectForm(p){
   pitchPoints:"",amenities:"",landmarks:"",connectivity:"",benefits:"",posterUrl:"",brochureUrl:"",verificationPending:true};
  const F=(lab,k,val,type)=>`<div><label>${lab}</label>${type==="ta"?`<textarea id="ep_${k}" rows="3">${esc(val??"")}</textarea>`:`<input id="ep_${k}" value="${esc(val??"")}">`}</div>`;
  const ls=p?layouts.filter(x=>x.project_id===p.id):[];
- modal(`<h3>${p?"✏️ Edit Project":"＋ Add Project"}</h3><div class="filters">
- ${F("Project Name","name",d.name)}${F("Developer","developer",d.developer)}
- ${F(t("area")+" / Location","location",d.location)}${F("City","city",d.city)}${F("Zone","zone",d.zone)}
- ${F("BHK / Configuration","bhk",d.bhk)}${F("Price (display)","price",d.price)}
- ${F("Price Min (₹ lakh)","priceMinLakh",d.priceMinLakh)}${F("Price Max (₹ lakh)","priceMaxLakh",d.priceMaxLakh)}
- ${F("Carpet sq.ft.","carpetSqft",d.carpetSqft)}${F("Possession","possession",d.possession)}
- ${F("Status","status",d.status)}${F("MahaRERA Number(s)","reraNumber",d.reraNumber)}
- ${F("Property Type (flat/plot/shop/office/villa)","propertyType",d.propertyType)}
- ${F("Poster Photo URL","posterUrl",d.posterUrl)}${F("Brochure URL","brochureUrl",d.brochureUrl)}
+ modal(`<h3>${p?"✏️ "+L("Edit Project","प्रोजेक्ट बदलें"):"＋ "+L("Add Project","प्रोजेक्ट जोड़ें")}</h3><div class="filters">
+ ${F(L("Project Name","प्रोजेक्ट का नाम"),"name",d.name)}${F(L("Developer","डेवलपर"),"developer",d.developer)}
+ ${F(t("area")+" / "+L("Location","जगह"),"location",d.location)}${F(L("City","शहर"),"city",d.city)}${F(L("Zone","ज़ोन"),"zone",d.zone)}
+ ${F(L("BHK / Configuration","BHK / कॉन्फ़िगरेशन"),"bhk",d.bhk)}${F(L("Price (display)","कीमत (दिखाने के लिए)"),"price",d.price)}
+ ${F(L("Price Min (₹ lakh)","कम से कम कीमत (₹ लाख)"),"priceMinLakh",d.priceMinLakh)}${F(L("Price Max (₹ lakh)","ज़्यादा से ज़्यादा कीमत (₹ लाख)"),"priceMaxLakh",d.priceMaxLakh)}
+ ${F(L("Carpet sq.ft.","कार्पेट sq.ft."),"carpetSqft",d.carpetSqft)}${F(t("poss"),"possession",d.possession)}
+ ${F(L("Status","स्थिति"),"status",d.status)}${F(L("MahaRERA Number(s)","महारेरा नंबर"),"reraNumber",d.reraNumber)}
+ ${F(L("Property Type (flat/plot/shop/office/villa)","प्रॉपर्टी का प्रकार (flat/plot/shop/office/villa)"),"propertyType",d.propertyType)}
+ ${F(L("Poster Photo URL","पोस्टर फोटो URL"),"posterUrl",d.posterUrl)}${F(L("Brochure URL","ब्रोशर URL"),"brochureUrl",d.brochureUrl)}
  </div>
- ${F("Configurations (BHK-wise carpet/price)","configurations",d.configurations,"ta")}
+ ${F(L("Configurations (BHK-wise carpet/price)","कॉन्फ़िगरेशन (BHK के अनुसार कार्पेट/कीमत)"),"configurations",d.configurations,"ta")}
  ${F(t("pitch"),"pitchPoints",d.pitchPoints,"ta")}
- ${F("Amenities","amenities",d.amenities,"ta")}
- ${F("Landmarks / Connectivity","landmarks",d.landmarks,"ta")}
- ${F("Offer Benefits (real offers only)","benefits",d.benefits,"ta")}
+ ${F(L("Amenities","सुविधाएँ"),"amenities",d.amenities,"ta")}
+ ${F(L("Landmarks / Connectivity","पास की जगहें / कनेक्टिविटी"),"landmarks",d.landmarks,"ta")}
+ ${F(L("Offer Benefits (real offers only)","ऑफ़र के फ़ायदे (सिर्फ़ असली ऑफ़र)"),"benefits",d.benefits,"ta")}
  <label><input type="checkbox" id="ep_verify" style="width:auto" ${d.verificationPending||(p&&p.verification_pending)?"checked":""}> ${t("verify")}</label>
  ${p?`<h4>${t("layouts")}</h4><div id="epLayouts">${ls.map(x=>`<div class="row" style="margin-bottom:6px">
    <input data-lay-bhk="${x.id}" value="${esc(x.bhk||"")}" placeholder="BHK" style="flex:0 0 110px">
-   <input data-lay-url="${x.id}" value="${esc(x.image_url||"")}" placeholder="Layout image URL" style="flex:1">
+   <input data-lay-url="${x.id}" value="${esc(x.image_url||"")}" placeholder="${L("Layout image URL","लेआउट फोटो URL")}" style="flex:1">
    <button class="ghost small" data-lay-del="${x.id}">✕</button></div>`).join("")}</div>
   <div class="row"><input id="ep_newBhk" placeholder="1 BHK" style="flex:0 0 110px">
-  <input id="ep_newUrl" placeholder="New layout image URL" style="flex:1">
-  <button class="ghost small" id="ep_addLay">＋ Layout</button></div>`:""}
+  <input id="ep_newUrl" placeholder="${L("New layout image URL","नए लेआउट का फोटो URL")}" style="flex:1">
+  <button class="ghost small" id="ep_addLay">＋ ${L("Layout","लेआउट")}</button></div>`:""}
  <p class="err" id="ep_err"></p>
  <div class="row" style="margin-top:12px"><button id="ep_save">${t("save")}</button>
  ${p?`<button class="ghost" id="ep_back">← ${esc(d.name)}</button>`:""}
@@ -664,7 +696,7 @@ function editProjectForm(p){
  const g=k=>$("#ep_"+k).value.trim();
  if(p)$("#ep_back").onclick=()=>projectDetail(p.id);
  document.querySelectorAll("[data-lay-del]").forEach(b=>b.onclick=async()=>{
-  if(!confirm("Layout delete karein?"))return;
+  if(!confirm(L("Delete this layout?","यह लेआउट हटाएँ?")))return;
   await api("/rest/v1/layouts?id=eq."+b.dataset.layDel,{method:"DELETE"});
   layouts=layouts.filter(x=>x.id!=b.dataset.layDel);editProjectForm(p);});
  const al=$("#ep_addLay"); if(al)al.onclick=async()=>{try{
@@ -680,7 +712,7 @@ function editProjectForm(p){
    posterUrl:g("posterUrl"),brochureUrl:g("brochureUrl"),configurations:g("configurations"),
    pitchPoints:g("pitchPoints"),amenities:g("amenities"),landmarks:g("landmarks"),benefits:g("benefits"),
    verificationPending:$("#ep_verify").checked};
-  if(!nd.name)throw new Error("Project name zaroori hai");
+  if(!nd.name)throw new Error(L("Project name is required","प्रोजेक्ट का नाम ज़रूरी है"));
   const cols={name:nd.name,developer:nd.developer,zone:nd.zone,city:nd.city,status:nd.status,bhk:nd.bhk,
    property_type:nd.propertyType,price_min_lakh:nd.priceMinLakh,price_max_lakh:nd.priceMaxLakh,
    verification_pending:nd.verificationPending,data:nd};
@@ -696,29 +728,29 @@ function editProjectForm(p){
    projects.push(row);p=row;}
   closeModal();renderAll();projectDetail(p.id);
  }catch(e){$("#ep_err").textContent=e.message;}};}
-function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="Close">✕</button>${html}</div></div>`;}
+function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="${t("close")}">✕</button>${html}</div></div>`;}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closeModal();}
  if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
 let lbList=[],lbIdx=0;
 function openLightbox(list,idx){lbList=list;lbIdx=idx;drawLightbox();}
 function drawLightbox(){const x=lbList[lbIdx];if(!x)return;
  let el=$("#lightbox"); if(!el){el=document.createElement("div");el.id="lightbox";document.body.appendChild(el);}
- el.innerHTML=`<button class="modalX" onclick="closeLightbox()" title="Close">✕</button>
+ el.innerHTML=`<button class="modalX" onclick="closeLightbox()" title="${t("close")}">✕</button>
  ${lbList.length>1?'<button class="lbBtn" style="left:12px" onclick="lbNav(-1)">‹</button><button class="lbBtn" style="right:12px" onclick="lbNav(1)">›</button>':""}
- <img src="${esc(x.image_url)}" onclick="this.classList.toggle('zoom')" title="Click to zoom">
- <div style="color:#fff;margin-top:12px"><b>${esc(x.bhk||"")}</b> ${esc(x.carpet||"")} <span class="muted">${lbIdx+1} / ${lbList.length} · click image to zoom</span></div>`;
+ <img src="${esc(x.image_url)}" onclick="this.classList.toggle('zoom')" title="${L("Click to zoom","बड़ा देखने के लिए दबाएँ")}">
+ <div style="color:#fff;margin-top:12px"><b>${esc(x.bhk||"")}</b> ${esc(x.carpet||"")} <span class="muted">${lbIdx+1} / ${lbList.length} · ${L("click image to zoom","बड़ा देखने के लिए फोटो दबाएँ")}</span></div>`;
  el.onclick=e=>{if(e.target===el)closeLightbox();};}
 function lbNav(d){if(!lbList.length||!$("#lightbox"))return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;drawLightbox();}
 function closeLightbox(){const el=$("#lightbox");if(el)el.remove();lbList=[];}
-async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt);if(btn)btn.textContent="Copied ✓";}
+async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt);if(btn)btn.textContent=L("Copied ✓","कॉपी हो गया ✓");}
  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");if(btn)btn.textContent="Copied ✓";}catch(_){prompt("Copy karein:",txt);}ta.remove();}}
+  try{document.execCommand("copy");if(btn)btn.textContent=L("Copied ✓","कॉपी हो गया ✓");}catch(_){prompt(L("Copy this:","इसे कॉपी करें:"),txt);}ta.remove();}}
 function closeModal(){$("#modal").innerHTML="";}
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").style.display="";});
 $("#installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-(async()=>{ if(tok){try{await boot();return;}catch(e){}}
+(async()=>{ applyStatic(); if(tok){try{await boot();return;}catch(e){}}
  const rt=localStorage.getItem("pu_refresh");
  if(rt){try{const j=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:rt})});
   tok=j.access_token;localStorage.setItem("pu_tok",tok);localStorage.setItem("pu_refresh",j.refresh_token);await boot();return;}catch(e){}}
