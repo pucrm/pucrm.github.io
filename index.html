@@ -165,7 +165,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 #hambBtn span{display:block;width:26px;height:3px;border-radius:2px;background:var(--text)}
 }
 </style></head><body>
-<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.8</span></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
@@ -173,7 +173,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.7</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.8</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -182,7 +182,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><span class="tagline" id="taglineM"></span><button id="attBtnM" class="attTop hide" title="Attendance">🕐<span class="dot"></span></button></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.8</span></span></div><span class="tagline" id="taglineM"></span><button id="attBtnM" class="attTop hide" title="Attendance">🕐<span class="dot"></span></button></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -200,7 +200,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.7";
+const CRM_VERSION="PU CRM v1.8";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -336,7 +336,9 @@ function loadTheme(user){try{const raw=localStorage.getItem(user?"pu_theme_"+use
  if(raw){const o=JSON.parse(raw);applyTheme(o.name,o.pair);}}catch(e){}}
 loadTheme(null);
 const readOnly=()=>!!viewAsUser;
-const visLeads=()=>viewAsUser?leads.filter(l=>l.assigned_username===viewAsUser):leads;
+const visLeads=()=>{const live=leads.filter(l=>!l.deleted_at);return viewAsUser?live.filter(l=>l.assigned_username===viewAsUser):live;};
+const deletedLeads=()=>leads.filter(l=>l.deleted_at);
+let recycleDays=30;
 let justLoggedIn=false;
 const deviceId=()=>{let d=localStorage.getItem("pu_device_id");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2));localStorage.setItem("pu_device_id",d);}return d;};
 const deviceKind=()=>/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?"phone":"web";
@@ -399,6 +401,8 @@ async function boot(){
    return;}}catch(e){}
  if(justLoggedIn){justLoggedIn=false;logAct("login",deviceKind());}
  api("/rest/v1/rpc/cleanup_activity_log",{method:"POST",body:"{}"}).catch(()=>{});
+ if(me.role==="owner"){api("/rest/v1/rpc/recycle_cleanup",{method:"POST",body:"{}"}).catch(()=>{});
+  api("/rest/v1/app_settings?key=eq.recycle_days&select=value").then(r=>{if(r&&r[0])recycleDays=+r[0].value||30;}).catch(()=>{});}
  if(me.must_change_password){changePassword();return;}
  $("#login").classList.add("hide");$("#app").classList.remove("hide");
  [leads,projects,layouts,activities,taggings,profiles]=await Promise.all([
@@ -412,7 +416,7 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.8</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button>
@@ -446,7 +450,7 @@ function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove(
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior TL":me.role==="tl"?"TL":L("User","यूज़र");
- let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.8</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row"><button class="dNew" id="drawerNewLead">➕ ${t("newLead")}</button>
  <button id="drawerAtt" class="attTop" style="width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;font-size:19px" title="${t("attendance")}">🕐</button>
@@ -471,7 +475,7 @@ function renderDrawer(){
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.8</span></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -504,14 +508,15 @@ function renderAll(){applyStatic();
    bookings:renderBookings,projects:renderProjects,builders:renderBuilders,
    compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,callers:renderCallers,team:renderTeam,attendance:renderAttendance,incentive:renderIncentive}[tab]||renderDash)();
 }
-function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
- <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>${revisitBadge(l)}
+function leadRow(l,opts){const d=l.data||{};const bulk=opts&&opts.bulk;return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
+ ${bulk?`<label style="display:inline-flex;gap:6px;align-items:center;margin-right:8px"><input type="checkbox" data-bulk="${l.id}" ${bulkSel.has(l.id)?"checked":""} style="width:20px;height:20px"></label>`:""}<b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}" data-pri-badge="${l.id}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>${revisitBadge(l)}
  <div class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${nameAv(l.assigned_username,"avSm")}</div>
  <div class="leadActions"><a class="btn" data-stop="call" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" data-stop="whatsapp" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
  <a class="btn ghost" data-stop="sms" href="sms:${digits(l.phone)}">${t("sms")}</a></div>
  ${priBtnsHtml(l)}</div>`;}
-function bindLeadRows(root){root.querySelectorAll("[data-lead]").forEach(el=>el.onclick=()=>leadDetail(+el.dataset.lead));
+function bindLeadRows(root){root.querySelectorAll("[data-bulk]").forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{const id=+c.dataset.bulk;c.checked?bulkSel.add(id):bulkSel.delete(id);const b=$("#bulkDelBtn");if(b){b.disabled=!bulkSel.size;b.textContent="🗑 "+L("Delete selected","चुनी हुई हटाएँ")+" ("+bulkSel.size+")";}};});
+ root.querySelectorAll("[data-lead]").forEach(el=>el.onclick=()=>leadDetail(+el.dataset.lead));
  root.querySelectorAll("[data-stop]").forEach(a=>a.onclick=e=>{e.stopPropagation();
   const card=a.closest("[data-lead]");const l=card?leads.find(x=>x.id===+card.dataset.lead):null;
   if(l)logAct(a.dataset.stop==="call"?"call_click":a.dataset.stop,"",l);});
@@ -631,24 +636,104 @@ function renderDash(){
 
 function dueLeads(){const now=new Date();return visLeads().filter(l=>l.next_followup&&new Date(l.next_followup)<=now&&!["booked","lost"].includes(l.stage));}
 let leadQ="",leadStage="all",leadPri="",followMode="";
+let leadTab="leads",bulkSel=new Set(),recycleSel=new Set();
 function renderLeads(){
+ if(me.role==="owner"&&leadTab==="recycle")return renderRecycle();
  const LV=visLeads(), stages=["all",...new Set([...LV.map(l=>l.stage),...(leadStage!=="all"?[leadStage]:[])])];
- $("#main").innerHTML=`<div class="filters"><input id="lq" placeholder="${t("search")}" value="${esc(leadQ)}">
+ const owner=me.role==="owner"&&!readOnly();
+ $ ("#main").innerHTML=`${me.role==="owner"?`<div class="row" style="margin-bottom:10px">
+  <button class="small" id="tabLeads">👥 ${t("leads")} (${LV.length})</button>
+  <button class="small ghost" id="tabRecycle">🗑 ${L("Recycle Bin","रीसायकल बिन")} (${deletedLeads().length})</button></div>`:""}
+ <div class="filters"><input id="lq" placeholder="${t("search")}" value="${esc(leadQ)}">
  <select id="ls">${stages.map(s=>`<option value="${s}" ${s===leadStage?"selected":""}>${stageLab(s)}</option>`).join("")}</select>
  <button id="addLead">${t("addLead")}</button>
  ${me.role==="owner"?`<button class="ghost" id="expCsv">⬇ ${L("Export CSV","CSV निकालें")}</button>`:""}
  ${me.role==="owner"?`<label class="btn ghost" style="cursor:pointer">⬆ ${L("Import CSV","CSV डालें")}<input type="file" id="impCsv" accept=".csv" class="hide"></label>`:""}
- </div><div class="row" style="margin:8px 0">${[["",L("All","सभी")],["hot","🔥 "+priLab("hot")],["warm","🌤️ "+priLab("warm")],["cold","❄️ "+priLab("cold")]].map(([k,lab])=>`<button class="small ${leadPri===k?"":"ghost"}" data-pri="${k}">${lab} (${k?LV.filter(l=>l.priority===k).length:LV.length})</button>`).join("")}</div><p class="err" id="impMsg"></p><div id="llist"></div>`;
+ </div><div class="row" style="margin:8px 0">${[["",L("All","सभी")],["hot","🔥 "+priLab("hot")],["warm","🌤️ "+priLab("warm")],["cold","❄️ "+priLab("cold")]].map(([k,lab])=>`<button class="small ${leadPri===k?"":"ghost"}" data-pri="${k}">${lab} (${k?LV.filter(l=>l.priority===k).length:LV.length})</button>`).join("")}</div>
+ ${owner?`<div class="card" style="padding:10px 12px;margin-bottom:10px"><div class="row" style="align-items:center">
+  <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="bulkAll" style="width:20px;height:20px"> <b>${L("Select all (shown)","सभी चुनें (दिख रही)")}</b></label>
+  <button class="small" id="bulkDelBtn" ${bulkSel.size?"":"disabled"} style="background:#c0392b;color:#fff">🗑 ${L("Delete selected","चुनी हुई हटाएँ")} (${bulkSel.size})</button>
+  <span class="muted" style="font-size:12px">${L("Admin only — deleted leads go to Recycle Bin","सिर्फ़ Admin — हटाई लीड Recycle Bin में जाएगी")}</span></div></div>`:""}
+ <p class="err" id="impMsg"></p><div id="llist"></div>`;
  document.querySelectorAll("[data-pri]").forEach(b=>b.onclick=()=>{leadPri=b.dataset.pri;renderLeads();});
+ const tr=$("#tabRecycle"); if(tr)tr.onclick=()=>{leadTab="recycle";renderLeads();};
+ let curList=[];
  const draw=()=>{const q=leadQ.toLowerCase();
-  const list=LV.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!leadPri||l.priority===leadPri)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
-  $("#llist").innerHTML=`<p class="muted">${list.length} ${L("leads","लीड्स")}</p>`+list.map(leadRow).join("");bindLeadRows($("#llist"));};
+  curList=LV.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!leadPri||l.priority===leadPri)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
+  $("#llist").innerHTML=`<p class="muted">${curList.length} ${L("leads","लीड्स")}</p>`+curList.map(l=>leadRow(l,{bulk:owner})).join("");bindLeadRows($("#llist"));};
  $("#lq").oninput=e=>{leadQ=e.target.value;draw();};
  $("#ls").onchange=e=>{leadStage=e.target.value;draw();};
  $("#addLead").onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
  const ex=$("#expCsv"); if(ex)ex.onclick=exportCsv;
  const im=$("#impCsv"); if(im)im.onchange=()=>importCsv(im.files[0]);
+ const ba=$("#bulkAll"); if(ba)ba.onchange=()=>{curList.forEach(l=>ba.checked?bulkSel.add(l.id):bulkSel.delete(l.id));renderLeads();};
+ const bd=$("#bulkDelBtn"); if(bd)bd.onclick=async()=>{
+  const ids=[...bulkSel]; if(!ids.length)return;
+  if(!confirm(L(ids.length+" lead(s) delete karein? Ye Recycle Bin me jayengi, wahan se restore ho sakti hain.",
+    ids.length+" लीड हटाएँ? ये Recycle Bin में जाएँगी, वहाँ से restore हो सकती हैं।")))return;
+  try{const now=new Date().toISOString();
+   await api("/rest/v1/leads?id=in.("+ids.join(",")+")",{method:"PATCH",body:JSON.stringify({deleted_at:now,deleted_by:me.username,updated_at:now})});
+   leads.forEach(l=>{if(bulkSel.has(l.id)){l.deleted_at=now;l.deleted_by=me.username;}});
+   logAct("lead_delete","bulk delete: "+ids.length+" leads");bulkSel.clear();renderAll();
+  }catch(e){alert(e.message);}};
  draw();}
+function renderRecycle(){
+ const del=deletedLeads().sort((a,b)=>String(b.deleted_at).localeCompare(String(a.deleted_at)));
+ const daysLeft=l=>Math.max(0,recycleDays-Math.floor((Date.now()-new Date(l.deleted_at))/864e5));
+ $ ("#main").innerHTML=`<div class="row" style="margin-bottom:10px">
+  <button class="small ghost" id="tabLeads2">👥 ${t("leads")} (${visLeads().length})</button>
+  <button class="small" id="tabRecycle2">🗑 ${L("Recycle Bin","रीसायकल बिन")} (${del.length})</button></div>
+ <div class="card"><h3 style="margin-top:0">🗑 ${L("Recycle Bin","रीसायकल बिन")} <span class="badge">${L("Admin only","सिर्फ़ Admin")}</span></h3>
+ <p class="muted">${L("Deleted leads stay here, then auto-delete forever. Restore brings a lead back to Leads.",
+   "हटाई हुई लीड यहाँ रहती है, फिर अपने आप हमेशा के लिए हट जाती है। Restore से लीड वापस Leads में आ जाती है।")}</p>
+ <div class="row" style="align-items:center"><label style="margin:0">${L("Auto-empty after","अपने आप खाली हो")}</label>
+ <select id="recDays" style="width:auto">${[30,60,90,120].map(d=>`<option value="${d}" ${d===recycleDays?"selected":""}>${d} ${L("days","दिन")}</option>`).join("")}</select></div>
+ <div class="row" style="margin-top:10px;align-items:center">
+  <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="recAll" style="width:20px;height:20px"> <b>${L("Select all","सभी चुनें")}</b></label>
+  <button class="small" id="recRestore" ${recycleSel.size?"":"disabled"}>♻️ ${L("Restore selected","चुनी हुई वापस लाएँ")} (${recycleSel.size})</button>
+  <button class="small" id="recPerm" ${recycleSel.size?"":"disabled"} style="background:#c0392b;color:#fff">🗑 ${L("Delete forever","हमेशा के लिए हटाएँ")} (${recycleSel.size})</button>
+  ${del.length?`<button class="small ghost" id="recEmpty" style="color:#c0392b">🧹 ${L("Empty whole bin","पूरा bin खाली करें")} (${del.length})</button>`:""}
+ </div></div>
+ <div id="rlist">${del.map(l=>`<div class="card" style="margin-bottom:8px">
+  <label style="display:inline-flex;gap:6px;align-items:center;margin-right:8px"><input type="checkbox" data-rec="${l.id}" ${recycleSel.has(l.id)?"checked":""} style="width:20px;height:20px"></label>
+  <b>${esc(l.name)}</b> <span class="badge">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
+  <div class="muted">${esc(l.phone)} · ${nameAv(l.assigned_username,"avSm")} · ${L("Deleted","हटाई")}: ${new Date(l.deleted_at).toLocaleString("en-IN")}${l.deleted_by?" · "+esc(l.deleted_by):""} · ⏳ ${daysLeft(l)} ${L("days left","दिन बाकी")}</div>
+  <div class="row" style="margin-top:8px"><button class="small" data-restore="${l.id}">♻️ ${L("Restore","वापस लाएँ")}</button>
+  <button class="small ghost" data-perm="${l.id}" style="color:#c0392b">🗑 ${L("Delete forever","हमेशा के लिए हटाएँ")}</button></div></div>`).join("")
+  ||`<div class="card"><p class="muted">${L("Recycle Bin is empty.","Recycle Bin खाली है।")}</p></div>`}</div>`;
+ $("#tabLeads2").onclick=()=>{leadTab="leads";renderLeads();};
+ $("#recDays").onchange=async e=>{recycleDays=+e.target.value;
+  try{await api("/rest/v1/app_settings?on_conflict=key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},
+   body:JSON.stringify({key:"recycle_days",value:String(recycleDays),updated_at:new Date().toISOString()})});
+   logAct("recycle_setting","auto-empty "+recycleDays+" days");renderLeads();
+  }catch(err){alert(err.message);}};
+ document.querySelectorAll("[data-rec]").forEach(c=>c.onchange=()=>{const id=+c.dataset.rec;c.checked?recycleSel.add(id):recycleSel.delete(id);renderRecycle();});
+ const ra=$("#recAll"); if(ra)ra.onchange=()=>{del.forEach(l=>ra.checked?recycleSel.add(l.id):recycleSel.delete(l.id));renderRecycle();};
+ const doRestore=async ids=>{if(!ids.length)return;
+  if(!confirm(L(ids.length+" lead(s) restore karein? Ye wapas Leads me aa jayengi.",ids.length+" लीड restore करें? ये वापस Leads में आ जाएँगी।")))return;
+  try{await api("/rest/v1/leads?id=in.("+ids.join(",")+")",{method:"PATCH",body:JSON.stringify({deleted_at:null,deleted_by:null,updated_at:new Date().toISOString()})});
+   leads.forEach(l=>{if(ids.includes(l.id)){l.deleted_at=null;l.deleted_by=null;}});
+   logAct("lead_restore","restore: "+ids.length+" leads");recycleSel.clear();renderAll();
+  }catch(e){alert(e.message);}};
+ const doPerm=async ids=>{if(!ids.length)return;
+  if(!confirm(L(ids.length+" lead(s) hamesha ke liye delete karein? Ye wapas nahi aayengi.",
+    ids.length+" लीड हमेशा के लिए हटाएँ? ये वापस नहीं आएँगी।")))return;
+  try{await api("/rest/v1/leads?id=in.("+ids.join(",")+")",{method:"DELETE"});
+   leads=leads.filter(l=>!ids.includes(l.id));
+   logAct("lead_perm_delete","permanent delete: "+ids.length+" leads");recycleSel.clear();renderAll();
+  }catch(e){alert(e.message);}};
+ document.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>doRestore([+b.dataset.restore]));
+ document.querySelectorAll("[data-perm]").forEach(b=>b.onclick=()=>doPerm([+b.dataset.perm]));
+ const rr=$("#recRestore"); if(rr)rr.onclick=()=>doRestore([...recycleSel]);
+ const rp=$("#recPerm"); if(rp)rp.onclick=()=>doPerm([...recycleSel]);
+ const re=$("#recEmpty"); if(re)re.onclick=async()=>{
+  if(!confirm(L("Poora Recycle Bin khali karein? "+del.length+" lead(s) hamesha ke liye hat jayengi.",
+    "पूरा Recycle Bin खाली करें? "+del.length+" लीड हमेशा के लिए हट जाएँगी।")))return;
+  try{await api("/rest/v1/leads?deleted_at=not.is.null",{method:"DELETE"});
+   leads=leads.filter(l=>!l.deleted_at);
+   logAct("recycle_empty","bin emptied: "+del.length+" leads");recycleSel.clear();renderAll();
+  }catch(e){alert(e.message);}};}
+
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
 function exportCsv(){if(me.role!=="owner")return alert(L("Only Admin can download data.","डेटा सिर्फ़ Admin डाउनलोड कर सकता है।")); logAct("download","leads csv");
  const rows=[["Name","Phone","Area","Budget","Source","Stage","Priority","Assigned","Next follow-up"]];
@@ -699,6 +784,7 @@ async function leadDetail(id){
  <a class="btn ghost" id="ldSms" href="sms:${digits(l.phone)}">${t("sms")}</a>
  ${!readOnly()?`<button class="ghost" id="editLead">✏️ ${L("Edit Lead","लीड बदलें")}</button>`:""}
  <button class="ghost" id="copyLead">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button></div>
+ ${me.role==="owner"&&!readOnly()?`<button id="delLead" style="width:100%;background:#c0392b;color:#fff;margin:6px 0">🗑 ${L("Delete Lead (Admin)","लीड हटाएँ (Admin)")}</button>`:""}
  ${priBtnsHtml(l)}
  <h4>${t("logCall")}</h4>
  <label>${t("outcome")}</label><select id="oc">${[["Connected","बात हो गई"],["No answer","फोन नहीं उठा"],["Busy","व्यस्त"],["Wrong number","गलत नंबर"],["Site visit fixed","साइट विज़िट तय"],["Site visit done","साइट विज़िट हो गई"],["Callback later","बाद में कॉल करें"],["Not interested","रुचि नहीं है"]].map(([v,h])=>`<option value="${v}">${L(v,h)}</option>`).join("")}</select>
@@ -719,6 +805,13 @@ async function leadDetail(id){
  let visitKind=defaultVisitKind(l);
  document.querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{visitKind=b.dataset.vk;document.querySelectorAll("[data-vk]").forEach(x=>x.classList.toggle("sel",x===b));});
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
+ const dl=$("#delLead"); if(dl)dl.onclick=async()=>{
+  if(!confirm(L("Delete lead '"+l.name+"'? Ye Recycle Bin me jayegi, wahan se restore ho sakti hai.",
+    "लीड '"+l.name+"' हटाएँ? ये Recycle Bin में जाएगी, वहाँ से restore हो सकती है।")))return;
+  try{const now=new Date().toISOString();
+   await api("/rest/v1/leads?id=eq."+l.id,{method:"PATCH",body:JSON.stringify({deleted_at:now,deleted_by:me.username,updated_at:now})});
+   l.deleted_at=now;l.deleted_by=me.username;logAct("lead_delete","",l);closeModal();renderAll();
+  }catch(e){alert(e.message);}};
  $("#copyLead").onclick=e=>copyText(`${l.name}\n${l.phone}\n${d.locationPref||""} · ${rupee(d.budget||"")} · ${d.source||""}`,e.target);
  const lc=$("#ldCall"); if(lc)lc.onclick=()=>logAct("call_click","",l);
  const lw=$("#ldWa"); if(lw)lw.onclick=()=>logAct("whatsapp","",l);
@@ -1016,7 +1109,7 @@ function renderTagging(){
   taggings.unshift(row);logAct("tagging",$("#tgDev").value+" · "+$("#tgProj").value,leads.find(x=>x.id===row.lead_id),$("#tgProj").value);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
 
 let alogF={user:"all",period:"mtd",from:"",to:"",type:"all",q:""}, alogRows=[];
-const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],revisit_schedule:["Re-visit scheduled","री-विज़िट तय"],revisit_done:["Re-visit done","री-विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"],priority:["Priority changed","प्राथमिकता बदली"]};
+const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],revisit_schedule:["Re-visit scheduled","री-विज़िट तय"],revisit_done:["Re-visit done","री-विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"],punch_in:["Punch In","Punch In"],punch_out:["Punch Out","Punch Out"],break_start:["Break started","Break शुरू"],break_end:["Break ended","Break ख़त्म"],team_mgmt:["Team management","टीम मैनेजमेंट"],incentive:["Incentive","इंसेंटिव"],priority:["Priority changed","प्राथमिकता बदली"],lead_delete:["Lead deleted","लीड हटाई"],lead_restore:["Lead restored","लीड वापस लाई"],lead_perm_delete:["Lead deleted forever","लीड हमेशा के लिए हटाई"],recycle_empty:["Recycle Bin emptied","Recycle Bin खाली किया"],recycle_setting:["Recycle Bin setting","Recycle Bin सेटिंग"]};
 const alogLab=k=>ALOG_TYPES[k]?L(ALOG_TYPES[k][0],ALOG_TYPES[k][1]):k;
 function alogRange(){const now=new Date(),iso=d=>d.toISOString();
  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1111,14 +1204,22 @@ function renderTeam(){
  ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>👥 ${L("Team Management","टीम मैनेजमेंट")} (${profiles.length})</h3><table>
  <tr><th>${t("name")}</th><th>User ID</th><th>${L("Tier / Role","Tier / भूमिका")}</th><th>${L("Reports to","किसके नीचे")}</th><th>${t("leads")}</th><th>${L("Login (1 web + 1 phone)","लॉगिन (1 वेब + 1 फ़ोन)")}</th><th></th></tr>
  ${[...profiles].sort((a,b)=>tierRank(a.role)-tierRank(b.role)||a.username.localeCompare(b.username)).map(pr=>{const u=pr.username;
-  return `<tr style="${pr.active===false?"opacity:.5":""}"><td>${avatarHtml(u)} <b>${esc(pr.display_name||u.toUpperCase())}</b>${pr.active===false?` <span class="badge">${L("Deactivated","बंद")}</span>`:""}</td><td>${esc(u)}</td><td>${esc(tierLab(pr.role))}</td><td>${esc(pr.manager_username?dispName(pr.manager_username):"—")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
+  const ast=pr.account_status||(pr.active===false?"closed":"active");
+  return `<tr style="${ast!=="active"?"opacity:.55":""}"><td>${avatarHtml(u)} <b>${esc(pr.display_name||u.toUpperCase())}</b> <span class="badge">${ast==="paused"?"⏸ "+L("Paused / Hold","रुका हुआ (Hold)"):ast==="closed"?"⛔ "+L("Closed","बंद"):"✅ "+L("Active","चालू")}</span></td><td>${esc(u)}</td><td>${esc(tierLab(pr.role))}</td><td>${esc(pr.manager_username?dispName(pr.manager_username):"—")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
   <td class="muted" data-dev="${esc(u)}">…</td>
   <td><button class="small ghost" data-edituser="${esc(u)}">✏️ ${L("Edit","बदलें")}</button>
   <button class="small ghost" data-photo="${esc(u)}">📷 ${L("Photo","फोटो")}</button>
   ${pr.photo_url?`<button class="small ghost" data-photodel="${esc(u)}">✕ ${L("Remove Photo","फोटो हटाएँ")}</button>`:""}
-  ${u!=="admin"?`<button class="small ghost" data-resetpwd="${esc(u)}">🔑 ${L("Reset password","पासवर्ड रीसेट")}</button>
-  <button class="small ghost" data-reset="${esc(u)}">${L("Reset login","लॉगिन रीसेट")}</button>`:""}</td></tr>`;}).join("")}
- </table><p class="muted">${L("Admin can create users, change name / User ID / tier / reporting manager, reset password and deactivate. New user sets own password on first login.","Admin नया user बना सकता है, नाम / User ID / tier / reporting manager बदल सकता है, password reset और deactivate कर सकता है। नया user पहले login पर अपना password बनाएगा।")}</p></div>
+  ${u!=="admin"?`<div class="row" style="gap:4px;margin-top:4px">
+  ${ast==="active"?`<button class="small ghost" data-acct="pause" data-u="${esc(u)}">⏸ ${L("Pause / Hold","रोकें (Hold)")}</button>`:`<button class="small" data-acct="activate" data-u="${esc(u)}">▶️ ${L("ON karo","चालू करें (ON)")}</button>`}
+  ${ast!=="closed"?`<button class="small ghost" data-acct="close" data-u="${esc(u)}" style="color:#c0392b">⛔ ${L("Close account","अकाउंट बंद करें")}</button>`:""}
+  <button class="small ghost" data-acct="unlock" data-u="${esc(u)}">🔓 ${L("Unlock","लॉक खोलें")}</button>
+  <button class="small ghost" data-acct="force_password" data-u="${esc(u)}">🔐 ${L("Force password change","नया पासवर्ड मजबूर करें")}</button>
+  <button class="small ghost" data-acct="reset_account" data-u="${esc(u)}">♻️ ${L("Account reset","अकाउंट रीसेट")}</button>
+  <button class="small ghost" data-acct="logout_all" data-u="${esc(u)}">🚪 ${L("Logout everywhere","हर जगह से लॉगआउट")}</button>
+  <button class="small ghost" data-resetpwd="${esc(u)}">🔑 ${L("Reset password","पासवर्ड रीसेट")}</button>
+  <button class="small ghost" data-reset="${esc(u)}">${L("Reset login","लॉगिन रीसेट")}</button></div>`:""}</td></tr>`;}).join("")}
+ </table><p class="muted">${L("Account Control (Admin only): Pause/Hold, Close account, ON, Unlock, Force password change, Account reset, Logout everywhere, Reset password/login. New user sets own password on first login.","अकाउंट कंट्रोल (सिर्फ़ Admin): रोकें (Hold), अकाउंट बंद करें, चालू करें (ON), लॉक खोलें, नया पासवर्ड मजबूर करें, अकाउंट रीसेट, हर जगह से लॉगआउट, पासवर्ड/लॉगिन रीसेट। नया user पहले login पर अपना password बनाएगा।")}</p></div>
  <div class="card"><h3>＋ ${L("Create New User","नया User बनाएँ")}</h3><div class="filters">
  <div><label>${L("Full name","पूरा नाम")}</label><input id="nuName" placeholder="${L("e.g. Rahul Sharma","जैसे राहुल शर्मा")}"></div>
  <div><label>User ID</label><input id="nuId" placeholder="${L("e.g. rahul / user6","जैसे rahul / user6")}"></div>
@@ -1154,6 +1255,20 @@ function renderTeam(){
   document.querySelectorAll("[data-edituser]").forEach(b=>b.onclick=()=>editUserForm(b.dataset.edituser));
   document.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>pickPhoto(b.dataset.photo,()=>renderAll()));
   document.querySelectorAll("[data-photodel]").forEach(b=>b.onclick=async()=>{try{await setUserPhoto(b.dataset.photodel,null);renderAll();}catch(e){alert(e.message);}});
+  document.querySelectorAll("[data-acct]").forEach(b=>b.onclick=async()=>{
+   const u=b.dataset.u,act=b.dataset.acct;
+   const msgs={pause:["Pause (hold) account of "," का अकाउंट रोकें (hold)? Login ruk jayega, ON karne par phir chalega."],
+    close:["Close account of "," का अकाउंट बंद करें? Login band ho jayega."],
+    activate:["Turn ON account of "," का अकाउंट चालू (ON) करें?"],
+    unlock:["Unlock "," का लॉक खोलें? Login slots free ho jayenge."],
+    force_password:["Force new password for "," को अगले login पर नया password banana padega. Karein?"],
+    reset_account:["Reset account of "," का अकाउंट रीसेट करें? Har jagah logout + agle login par naya password."],
+    logout_all:["Logout everywhere: "," को हर जगह (web + phone) से logout karein?"]};
+   const m=msgs[act]||[act+" ","?"];
+   if(!confirm(L(m[0]+u.toUpperCase()+"?",u.toUpperCase()+m[1])))return;
+   try{await api("/rest/v1/rpc/admin_account_control",{method:"POST",body:JSON.stringify({p_username:u,p_action:act})});
+    logAct("team_mgmt","account "+act+": "+u);await refreshProfiles();renderTeam();
+   }catch(e){alert(e.message);}});
   document.querySelectorAll("[data-resetpwd]").forEach(b=>b.onclick=()=>resetUserPassword(b.dataset.resetpwd));
   document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{
    if(!confirm(L("Reset login for "+b.dataset.reset.toUpperCase()+"? Their web + phone login slots will be freed.",
@@ -1598,7 +1713,7 @@ async function openCallerPage(token){
  $("#login").classList.add("hide");$("#app").classList.add("hide");
  const page=$("#callerPage");page.classList.remove("hide");
  page.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:16px">
-  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.7</span></span></div>
+  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 1.8</span></span></div>
   <div id="callerBody"><p class="muted" style="text-align:center">${L("Loading your calling list…","आपकी calling list आ रही है…")}</p></div></div>`;
  try{
   const j=await api("/rest/v1/rpc/caller_get_leads",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({p_token:callerToken})});
