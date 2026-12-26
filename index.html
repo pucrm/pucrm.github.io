@@ -312,7 +312,8 @@ async function leadDetail(id){
  modal(`<h3>${esc(l.name)}</h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${esc(l.assigned_username)}</p>
  <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
- <a class="btn ghost" href="sms:${digits(l.phone)}">${t("sms")}</a></div>
+ <a class="btn ghost" href="sms:${digits(l.phone)}">${t("sms")}</a>
+ ${!readOnly()?'<button class="ghost" id="editLead">✏️ Edit Lead</button>':""}</div>
  <h4>${t("logCall")}</h4>
  <label>${t("outcome")}</label><select id="oc"><option>Connected</option><option>No answer</option><option>Busy</option><option>Wrong number</option><option>Site visit fixed</option><option>Site visit done</option><option>Callback later</option><option>Not interested</option></select>
  <label>${t("disc")}</label><textarea id="disc" rows="2"></textarea>
@@ -327,6 +328,7 @@ async function leadDetail(id){
   return `<div class="card lead suitable" data-proj="${p.id}"><span class="badge">${s}%</span> <b>${esc(pd.name)}</b> · ${esc(pd.location||pd.city||p.zone)} · ${esc(cfg)}${type} · ${esc(pd.price||"")} · ${esc(pd.carpetSqft||"")} sq.ft. · ${esc(pd.possession||"")}</div>`;}).join("")||'<p class="muted">—</p>'}
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
  document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));
+ const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
  $("#saveAct").onclick=async()=>{if(readOnly())return;try{
   const [act]=await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome:$("#oc").value,discussion:$("#disc").value,feedback:$("#feed").value,stage:$("#st").value,next_followup:$("#nf").value})});
   activities.unshift(act);
@@ -366,7 +368,7 @@ let pq="",pZone="all",pBhk="all",pBudget="all",pStatus="all",compareSet=new Set(
 function renderProjects(){
  const zones=["all",...new Set(projects.map(p=>p.zone).filter(Boolean))].sort();
  const statuses=["all",...new Set(projects.map(p=>p.status).filter(Boolean))];
- $("#main").innerHTML=`<div class="filters"><input id="pq" placeholder="${t("searchP")}" value="${esc(pq)}">
+ $("#main").innerHTML=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0">${t("projects")}</h2>${me.role==="owner"&&!readOnly()?'<button id="addProj">＋ Add Project</button>':""}</div><div class="filters"><input id="pq" placeholder="${t("searchP")}" value="${esc(pq)}">
  <select id="pz">${zones.map(z=>`<option ${z===pZone?"selected":""}>${esc(z)}</option>`).join("")}</select>
  <select id="pb">${["all","1 BHK","2 BHK","3 BHK","4 BHK","5 BHK"].map(z=>`<option ${z===pBhk?"selected":""}>${z}</option>`).join("")}</select>
  <select id="pbud">${[["all","Budget: "+t("all")],["50","Under ₹50 lakh"],["100","Under ₹1 crore"],["200","Under ₹2 crore"],["500","Under ₹5 crore"]].map(([v,s])=>`<option value="${v}" ${v===pBudget?"selected":""}>${s}</option>`).join("")}</select>
@@ -393,6 +395,7 @@ function renderProjects(){
  $("#pz").onchange=e=>{pZone=e.target.value;draw();};$("#pb").onchange=e=>{pBhk=e.target.value;draw();};
  $("#pbud").onchange=e=>{pBudget=e.target.value;draw();};$("#pst").onchange=e=>{pStatus=e.target.value;draw();};
  $("#goCompare").onclick=()=>goTab("compare");
+ const ap=$("#addProj"); if(ap)ap.onclick=()=>editProjectForm(null);
  draw();}
 function renderBuilders(){
  const map={};projects.forEach(p=>{const d=p.data.developer||"—";map[d]=(map[d]||0)+1;});
@@ -464,7 +467,9 @@ function projectDetail(id,lead){
  <button class="ghost" id="sharePoster">📷 Poster Share</button>
  <button class="ghost" id="copyMsg">Copy</button>
  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name+" "+(d.location||d.city||""))}">${t("map")}</a>
+ ${me.role==="owner"&&!readOnly()?'<button class="ghost" id="editProj">✏️ Edit Project</button>':""}
  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ const ep=$("#editProj"); if(ep)ep.onclick=()=>editProjectForm(p);
  $("#pitchBtn").onclick=()=>{
   modal(`<h3>🎤 ${t("pitch")} — ${esc(d.name)}</h3>
   <p class="muted">${lang==="hi"?"कॉल पर 30–40 सेकंड में बोलने के लिए":"Speak on call in 30–40 seconds"}</p>
@@ -584,6 +589,96 @@ function renderTeam(){
  </div><p class="err" id="impMsg"></p></div>`;
  $("#expCsv2").onclick=exportCsv;
  $("#impCsv2").onchange=e=>importCsv(e.target.files[0]);}
+
+function editLeadForm(l){
+ const d=l.data||{};
+ modal(`<h3>✏️ Edit Lead</h3>
+ <label>${t("name")}</label><input id="el_name" value="${esc(l.name)}">
+ <label>${t("phone")}</label><input id="el_phone" value="${esc(l.phone)}">
+ <label>${t("area")}</label><input id="el_area" value="${esc(d.locationPref||"")}">
+ <label>${t("budget")}</label><input id="el_budget" value="${esc(d.budget||"")}">
+ <label>${t("source")}</label><input id="el_source" value="${esc(d.source||"")}">
+ <label>Property Type</label><select id="el_type">${["flat","plot","shop","office","villa"].map(x=>`<option ${x===d.propertyType?"selected":""}>${x}</option>`).join("")}</select>
+ <label>Priority</label><select id="el_pri">${["hot","warm","cold"].map(x=>`<option ${x===l.priority?"selected":""}>${x}</option>`).join("")}</select>
+ <label>Notes</label><textarea id="el_notes" rows="2">${esc(d.notes||"")}</textarea>
+ <p class="err" id="el_err"></p><div class="row"><button id="el_save">${t("save")}</button>
+ <button class="ghost" id="el_back">← ${esc(l.name)}</button></div>`);
+ $("#el_back").onclick=()=>leadDetail(l.id);
+ $("#el_save").onclick=async()=>{try{
+  const nd={...d,name:$("#el_name").value,phone:$("#el_phone").value,locationPref:$("#el_area").value,
+   budget:$("#el_budget").value,source:$("#el_source").value,propertyType:$("#el_type").value,notes:$("#el_notes").value};
+  const [row]=await api("/rest/v1/leads?id=eq."+l.id,{method:"PATCH",body:JSON.stringify({
+   name:nd.name,phone:nd.phone,priority:$("#el_pri").value,data:nd,updated_at:new Date().toISOString()})});
+  Object.assign(l,row);closeModal();renderAll();leadDetail(l.id);
+ }catch(e){$("#el_err").textContent=e.message;}};}
+function editProjectForm(p){
+ const d=p?p.data:{name:"",developer:"",location:"",city:"",zone:"",bhk:"",price:"",priceMinLakh:"",priceMaxLakh:"",
+  carpetSqft:"",possession:"",status:"Under construction",reraNumber:"",propertyType:"flat",configurations:"",
+  pitchPoints:"",amenities:"",landmarks:"",connectivity:"",benefits:"",posterUrl:"",brochureUrl:"",verificationPending:true};
+ const F=(lab,k,val,type)=>`<div><label>${lab}</label>${type==="ta"?`<textarea id="ep_${k}" rows="3">${esc(val??"")}</textarea>`:`<input id="ep_${k}" value="${esc(val??"")}">`}</div>`;
+ const ls=p?layouts.filter(x=>x.project_id===p.id):[];
+ modal(`<h3>${p?"✏️ Edit Project":"＋ Add Project"}</h3><div class="filters">
+ ${F("Project Name","name",d.name)}${F("Developer","developer",d.developer)}
+ ${F(t("area")+" / Location","location",d.location)}${F("City","city",d.city)}${F("Zone","zone",d.zone)}
+ ${F("BHK / Configuration","bhk",d.bhk)}${F("Price (display)","price",d.price)}
+ ${F("Price Min (₹ lakh)","priceMinLakh",d.priceMinLakh)}${F("Price Max (₹ lakh)","priceMaxLakh",d.priceMaxLakh)}
+ ${F("Carpet sq.ft.","carpetSqft",d.carpetSqft)}${F("Possession","possession",d.possession)}
+ ${F("Status","status",d.status)}${F("MahaRERA Number(s)","reraNumber",d.reraNumber)}
+ ${F("Property Type (flat/plot/shop/office/villa)","propertyType",d.propertyType)}
+ ${F("Poster Photo URL","posterUrl",d.posterUrl)}${F("Brochure URL","brochureUrl",d.brochureUrl)}
+ </div>
+ ${F("Configurations (BHK-wise carpet/price)","configurations",d.configurations,"ta")}
+ ${F(t("pitch"),"pitchPoints",d.pitchPoints,"ta")}
+ ${F("Amenities","amenities",d.amenities,"ta")}
+ ${F("Landmarks / Connectivity","landmarks",d.landmarks,"ta")}
+ ${F("Offer Benefits (real offers only)","benefits",d.benefits,"ta")}
+ <label><input type="checkbox" id="ep_verify" style="width:auto" ${d.verificationPending||(p&&p.verification_pending)?"checked":""}> ${t("verify")}</label>
+ ${p?`<h4>${t("layouts")}</h4><div id="epLayouts">${ls.map(x=>`<div class="row" style="margin-bottom:6px">
+   <input data-lay-bhk="${x.id}" value="${esc(x.bhk||"")}" placeholder="BHK" style="flex:0 0 110px">
+   <input data-lay-url="${x.id}" value="${esc(x.image_url||"")}" placeholder="Layout image URL" style="flex:1">
+   <button class="ghost small" data-lay-del="${x.id}">✕</button></div>`).join("")}</div>
+  <div class="row"><input id="ep_newBhk" placeholder="1 BHK" style="flex:0 0 110px">
+  <input id="ep_newUrl" placeholder="New layout image URL" style="flex:1">
+  <button class="ghost small" id="ep_addLay">＋ Layout</button></div>`:""}
+ <p class="err" id="ep_err"></p>
+ <div class="row" style="margin-top:12px"><button id="ep_save">${t("save")}</button>
+ ${p?`<button class="ghost" id="ep_back">← ${esc(d.name)}</button>`:""}
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ const g=k=>$("#ep_"+k).value.trim();
+ if(p)$("#ep_back").onclick=()=>projectDetail(p.id);
+ document.querySelectorAll("[data-lay-del]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("Layout delete karein?"))return;
+  await api("/rest/v1/layouts?id=eq."+b.dataset.layDel,{method:"DELETE"});
+  layouts=layouts.filter(x=>x.id!=b.dataset.layDel);editProjectForm(p);});
+ const al=$("#ep_addLay"); if(al)al.onclick=async()=>{try{
+  const [row]=await api("/rest/v1/layouts",{method:"POST",body:JSON.stringify({
+   id:Date.now()%2000000000,project_id:p.id,bhk:$("#ep_newBhk").value,label:$("#ep_newBhk").value,
+   carpet:"",image_url:$("#ep_newUrl").value})});
+  layouts.push(row);editProjectForm(p);}catch(e){$("#ep_err").textContent=e.message;}};
+ $("#ep_save").onclick=async()=>{try{
+  const nd={...d,name:g("name"),developer:g("developer"),location:g("location"),city:g("city"),zone:g("zone"),
+   bhk:g("bhk"),price:g("price"),priceMinLakh:parseFloat(g("priceMinLakh"))||null,
+   priceMaxLakh:parseFloat(g("priceMaxLakh"))||null,carpetSqft:parseFloat(g("carpetSqft"))||null,
+   possession:g("possession"),status:g("status"),reraNumber:g("reraNumber"),propertyType:g("propertyType")||"flat",
+   posterUrl:g("posterUrl"),brochureUrl:g("brochureUrl"),configurations:g("configurations"),
+   pitchPoints:g("pitchPoints"),amenities:g("amenities"),landmarks:g("landmarks"),benefits:g("benefits"),
+   verificationPending:$("#ep_verify").checked};
+  if(!nd.name)throw new Error("Project name zaroori hai");
+  const cols={name:nd.name,developer:nd.developer,zone:nd.zone,city:nd.city,status:nd.status,bhk:nd.bhk,
+   property_type:nd.propertyType,price_min_lakh:nd.priceMinLakh,price_max_lakh:nd.priceMaxLakh,
+   verification_pending:nd.verificationPending,data:nd};
+  let row;
+  if(p){[row]=await api("/rest/v1/projects?id=eq."+p.id,{method:"PATCH",body:JSON.stringify(cols)});
+   Object.assign(p,row);
+   for(const x of layouts.filter(x=>x.project_id===p.id)){
+    const bi=document.querySelector(`[data-lay-bhk="${x.id}"]`),ui=document.querySelector(`[data-lay-url="${x.id}"]`);
+    if(bi&&(bi.value!==x.bhk||ui.value!==x.image_url)){
+     await api("/rest/v1/layouts?id=eq."+x.id,{method:"PATCH",body:JSON.stringify({bhk:bi.value,label:bi.value,image_url:ui.value})});
+     x.bhk=bi.value;x.image_url=ui.value;}}
+  }else{[row]=await api("/rest/v1/projects",{method:"POST",body:JSON.stringify({id:Date.now()%2000000000,active:true,...cols})});
+   projects.push(row);p=row;}
+  closeModal();renderAll();projectDetail(p.id);
+ }catch(e){$("#ep_err").textContent=e.message;}};}
 function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;}
 function closeModal(){$("#modal").innerHTML="";}
 let deferredInstall=null;
