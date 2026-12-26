@@ -33,7 +33,7 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:#fff;color:#14264a;border:1px
 </style></head><body>
 <div id="login" class="hide"><div class="card"><img src="logo.png" alt="PropUptake">
 <h2 id="liTitle">PropUptake CRM Login</h2>
-<label>User ID</label><input id="uid" autocomplete="username" placeholder="yogesh / tl / user1">
+<label>User ID</label><input id="uid" autocomplete="username" placeholder="admin / tl / user1">
 <label>Password</label><input id="pwd" type="password" autocomplete="current-password">
 <p class="err" id="liErr"></p><button id="liBtn" style="width:100%">Login</button>
 <p class="muted">Property ka sahi uptake</p></div></div>
@@ -56,7 +56,7 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:#fff;color:#14264a;border:1px
 </div></div>
 <div id="modal"></div>
 <script>
-const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
+const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="__ANON__";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], lang=localStorage.getItem("pu_lang")||"en";
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T={en:{dash:"Dashboard",leads:"Leads",projects:"Projects",follow:"Follow-ups",totalLeads:"Total Leads",hot:"Hot Leads",due:"Follow-ups Due",visits:"Site Visits",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",more:"More details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source"},
@@ -154,7 +154,7 @@ async function leadDetail(id){
  <label>${t("feed")}</label><textarea id="feed" rows="2"></textarea>
  <label>${t("status")}</label><select id="st">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","booked","lost"].map(s=>`<option ${s===l.stage?"selected":""}>${s}</option>`).join("")}</select>
  <label>${t("next")}</label><input id="nf" type="datetime-local" value="${esc((l.next_followup||"").slice(0,16))}">
- ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${["yogesh","tl","user1","user2","user3","user4","user5"].map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
+ ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${["admin","tl","user1","user2","user3","user4","user5"].map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
  <p class="err" id="le"></p><div class="row"><button id="saveAct">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>
  <h4>Suitable Projects</h4>${matches.map(p=>`<div class="card lead" data-proj="${p.id}" style="margin-bottom:6px"><b>${esc(p.data.name)}</b> · ${esc(p.data.location||p.zone)} · ${esc(p.data.bhk)} · ${esc(p.data.price)} · ${esc(p.data.possession)}</div>`).join("")||'<p class="muted">—</p>'}
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
