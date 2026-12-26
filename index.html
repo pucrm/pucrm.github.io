@@ -1,67 +1,109 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PropUptake CRM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14264a">
+<title>PropUptake CRM</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1220">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef2f6;color:#1c2b3a}
-header{background:#14264a;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
-header img{height:34px;background:#fff;border-radius:8px;padding:3px 8px}header .sp{flex:1}
-button{border:0;border-radius:999px;padding:9px 16px;background:#0f7a6d;color:#fff;font-weight:600;cursor:pointer;font-size:14px}
-button.ghost{background:#fff;color:#14264a;border:1px solid #c9d4e0}button.small{padding:6px 12px;font-size:13px}
-button:disabled{opacity:.5}input,select,textarea{width:100%;padding:10px;border:1px solid #c9d4e0;border-radius:10px;font-size:15px;background:#fff}
-label{font-size:13px;color:#5a6b80;display:block;margin:10px 0 4px}
-.wrap{max-width:1100px;margin:0 auto;padding:14px}
-.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px rgba(20,38,74,.08);margin-bottom:12px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eef7}
+button{border:0;border-radius:999px;padding:9px 16px;background:#7db3f5;color:#0b1220;font-weight:700;cursor:pointer;font-size:14px}
+button.ghost{background:#16233a;color:#e8eef7;border:1px solid #2a3c5c}button.small{padding:6px 12px;font-size:13px}
+button:disabled{opacity:.5}input,select,textarea{width:100%;padding:10px;border:1px solid #2a3c5c;border-radius:10px;font-size:15px;background:#0f1a2e;color:#e8eef7}
+label{font-size:13px;color:#9fb2cc;display:block;margin:10px 0 4px}
+.layout{display:flex;min-height:100vh}
+aside{width:225px;background:#101b30;border-right:1px solid #1d2c47;padding:14px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex:0 0 auto}
+aside .logo{width:100%;background:#fff;border-radius:8px;padding:4px}
+aside .tag{color:#7db3f5;font-size:12px;margin:6px 4px 12px}
+aside .newLead{width:100%;padding:13px;margin-bottom:14px}
+aside h5{margin:18px 8px 6px;color:#8fa5c4;font-size:11px;letter-spacing:.1em}
+aside button.nav{display:flex;justify-content:space-between;width:100%;text-align:left;background:transparent;color:#e8eef7;border-radius:10px;padding:11px 12px;margin:2px 0;font-weight:600}
+aside button.nav.on{background:#1c3a6e;color:#7db3f5}aside button.nav:hover{background:#16233a}
+.content{flex:1;min-width:0}
+.topbar{padding:18px 22px 4px}
+.topbar .brand{display:flex;align-items:center;gap:14px}.topbar .brand img{height:58px;background:#fff;border-radius:12px;padding:5px 12px}
+.topbar .brand b{font-size:30px}.tagline{color:#7db3f5;font-weight:700;margin-top:8px}
+.sub{color:#c6d3e6;font-size:14px;margin-top:2px}
+.headRow{display:flex;gap:22px;flex-wrap:wrap;align-items:end;margin:16px 0 6px}
+.headRow label{margin:0 0 5px}.langTog{display:flex;border:1px solid #2a3c5c;border-radius:999px;overflow:hidden}
+.langTog button{background:transparent;color:#e8eef7;border-radius:0;padding:9px 16px}.langTog button.on{background:#7db3f5;color:#0b1220}
+.pill{background:#1c3a6e;color:#bcd6fb;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+main{padding:14px 22px 30px;max-width:1240px}
+.card{background:#131f36;border:1px solid #1d2c47;border-radius:16px;padding:16px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.kpi{font-size:30px;font-weight:800;color:#14264a}.muted{color:#5a6b80;font-size:13px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}nav button{background:#fff;color:#14264a;border:1px solid #c9d4e0}nav button.on{background:#14264a;color:#fff}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;background:#e6f2f0;color:#0f7a6d;font-size:12px;font-weight:700}
-.badge.hot{background:#fdecec;color:#b3261e}.badge.warn{background:#fff4e0;color:#9a6200}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 1 auto}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
-.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:20;overflow:auto;padding:14px}
-.sheet{background:#fff;border-radius:16px;max-width:760px;margin:20px auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpiCard{background:#131f36;border:1px solid #1d2c47;border-radius:14px;padding:16px}
+.kpi{font-size:30px;font-weight:800}.kpi .pct{font-size:15px;color:#2ecc9a}.muted{color:#9fb2cc;font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;background:#123c35;color:#2ecc9a;font-size:12px;font-weight:700}
+.badge.hot{background:#4a1d22;color:#ff8f8f}.badge.warn{background:#4a3a14;color:#ffcf7d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.modal{position:fixed;inset:0;background:rgba(4,8,18,.7);z-index:40;overflow:auto;padding:14px}
+.sheet{background:#131f36;border:1px solid #2a3c5c;border-radius:16px;max-width:820px;margin:20px auto;padding:18px}
 .sheet img.poster{width:100%;border-radius:12px;max-height:340px;object-fit:cover}
 .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
-.box{background:#f4f7fa;border-radius:10px;padding:8px}.box b{display:block;font-size:12px;color:#5a6b80}
-a.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:9px 16px;background:#0f7a6d;color:#fff;font-weight:600;font-size:14px}
-a.btn.wa{background:#25a35a}a.btn.ghost{background:#fff;color:#14264a;border:1px solid #c9d4e0}
-#login{max-width:400px;margin:8vh auto;padding:16px}#login img{width:100%}
-.err{color:#b3261e;font-size:14px;min-height:18px}.hide{display:none}
+.box{background:#0f1a2e;border-radius:10px;padding:8px}.box b{display:block;font-size:12px;color:#9fb2cc}
+a.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:9px 16px;background:#0f7a6d;color:#fff;font-weight:700;font-size:14px}
+a.btn.wa{background:#25a35a}a.btn.ghost{background:#16233a;color:#e8eef7;border:1px solid #2a3c5c}
+#login{max-width:400px;margin:8vh auto;padding:16px}#login img{width:100%;background:#fff;border-radius:10px;padding:6px}
+.err{color:#ff8f8f;font-size:14px;min-height:18px}.hide{display:none!important}
 .lead{cursor:pointer}.lead:hover{outline:2px solid #0f7a6d}
-@media(max-width:600px){.sheet{margin:0}.modal{padding:0}.sheet{border-radius:0;min-height:100%}}
+#calcFab{position:fixed;right:18px;bottom:22px;z-index:35;width:62px;height:62px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.5);font-size:13px}
+.calcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.calcTile{background:#0f1a2e;border:1px solid #2a3c5c;color:#e8eef7;border-radius:14px;padding:16px;text-align:left}
+.bar{height:16px;background:#0f1a2e;border:1px solid #22365a;border-radius:99px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:#14b8a6}
+.funnelRow{display:flex;align-items:center;gap:12px;margin:10px 0}.funnelRow .lab{width:110px}.funnelRow .val{width:90px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #22365a;text-align:left;vertical-align:top}
+#viewBanner{background:#4a3a14;color:#ffdf9e;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#bottomNav{display:none}.pitchBtn{width:100%;font-size:17px;padding:14px;background:#0f7a6d;color:#fff}
+.suitable{padding:9px 12px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:auto}
+.donutHole{width:104px;height:104px;border-radius:50%;background:#131f36;display:grid;place-items:center;text-align:center}
+.twoCol{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+@media(max-width:860px){aside{display:none}main{padding:12px 12px 96px}.topbar{padding:14px 14px 0}
+.twoCol{grid-template-columns:1fr}
+#bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#101b30;border-top:1px solid #22365a;z-index:35;overflow-x:auto}
+#bottomNav button{background:transparent;color:#e8eef7;border-radius:0;padding:13px 15px;white-space:nowrap}
+#bottomNav button.on{background:#1c3a6e;color:#7db3f5}
+#calcFab{bottom:76px}.sheet{margin:0}.modal{padding:0}.sheet{border-radius:0;min-height:100%}}
 </style></head><body>
 <div id="login" class="hide"><div class="card"><img src="logo.png" alt="PropUptake">
-<h2 id="liTitle">PropUptake CRM Login</h2>
+<h2>PropUptake CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label>Password</label><input id="pwd" type="password" autocomplete="current-password">
 <p class="err" id="liErr"></p><button id="liBtn" style="width:100%">Login</button>
 <p class="muted">Property ka sahi uptake</p></div></div>
 
 <div id="app" class="hide">
-<header><img src="logo.png" alt="PropUptake"><b>CRM</b><span class="sp"></span>
-<span id="who" class="muted" style="color:#cfe0f2"></span>
-<button class="small ghost" id="langBtn">हिंदी</button>
-<button class="small ghost" id="installBtn" style="display:none">📲 App Install</button>
-<button class="small ghost" id="logoutBtn">Logout</button></header>
-<div class="wrap">
-<nav id="tabs">
-<button data-t="dash" class="on">Dashboard</button><button data-t="leads">Leads</button>
-<button data-t="projects">Projects</button><button data-t="follow">Follow-ups</button>
-</nav>
-<section id="tab-dash"></section>
-<section id="tab-leads" class="hide"></section>
-<section id="tab-projects" class="hide"></section>
-<section id="tab-follow" class="hide"></section>
+<div id="viewBanner" class="hide"></div>
+<div class="layout">
+<aside id="sidebar"></aside>
+<div class="content">
+<div class="topbar">
+<div class="brand"><img src="logo.png" alt="PropUptake"><b>CRM</b></div>
+<div class="tagline">Property ka sahi uptake</div>
+<div class="sub">Flat · Plot · Commercial Shop — full MMR (Mumbai, Thane, Navi Mumbai and nearby suburbs), on laptop and phone.</div>
+<div class="headRow">
+<div><label>Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
+<div id="viewAsWrap" class="hide"><label>View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
+<div><label>Logged in</label><span class="pill" id="who"></span></div>
+<button class="ghost" id="chPwd">Change password</button>
+<button class="ghost" id="installBtn" style="display:none">📲 App Install</button>
+<button class="ghost" id="logoutBtn">Log out</button>
 </div></div>
+<main id="main"></main>
+</div></div>
+<nav id="bottomNav"></nav>
+<button id="calcFab" title="Calculators">🧮<br>Calc</button>
+</div>
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], lang=localStorage.getItem("pu_lang")||"en";
+let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
+let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={en:{dash:"Dashboard",leads:"Leads",projects:"Projects",follow:"Follow-ups",totalLeads:"Total Leads",hot:"Hot Leads",due:"Follow-ups Due",visits:"Site Visits",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",more:"More details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source"},
-hi:{dash:"डैशबोर्ड",leads:"लीड्स",projects:"प्रोजेक्ट्स",follow:"फॉलो-अप",totalLeads:"कुल लीड्स",hot:"हॉट लीड्स",due:"आज के फॉलो-अप",visits:"साइट विज़िट",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",more:"और जानकारी",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत"}};
+const T={en:{dash:"Dashboard",leads:"Leads",customers:"Customers",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Team / Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
+hi:{dash:"डैशबोर्ड",leads:"लीड्स",customers:"ग्राहक",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"टीम / सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
 const t=k=>T[lang][k]||k;
+const readOnly=()=>!!viewAsUser;
+const visLeads=()=>viewAsUser?leads.filter(l=>l.assigned_username===viewAsUser):leads;
 async function api(path,opts={}){const r=await fetch(SB+path,{...opts,headers:{apikey:ANON,Authorization:"Bearer "+(tok||ANON),"Content-Type":"application/json",Prefer:"return=representation",...(opts.headers||{})}});
  const txt=await r.text(); let j; try{j=JSON.parse(txt)}catch{j=txt} if(!r.ok) throw new Error((j&&(j.message||j.msg||j.error_description))||txt||r.status); return j;}
 const digits=p=>String(p||"").replace(/\D/g,"").replace(/^0+/,"");
@@ -72,19 +114,30 @@ $("#liBtn").onclick=async()=>{ $("#liErr").textContent="";
   const j=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:uid+"@pucrm.local",password:$("#pwd").value})});
   tok=j.access_token; localStorage.setItem("pu_tok",tok); localStorage.setItem("pu_refresh",j.refresh_token);
   await boot();}catch(e){$("#liErr").textContent="Login failed — User ID / password check karein.";}};
+$("#pwd").addEventListener("keydown",e=>{if(e.key==="Enter")$("#liBtn").click();});
 $("#logoutBtn").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
-$("#langBtn").onclick=()=>{lang=lang==="en"?"hi":"en";localStorage.setItem("pu_lang",lang);renderAll();};
+$("#langEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
+$("#langHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
+$("#calcFab").onclick=()=>showCalcList();
+$("#chPwd").onclick=()=>{if(readOnly())return alert(t("readOnly"));
+ modal(`<h3>Change password</h3><label>New Password</label><input id="np" type="password"><label>Confirm</label><input id="np2" type="password">
+ <p class="err" id="e"></p><div class="row"><button id="b">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ $("#b").onclick=async()=>{const a=$("#np").value;if(a.length<8||a!==$("#np2").value){$("#e").textContent="Password 8+ akshar aur dono same.";return;}
+  try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});closeModal();alert("Password badal gaya ✓");}catch(e){$("#e").textContent=e.message;}};};
 async function boot(){
  const u=await api("/auth/v1/user");
  const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
  me=prof[0]; if(!me) throw new Error("profile missing");
  if(me.must_change_password){changePassword();return;}
  $("#login").classList.add("hide");$("#app").classList.remove("hide");
- [leads,projects,layouts]=await Promise.all([
+ [leads,projects,layouts,activities,taggings,profiles]=await Promise.all([
   api("/rest/v1/leads?select=*&order=id.desc&limit=1000"),
   api("/rest/v1/projects?select=*&active=eq.true&order=id&limit=1000"),
-  api("/rest/v1/layouts?select=*")]);
- renderAll();
+  api("/rest/v1/layouts?select=*"),
+  api("/rest/v1/activities?select=*&order=created_at.desc&limit=2000").catch(()=>[]),
+  api("/rest/v1/taggings?select=*&order=created_at.desc").catch(()=>[]),
+  api("/rest/v1/profiles?select=*").catch(()=>[me])]);
+ renderAll(); startReminders();
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
@@ -97,53 +150,165 @@ function changePassword(){
    await api("/rest/v1/profiles?id=eq."+me.id,{method:"PATCH",body:JSON.stringify({must_change_password:false})});
    location.reload();}catch(e){$("#e").textContent=e.message;}};
 }
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
- ["dash","leads","projects","follow"].forEach(k=>$("#tab-"+k).classList.toggle("hide",k!==b.dataset.t));});
-function applyLang(){$("#langBtn").textContent=lang==="en"?"हिंदी":"English";
- document.querySelectorAll("#tabs button").forEach(b=>b.textContent=t(b.dataset.t));}
-function renderAll(){applyLang();$("#who").textContent=me.display_name+" ("+me.role+")";renderDash();renderLeads();renderProjects();renderFollow();}
-function dueLeads(){const now=new Date();return leads.filter(l=>l.next_followup&&new Date(l.next_followup)<=now&&!["booked","lost"].includes(l.stage));}
-function renderDash(){
- const stages={}; leads.forEach(l=>stages[l.stage]=(stages[l.stage]||0)+1);
- $("#tab-dash").innerHTML=`<div class="grid">
-  <div class="card"><div class="kpi">${leads.length}</div>${t("totalLeads")}</div>
-  <div class="card"><div class="kpi">${leads.filter(l=>l.priority==="hot").length}</div>${t("hot")}</div>
-  <div class="card"><div class="kpi">${dueLeads().length}</div>${t("due")}</div>
-  <div class="card"><div class="kpi">${projects.length}</div>${t("projects")}</div></div>
-  <div class="card"><h3>Stage-wise</h3>${Object.entries(stages).map(([k,v])=>`<span class="badge">${esc(k)}: ${v}</span>`).join(" ")||"<span class=muted>—</span>"}</div>
-  <div class="card"><h3>${t("due")}</h3>${dueLeads().slice(0,10).map(leadRow).join("")||'<p class="muted">Koi due follow-up nahi 🎉</p>'}</div>`;
- bindLeadRows($("#tab-dash"));}
+function menuItems(){
+ const items=[["main","dash"],["main","leads"],["main","customers"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
+  ["inventory","projects"],["inventory","builders"],["inventory","compare"]];
+ if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
+ if(me.role==="owner")items.push(["reports","team"]);
+ return items;}
+function goTab(k){
+ if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
+ else tab=k;
+ renderAll();window.scrollTo(0,0);}
+function renderNav(){
+ const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
+ let side=`<img class="logo" src="logo.png" alt="PropUptake"><div class="tag">Property ka sahi uptake</div>
+ <button class="newLead" id="newLeadBtn">${t("newLead")}</button>`,last="";
+ const items=menuItems();
+ items.forEach(([g,k])=>{if(g!==last){side+=`<h5>${groups[g]}</h5>`;last=g;}
+  const active=(tab===k)||(tab==="reports"&&reportKind===k.replace("by","").toLowerCase());
+  side+=`<button class="nav ${active?"on":""}" data-tab="${k}"><span>${t(k)}</span>${k==="leads"?`<span class="muted">${visLeads().length}</span>`:""}</button>`;});
+ $("#sidebar").innerHTML=side;
+ $("#bottomNav").innerHTML=items.map(([g,k])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${t(k)}</button>`).join("");
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+ const nl=$("#newLeadBtn"); if(nl)nl.onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
+ const va=$("#viewAs");
+ if(me.role==="owner"){$("#viewAsWrap").classList.remove("hide");
+  va.innerHTML=`<option value="">Myself (Owner)</option>`+["tl","user1","user2","user3","user4","user5"].map(u=>`<option value="${u}" ${viewAsUser===u?"selected":""}>${u.toUpperCase()}</option>`).join("");
+  va.onchange=()=>{viewAsUser=va.value||null;renderAll();};}
+ const bn=$("#viewBanner");
+ if(viewAsUser){bn.classList.remove("hide");
+  bn.innerHTML=`👁️ ${t("readOnly")} — <b>${esc(viewAsUser.toUpperCase())}</b> <button class="small ghost" id="exitView">${t("exitView")}</button>`;
+  $("#exitView").onclick=()=>{viewAsUser=null;renderAll();};}
+ else bn.classList.add("hide");
+}
+function renderAll(){
+ $("#langEn").classList.toggle("on",lang==="en");$("#langHi").classList.toggle("on",lang==="hi");
+ const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":"User";
+ $("#who").textContent=`${me.display_name} · ${roleLabel} (${me.display_name}) · ${me.username}`;
+ renderNav();
+ ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,customers:renderCustomers,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
+   bookings:()=>renderStageList(["booked","negotiation"],t("bookings")),projects:renderProjects,builders:renderBuilders,
+   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,team:renderTeam}[tab]||renderDash)();
+}
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
  <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(l.priority)}</span> <span class="badge">${esc(l.stage)}</span>
  <div class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(l.assigned_username)}</div></div>`;}
 function bindLeadRows(root){root.querySelectorAll("[data-lead]").forEach(el=>el.onclick=()=>leadDetail(+el.dataset.lead));}
+let dashF={period:"all",from:"2026-12-01",to:new Date().toISOString().slice(0,10),emp:"all",proj:"all"};
+function dashLeads(){
+ let L=visLeads();
+ if(dashF.emp!=="all")L=L.filter(l=>l.assigned_username===dashF.emp);
+ if(dashF.proj!=="all")L=L.filter(l=>String((l.data||{}).projectId||"")===dashF.proj||String((l.data||{}).propertyInterest||"").toLowerCase().includes(dashF.proj.toLowerCase()));
+ if(dashF.period!=="all"){const now=new Date();let from=new Date(dashF.from),to=new Date(dashF.to+"T23:59:59");
+  if(dashF.period==="today"){from=new Date(now.toDateString());to=new Date(from.getTime()+864e5-1);}
+  if(dashF.period==="week"){from=new Date(now-7*864e5);to=now;}
+  if(dashF.period==="month"){from=new Date(now.getFullYear(),now.getMonth(),1);to=now;}
+  L=L.filter(l=>{const c=new Date((l.data||{}).createdAt||l.updated_at||0);return c>=from&&c<=to;});}
+ return L;}
+function renderDash(){
+ const L=dashLeads(), total=L.length||0, pct=v=>total?Math.round(v/total*100):0;
+ const todayStr=new Date().toDateString();
+ const cnt=s=>L.filter(l=>Array.isArray(s)?s.includes(l.stage):l.stage===s).length;
+ const todayFu=L.filter(l=>l.next_followup&&new Date(l.next_followup).toDateString()===todayStr).length;
+ const overdue=L.filter(l=>l.next_followup&&new Date(l.next_followup)<new Date()&&new Date(l.next_followup).toDateString()!==todayStr&&!["booked","lost"].includes(l.stage)).length;
+ const kpis=[[total,"Leads",""],[cnt("new"),"New",1],[cnt("qualified"),"Qualified",1],
+  [L.filter(l=>l.priority==="hot").length,"Hot",1],[todayFu,"Today follow-ups",1],[overdue,"Overdue follow-ups",1],
+  [cnt(["visit_scheduled","visit_done"]),"Site visits",1],[cnt("negotiation"),"Negotiation",1],
+  [cnt("booked"),"Bookings",1],[cnt("booked"),"Won",1],[projects.length,"Available projects",""]];
+ const funnel=[["Lead",total],["Qualified",cnt(["qualified","visit_scheduled","visit_done","negotiation","booked"])],
+  ["Site Visit",cnt(["visit_scheduled","visit_done","negotiation","booked"])],["Negotiation",cnt(["negotiation","booked"])],
+  ["Booking",cnt("booked")],["Won",cnt("booked")]];
+ const src={};L.forEach(l=>{const s=(l.data||{}).source||"—";src[s]=(src[s]||0)+1;});
+ const srcE=Object.entries(src).sort((a,b)=>b[1]-a[1]);
+ const colors=["#2f7df6","#14b8a6","#f5b84c","#e06c9f","#8b7cf6","#5ac46a"];
+ let acc=0;const segs=srcE.map(([k,v],i)=>{const a=total?acc/total*360:0;acc+=v;const b=total?acc/total*360:0;
+  return `${colors[i%colors.length]} ${a}deg ${b}deg`;}).join(",");
+ const emps=["all","admin","tl","user1","user2","user3","user4","user5"];
+ $("#main").innerHTML=`
+ <div class="card"><div class="filters">
+  <div><label>Period</label><select id="dPeriod">${[["all","All time"],["today","Today"],["week","Last 7 days"],["month","This month"],["custom","Custom"]].map(([v,s])=>`<option value="${v}" ${dashF.period===v?"selected":""}>${s}</option>`).join("")}</select></div>
+  <div><label>From</label><input type="date" id="dFrom" value="${dashF.from}"></div>
+  <div><label>To</label><input type="date" id="dTo" value="${dashF.to}"></div>
+  <div><label>Employee</label><select id="dEmp">${emps.map(e=>`<option value="${e}" ${dashF.emp===e?"selected":""}>${e==="all"?"All employees":e.toUpperCase()}</option>`).join("")}</select></div>
+  <div><label>Project</label><select id="dProj"><option value="all">All projects</option>${projects.slice(0,401).map(p=>`<option value="${esc(p.data.name)}" ${dashF.proj===p.data.name?"selected":""}>${esc(p.data.name)}</option>`).join("")}</select></div>
+  <button id="dApply">Apply</button></div>
+  <p class="muted">Showing leads ${dashF.period==="all"?"from all time":"for selected period"}.</p></div>
+ <div class="kpis">${kpis.map(([v,s,p])=>`<div class="kpiCard"><div class="kpi">${v}${p?` <span class="pct">${pct(v)}%</span>`:""}</div><div class="muted">${s}</div></div>`).join("")}</div>
+ <div class="twoCol">
+ <div class="card"><h3>Conversion funnel</h3><p class="muted">% = share of all leads</p>
+ ${funnel.map(([s,v])=>`<div class="funnelRow"><span class="lab">${s}</span><div class="bar"><i style="width:${pct(v)}%"></i></div><span class="val"><b>${v}</b> <span style="color:#2ecc9a">${pct(v)}%</span></span></div>`).join("")}</div>
+ <div class="card"><h3>Leads by source</h3>
+ <div class="row" style="justify-content:center;gap:22px">
+ <div class="donut" style="background:conic-gradient(${segs||"#22365a 0deg 360deg"})"><div class="donutHole"><div><div class="kpi">${total}</div><div class="muted">leads</div></div></div></div>
+ <div>${srcE.map(([k,v],i)=>`<div style="margin:8px 0"><span style="color:${colors[i%colors.length]}">■</span> ${esc(k)} &nbsp;<b>${v}</b> <span class="badge">${pct(v)}%</span></div>`).join("")||'<p class="muted">—</p>'}</div>
+ </div></div></div>
+ <div class="card"><h3>${t("follow")} — due</h3>${dueLeads().slice(0,10).map(leadRow).join("")||'<p class="muted">Koi due follow-up nahi 🎉</p>'}</div>`;
+ $("#dApply").onclick=()=>{dashF={period:$("#dPeriod").value,from:$("#dFrom").value,to:$("#dTo").value,emp:$("#dEmp").value,proj:$("#dProj").value};renderDash();};
+ bindLeadRows($("#main"));}
+function dueLeads(){const now=new Date();return visLeads().filter(l=>l.next_followup&&new Date(l.next_followup)<=now&&!["booked","lost"].includes(l.stage));}
 let leadQ="",leadStage="all";
 function renderLeads(){
- const stages=["all",...new Set(leads.map(l=>l.stage))];
- $("#tab-leads").innerHTML=`<div class="filters"><input id="lq" placeholder="${t("search")}" value="${esc(leadQ)}">
+ const L=visLeads(), stages=["all",...new Set(L.map(l=>l.stage))];
+ $("#main").innerHTML=`<div class="filters"><input id="lq" placeholder="${t("search")}" value="${esc(leadQ)}">
  <select id="ls">${stages.map(s=>`<option ${s===leadStage?"selected":""}>${s}</option>`).join("")}</select>
- <button id="addLead">${t("addLead")}</button></div><div id="llist"></div>`;
+ <button id="addLead">${t("addLead")}</button>
+ ${me.role!=="user"?`<button class="ghost" id="expCsv">⬇ Export CSV</button>`:""}
+ ${me.role==="owner"?`<label class="btn ghost" style="cursor:pointer">⬆ Import CSV<input type="file" id="impCsv" accept=".csv" class="hide"></label>`:""}
+ </div><p class="err" id="impMsg"></p><div id="llist"></div>`;
  const draw=()=>{const q=leadQ.toLowerCase();
-  const list=leads.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
+  const list=L.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
   $("#llist").innerHTML=`<p class="muted">${list.length} leads</p>`+list.map(leadRow).join("");bindLeadRows($("#llist"));};
  $("#lq").oninput=e=>{leadQ=e.target.value;draw();};
  $("#ls").onchange=e=>{leadStage=e.target.value;draw();};
- $("#addLead").onclick=addLeadForm; draw();}
+ $("#addLead").onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
+ const ex=$("#expCsv"); if(ex)ex.onclick=exportCsv;
+ const im=$("#impCsv"); if(im)im.onchange=()=>importCsv(im.files[0]);
+ draw();}
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+function exportCsv(){
+ const rows=[["Name","Phone","Area","Budget","Source","Stage","Priority","Assigned","Next follow-up"]];
+ visLeads().forEach(l=>{const d=l.data||{};rows.push([l.name,l.phone,d.locationPref,d.budget,d.source,l.stage,l.priority,l.assigned_username,l.next_followup]);});
+ const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\n")],{type:"text/csv"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="propuptake-leads.csv";a.click();}
+async function importCsv(file){
+ if(!file||readOnly())return;
+ const text=await file.text();const lines=text.split(/\r?\n/).filter(x=>x.trim());
+ const parse=line=>{const out=[];let cur="",q=false;for(const c of line){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur="";}else cur+=c;}out.push(cur);return out.map(s=>s.replace(/^"|"$/g,"").trim());};
+ const head=parse(lines[0]).map(h=>h.toLowerCase());
+ const idx=n=>head.findIndex(h=>h.includes(n));
+ const existing=new Set(leads.map(l=>digits(l.phone).slice(-10)));
+ let added=0,skipped=0;
+ for(const line of lines.slice(1)){const c=parse(line);
+  const name=c[idx("name")]||"",phone=c[idx("phone")]||c[idx("mobile")]||"";
+  if(!name||!phone||existing.has(digits(phone).slice(-10))){skipped++;continue;}
+  const data={name,phone,locationPref:c[idx("area")]||"",budget:c[idx("budget")]||"",source:c[idx("source")]||"Import",propertyType:"flat",createdAt:new Date().toISOString()};
+  try{const [row]=await api("/rest/v1/leads",{method:"POST",body:JSON.stringify({id:(Date.now()+added)%2000000000,name,phone,assigned_username:me.username,stage:"new",priority:"hot",data})});
+   leads.unshift(row);existing.add(digits(phone).slice(-10));added++;}catch(e){skipped++;}}
+ $("#impMsg").textContent=`Import: ${added} added, ${skipped} skipped (duplicate/blank).`;renderAll();}
 function addLeadForm(){
  modal(`<h3>${t("addLead")}</h3><label>${t("name")}</label><input id="an">
  <label>${t("phone")}</label><input id="ap"><label>${t("area")}</label><input id="aa">
  <label>${t("budget")}</label><input id="ab"><label>${t("source")}</label><input id="as" value="WhatsApp">
  <p class="err" id="ae"></p><div class="row"><button id="save">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
  $("#save").onclick=async()=>{try{
-  const id=Date.now()%2000000000;
-  const data={name:$("#an").value,phone:$("#ap").value,locationPref:$("#aa").value,budget:$("#ab").value,source:$("#as").value,propertyType:"flat"};
-  const [row]=await api("/rest/v1/leads",{method:"POST",body:JSON.stringify({id,name:data.name,phone:data.phone,assigned_username:me.username,stage:"new",priority:"hot",data})});
+  const data={name:$("#an").value,phone:$("#ap").value,locationPref:$("#aa").value,budget:$("#ab").value,source:$("#as").value,propertyType:"flat",createdAt:new Date().toISOString()};
+  const [row]=await api("/rest/v1/leads",{method:"POST",body:JSON.stringify({id:Date.now()%2000000000,name:data.name,phone:data.phone,assigned_username:me.username,stage:"new",priority:"hot",data})});
   leads.unshift(row);closeModal();renderAll();}catch(e){$("#ae").textContent=e.message;}};}
+function matchProjects(d){
+ const area=String(d.locationPref||"").toLowerCase().split(/[\s,]+/).filter(x=>x.length>2);
+ const scored=projects.map(p=>{const hay=JSON.stringify(p).toLowerCase();
+  let s=area.filter(w=>hay.includes(w)).length*40;
+  const bud=String(d.budget||"");const nums=bud.match(/\d+(\.\d+)?/g);
+  if(nums&&p.price_min_lakh){const maxL=bud.toLowerCase().includes("crore")?parseFloat(nums[nums.length-1])*100:parseFloat(nums[nums.length-1]);
+   if(p.price_min_lakh<=maxL)s+=30;}
+  if(d.propertyType&&p.property_type===d.propertyType)s+=10;
+  return {p,s:Math.min(s,98)};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+ return scored;}
 async function leadDetail(id){
  const l=leads.find(x=>x.id===id),d=l.data||{};
- const acts=await api("/rest/v1/activities?lead_id=eq."+id+"&order=created_at.desc").catch(()=>[]);
- const matches=matchProjects(d).slice(0,5);
+ const acts=activities.filter(a=>a.lead_id===id);
+ const matches=matchProjects(d).slice(0,6);
  modal(`<h3>${esc(l.name)}</h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${esc(l.assigned_username)}</p>
  <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
  <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
@@ -155,28 +320,58 @@ async function leadDetail(id){
  <label>${t("status")}</label><select id="st">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","booked","lost"].map(s=>`<option ${s===l.stage?"selected":""}>${s}</option>`).join("")}</select>
  <label>${t("next")}</label><input id="nf" type="datetime-local" value="${esc((l.next_followup||"").slice(0,16))}">
  ${(me.role!=="user")?`<label>${t("assign")}</label><select id="asg">${["admin","tl","user1","user2","user3","user4","user5"].map(u=>`<option ${u===l.assigned_username?"selected":""}>${u}</option>`).join("")}</select>`:""}
- <p class="err" id="le"></p><div class="row"><button id="saveAct">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>
- <h4>Suitable Projects</h4>${matches.map(p=>`<div class="card lead" data-proj="${p.id}" style="margin-bottom:6px"><b>${esc(p.data.name)}</b> · ${esc(p.data.location||p.zone)} · ${esc(p.data.bhk)} · ${esc(p.data.price)} · ${esc(p.data.possession)}</div>`).join("")||'<p class="muted">—</p>'}
+ <p class="err" id="le"></p><div class="row"><button id="saveAct" ${readOnly()?"disabled":""}>${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>
+ <h4>${t("suitable")}</h4>${matches.map(({p,s})=>{const pd=p.data;
+  const cfg=String(pd.bhk||"").split(",")[0].trim();
+  const type=pd.propertyType&&pd.propertyType!=="flat"?" · "+pd.propertyType:"";
+  return `<div class="card lead suitable" data-proj="${p.id}"><span class="badge">${s}%</span> <b>${esc(pd.name)}</b> · ${esc(pd.location||pd.city||p.zone)} · ${esc(cfg)}${type} · ${esc(pd.price||"")} · ${esc(pd.carpetSqft||"")} sq.ft. · ${esc(pd.possession||"")}</div>`;}).join("")||'<p class="muted">—</p>'}
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
  document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));
- $("#saveAct").onclick=async()=>{try{
-  await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome:$("#oc").value,discussion:$("#disc").value,feedback:$("#feed").value,stage:$("#st").value,next_followup:$("#nf").value})});
+ $("#saveAct").onclick=async()=>{if(readOnly())return;try{
+  const [act]=await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome:$("#oc").value,discussion:$("#disc").value,feedback:$("#feed").value,stage:$("#st").value,next_followup:$("#nf").value})});
+  activities.unshift(act);
   const upd={stage:$("#st").value,next_followup:$("#nf").value,updated_at:new Date().toISOString()};
   const asg=$("#asg"); if(asg)upd.assigned_username=asg.value;
   const [row]=await api("/rest/v1/leads?id=eq."+id,{method:"PATCH",body:JSON.stringify(upd)});
   Object.assign(l,row);closeModal();renderAll();}catch(e){$("#le").textContent=e.message;}};}
-function matchProjects(d){
- const area=String(d.locationPref||"").toLowerCase();
- return projects.filter(p=>!area||JSON.stringify(p).toLowerCase().includes(area.split(" ")[0]));}
-let pq="",pZone="all",pBhk="all",pBudget="all",pStatus="all";
+function renderStageList(stages,title){
+ const list=visLeads().filter(l=>stages.includes(l.stage));
+ $("#main").innerHTML=`<h2>${title}</h2><p class="muted">${list.length}</p>`+
+  (list.map(leadRow).join("")||'<div class="card">Abhi kuch nahi hai yahan.</div>');
+ bindLeadRows($("#main"));}
+function renderCustomers(){
+ const booked=visLeads().filter(l=>l.stage==="booked");
+ const phones={};visLeads().forEach(l=>{const k=digits(l.phone).slice(-10);phones[k]=(phones[k]||0)+1;});
+ $("#main").innerHTML=`<h2>${t("customers")}</h2>`+(booked.length?booked.map(l=>{const d=l.data||{};
+  const repeat=phones[digits(l.phone).slice(-10)]>1;
+  return `<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> ${repeat?'<span class="badge">Repeat customer</span>':""}
+  <div class="muted">${esc(l.phone)} · ${esc(d.propertyInterest||d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(l.assigned_username)}</div></div>`;}).join("")
+  :'<div class="card"><h3>Abhi koi booking nahi hai</h3><p class="muted">Jab koi lead "booked" stage par jayegi, woh customer yahan dikhega — project, amount aur date ke saath. Team ko site visit aur follow-up par dhyaan dein.</p></div>');
+ bindLeadRows($("#main"));}
+function renderFollow(){
+ const list=visLeads().filter(l=>l.next_followup).sort((a,b)=>a.next_followup.localeCompare(b.next_followup));
+ $("#main").innerHTML=`<h2>${t("follow")}</h2>`+(list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${esc(l.assigned_username)}</span></div>`).join("")||'<div class="card">Koi follow-up set nahi hai.</div>');
+ bindLeadRows($("#main"));}
+let reminded=new Set();
+function startReminders(){
+ setInterval(()=>{const now=new Date();
+  dueLeads().forEach(l=>{const key=l.id+"_"+l.next_followup;
+   if(!reminded.has(key)&&Math.abs(now-new Date(l.next_followup))<12*3600e3){reminded.add(key);
+    modal(`<h3>⏰ Follow-up reminder</h3><p><b>${esc(l.name)}</b> · ${esc(l.phone)}</p>
+    <p class="muted">${esc(l.next_followup.replace("T"," "))}</p>
+    <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
+    <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
+    <button class="ghost" onclick="closeModal()">Done / Snooze</button></div>`);}});},60000);}
+let pq="",pZone="all",pBhk="all",pBudget="all",pStatus="all",compareSet=new Set();
 function renderProjects(){
  const zones=["all",...new Set(projects.map(p=>p.zone).filter(Boolean))].sort();
  const statuses=["all",...new Set(projects.map(p=>p.status).filter(Boolean))];
- $("#tab-projects").innerHTML=`<div class="filters"><input id="pq" placeholder="${t("searchP")}" value="${esc(pq)}">
+ $("#main").innerHTML=`<div class="filters"><input id="pq" placeholder="${t("searchP")}" value="${esc(pq)}">
  <select id="pz">${zones.map(z=>`<option ${z===pZone?"selected":""}>${esc(z)}</option>`).join("")}</select>
  <select id="pb">${["all","1 BHK","2 BHK","3 BHK","4 BHK","5 BHK"].map(z=>`<option ${z===pBhk?"selected":""}>${z}</option>`).join("")}</select>
  <select id="pbud">${[["all","Budget: "+t("all")],["50","Under ₹50 lakh"],["100","Under ₹1 crore"],["200","Under ₹2 crore"],["500","Under ₹5 crore"]].map(([v,s])=>`<option value="${v}" ${v===pBudget?"selected":""}>${s}</option>`).join("")}</select>
  <select id="pst">${statuses.map(z=>`<option ${z===pStatus?"selected":""}>${esc(z)}</option>`).join("")}</select></div>
+ <div class="row" style="margin-bottom:10px"><span class="muted" id="cmpInfo"></span><button class="ghost small" id="goCompare">${t("compare")} (${compareSet.size})</button></div>
  <div id="plist"></div>`;
  const draw=()=>{
   const toks=pq.toLowerCase().split(/\s+/).filter(Boolean);
@@ -187,20 +382,68 @@ function renderProjects(){
    return `<div class="card lead" data-proj="${p.id}">${d.posterUrl?`<img src="${esc(d.posterUrl)}" style="width:100%;height:130px;object-fit:cover;border-radius:10px" loading="lazy" onerror="this.remove()">`:""}
    <b>${esc(d.name)}</b><div class="muted">${esc(d.developer)} · ${esc(d.location||d.city||"")}</div>
    <div>${esc(d.bhk||"")} · ${esc(d.price||"")}</div><div class="muted">${t("poss")}: ${esc(d.possession||"")} · ${esc(d.status||"")}</div>
-   ${p.verification_pending?`<span class="badge warn">${t("verify")}</span>`:""}</div>`;}).join("")+"</div>";
-  document.querySelectorAll("#plist [data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj));};
+   ${p.verification_pending?`<span class="badge warn">${t("verify")}</span>`:""}
+   <div style="margin-top:8px"><button class="ghost small" data-cmp="${p.id}">${compareSet.has(p.id)?"✓ Compare":"＋ Compare"}</button></div></div>`;}).join("")+"</div>";
+  document.querySelectorAll("#plist [data-proj]").forEach(el=>el.onclick=e=>{
+   if(e.target.dataset.cmp)return;projectDetail(+el.dataset.proj);});
+  document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+   const id=+b.dataset.cmp;compareSet.has(id)?compareSet.delete(id):(compareSet.size<3?compareSet.add(id):alert("Max 3 projects"));
+   renderProjects();});};
  $("#pq").oninput=e=>{pq=e.target.value;draw();};
  $("#pz").onchange=e=>{pZone=e.target.value;draw();};$("#pb").onchange=e=>{pBhk=e.target.value;draw();};
  $("#pbud").onchange=e=>{pBudget=e.target.value;draw();};$("#pst").onchange=e=>{pStatus=e.target.value;draw();};
+ $("#goCompare").onclick=()=>goTab("compare");
  draw();}
+function renderBuilders(){
+ const map={};projects.forEach(p=>{const d=p.data.developer||"—";map[d]=(map[d]||0)+1;});
+ const list=Object.entries(map).sort((a,b)=>b[1]-a[1]);
+ $("#main").innerHTML=`<h2>${t("builders")}</h2><div class="grid">`+list.map(([d,c])=>
+  `<div class="card lead" data-dev="${esc(d)}"><b>${esc(d)}</b><div class="muted">${c} projects</div></div>`).join("")+"</div>";
+ document.querySelectorAll("[data-dev]").forEach(el=>el.onclick=()=>{pq=el.dataset.dev;goTab("projects");});}
+function renderCompare(){
+ const list=projects.filter(p=>compareSet.has(p.id));
+ if(list.length<2){$("#main").innerHTML=`<div class="card"><h3>${t("compare")}</h3><p class="muted">Projects mein jaakar 2–3 projects par "＋ Compare" dabayein, phir yahan side-by-side dikhenge.</p><button onclick="goTab('projects')">${t("projects")}</button></div>`;return;}
+ const rows=[["Developer",d=>d.developer],["Area",d=>(d.location||"")+" "+(d.city||"")],["BHK",d=>d.bhk],
+  ["Price",d=>d.price],["Carpet sq.ft.",d=>d.carpetSqft],["₹/sq.ft. approx", (d,p)=>p.price_min_lakh&&d.carpetSqft?"₹"+Math.round(p.price_min_lakh*100000/d.carpetSqft).toLocaleString("en-IN"):"—"],
+  ["Possession",d=>d.possession],["Status",d=>d.status],["MahaRERA",d=>String(d.reraNumber||"").split(",")[0]]];
+ $("#main").innerHTML=`<h2>${t("compare")}</h2><div class="card" style="overflow:auto"><table>
+ <tr><th></th>${list.map(p=>`<th>${esc(p.data.name)}<br><button class="ghost small" data-rm="${p.id}">✕</button></th>`).join("")}</tr>
+ ${rows.map(([lab,f])=>`<tr><td class="muted">${lab}</td>${list.map(p=>`<td>${esc(f(p.data,p)||"—")}</td>`).join("")}</tr>`).join("")}
+ </table></div>`;
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{compareSet.delete(+b.dataset.rm);renderCompare();});}
 function sendText(d){
  const rera=String(d.reraNumber||"").split(",")[0].trim();
  return `🏠 *${d.name}* — ${d.developer||""}\n📍 ${d.location||d.city||""}\n🛏️ ${d.bhk||""}${d.carpetSqft?" · Carpet "+d.carpetSqft+" sq.ft.":""}\n💰 ${d.price||"Price on request"}\n🗓️ Possession: ${d.possession||""}${d.benefits?"\n🎁 "+d.benefits:""}${rera?"\n✅ MahaRERA: "+rera:""}\n🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name||"")+" "+(d.location||d.city||""))}\n— PropUptake`;}
+function pitchText(p){
+ const d=p.data, hi=lang==="hi";
+ const points=String(d.pitchPoints||"").split(/\n|•|;/).map(s=>s.trim()).filter(Boolean).slice(0,4);
+ const lines=[];
+ if(hi){
+  lines.push(`सबसे ख़ास बात — ${d.name}, ${d.developer||""} का प्रोजेक्ट, ${d.location||d.city||""} एरिया में।`);
+  if(d.bhk)lines.push(`यहाँ ${d.bhk} के विकल्प हैं${d.carpetSqft?", कार्पेट एरिया करीब "+d.carpetSqft+" sq.ft. से शुरू":""}।`);
+  points.forEach(x=>lines.push(x));
+  if(d.amenities)lines.push(`Amenities भी भरपूर हैं — ${String(d.amenities).slice(0,120)}।`);
+  if(d.connectivity)lines.push(`Connectivity: ${String(d.connectivity).slice(0,120)}।`);
+  lines.push(`Possession ${d.possession||"जल्द"} है, status ${d.status||""}।`);
+  lines.push(p.verification_pending?"कीमत मैं आपको पक्की करके बताती हूँ।":`कीमत ${d.price||""} से शुरू है।`);
+  lines.push("आप एक बार site visit करके खुद देख लीजिए — कल या परसों, कौन-सा समय ठीक रहेगा?");
+ }else{
+  lines.push(`The highlight — ${d.name} by ${d.developer||""}, in ${d.location||d.city||""} area.`);
+  if(d.bhk)lines.push(`Options: ${d.bhk}${d.carpetSqft?", carpet area from about "+d.carpetSqft+" sq.ft.":""}.`);
+  points.forEach(x=>lines.push(x));
+  if(d.amenities)lines.push(`Amenities: ${String(d.amenities).slice(0,120)}.`);
+  if(d.connectivity)lines.push(`Connectivity: ${String(d.connectivity).slice(0,120)}.`);
+  lines.push(`Possession ${d.possession||"soon"}, status ${d.status||""}.`);
+  lines.push(p.verification_pending?"I will confirm the exact price for you.":`Price starts at ${d.price||""}.`);
+  lines.push("Please visit the site once and see it yourself — tomorrow or day after, which time suits you?");
+ }
+ return lines;}
 function projectDetail(id,lead){
  const p=projects.find(x=>x.id===id),d=p.data,ls=layouts.filter(x=>x.project_id===id);
  const msg=encodeURIComponent(sendText(d));
  modal(`${d.posterUrl?`<img class="poster" src="${esc(d.posterUrl)}" onerror="this.remove()">`:""}
  <h3>${esc(d.name)}</h3><p class="muted">${esc(d.developer)} · ${esc(d.location||"")} ${p.verification_pending?`· <span class="badge warn">${t("verify")}</span>`:""}</p>
+ <button class="pitchBtn" id="pitchBtn">🎤 ${t("pitch")}</button>
  <div class="boxes">
  <div class="box"><b>${t("price")}</b>${esc(d.price||"—")}</div>
  <div class="box"><b>BHK</b>${esc(d.bhk||"—")}</div>
@@ -214,17 +457,133 @@ function projectDetail(id,lead){
  ${d.pitchPoints?`<h4>${t("pitch")}</h4><p style="white-space:pre-line">${esc(d.pitchPoints)}</p>`:""}
  ${d.amenities?`<p><b>Amenities:</b> ${esc(d.amenities)}</p>`:""}
  ${d.landmarks?`<p><b>Landmarks:</b> ${esc(d.landmarks)}</p>`:""}
+ ${d.benefits?`<p><b>Offer:</b> ${esc(d.benefits)}</p>`:""}
  ${ls.length?`<h4>${t("layouts")}</h4><div class="grid">${ls.map(x=>`<div><img src="${esc(x.image_url)}" style="width:100%;border-radius:10px" loading="lazy"><div class="muted">${esc(x.bhk)} ${esc(x.carpet||"")}</div></div>`).join("")}</div>`:""}
  <div class="row" style="margin-top:12px">
  <a class="btn wa" target="_blank" href="https://wa.me/${lead?waNum(lead.phone):""}?text=${msg}">WhatsApp ${t("send")}</a>
+ <button class="ghost" id="sharePoster">📷 Poster Share</button>
  <button class="ghost" id="copyMsg">Copy</button>
  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name+" "+(d.location||d.city||""))}">${t("map")}</a>
  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
- $("#copyMsg").onclick=async e=>{try{await navigator.clipboard.writeText(sendText(d));e.target.textContent="Copied ✓";}catch{prompt("Copy karein:",sendText(d));}};}
-function renderFollow(){
- const list=leads.filter(l=>l.next_followup).sort((a,b)=>a.next_followup.localeCompare(b.next_followup));
- $("#tab-follow").innerHTML=list.map(l=>`<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="muted">${esc(l.next_followup.replace("T"," "))} · ${esc(l.assigned_username)}</span></div>`).join("")||'<div class="card">Koi follow-up set nahi hai.</div>';
- bindLeadRows($("#tab-follow"));}
+ $("#pitchBtn").onclick=()=>{
+  modal(`<h3>🎤 ${t("pitch")} — ${esc(d.name)}</h3>
+  <p class="muted">${lang==="hi"?"कॉल पर 30–40 सेकंड में बोलने के लिए":"Speak on call in 30–40 seconds"}</p>
+  ${pitchText(p).map(x=>`<p style="font-size:17px;line-height:1.5">• ${esc(x)}</p>`).join("")}
+  <div class="row"><button class="ghost" id="pitchLang">${lang==="hi"?"English":"हिंदी"}</button>
+  <button class="ghost" id="pitchBack">← ${esc(d.name)}</button>
+  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+  $("#pitchLang").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("pu_lang",lang);projectDetail(id,lead);setTimeout(()=>$("#pitchBtn").click(),50);};
+  $("#pitchBack").onclick=()=>projectDetail(id,lead);};
+ $("#copyMsg").onclick=async e=>{try{await navigator.clipboard.writeText(sendText(d));e.target.textContent="Copied ✓";}catch{prompt("Copy karein:",sendText(d));}};
+ $("#sharePoster").onclick=async()=>{
+  if(!d.posterUrl){alert("Is project ka poster abhi nahi hai.");return;}
+  try{const r=await fetch(d.posterUrl);const blob=await r.blob();
+   const file=new File([blob],"poster.jpg",{type:blob.type||"image/jpeg"});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],text:sendText(d)});return;}
+   throw 0;
+  }catch(e){
+   const a=document.createElement("a");a.href=d.posterUrl;a.download="poster.jpg";a.target="_blank";a.click();
+   try{await navigator.clipboard.writeText(sendText(d));}catch(_){}
+   alert("Poster download ho gaya aur write-up copy ho gaya — WhatsApp mein photo ke saath caption paste kar dein.");}};}
+const CALCS=[
+ ["emi","EMI Calculator",[["Loan amount ₹","amt",5000000],["Interest % / year","rate",8.5],["Years","yrs",20]],
+  v=>{const r=v.rate/1200,n=v.yrs*12,e=v.amt*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+   return `Monthly EMI: ₹${Math.round(e).toLocaleString("en-IN")}<br>Total interest: ₹${Math.round(e*n-v.amt).toLocaleString("en-IN")}<br>Total payment: ₹${Math.round(e*n).toLocaleString("en-IN")}`;}],
+ ["area","Area Calculator",[["Carpet sq.ft.","carpet",700],["Loading %","load",30]],
+  v=>{const bu=v.carpet*(1+v.load/100);return `Carpet: ${v.carpet} sq.ft. (${(v.carpet*0.092903).toFixed(1)} sq.m.)<br>Built-up approx: ${Math.round(bu)} sq.ft.<br>Saleable approx: ${Math.round(bu*1.1)} sq.ft.`;}],
+ ["rate","Rate / sq.ft.",[["Price ₹","price",10000000],["Area sq.ft.","area",1000]],
+  v=>`Rate: ₹${Math.round(v.price/v.area).toLocaleString("en-IN")} / sq.ft.`],
+ ["pprice","Property Price",[["Rate ₹/sq.ft.","rate",15000],["Area sq.ft.","area",800]],
+  v=>`Price: ₹${(v.rate*v.area).toLocaleString("en-IN")} (₹${(v.rate*v.area/100000).toFixed(2)} lakh)`],
+ ["land","Land Value",[["Plot sq.ft.","area",2000],["Rate ₹/sq.ft.","rate",5000]],
+  v=>`Land value: ₹${(v.area*v.rate).toLocaleString("en-IN")} (₹${(v.area*v.rate/100000).toFixed(2)} lakh)<br>${(v.area/43560).toFixed(3)} acre · ${(v.area/107639).toFixed(3)} hectare`],
+ ["yield","Rental Yield",[["Property price ₹","price",10000000],["Monthly rent ₹","rent",30000]],
+  v=>`Yearly rent: ₹${(v.rent*12).toLocaleString("en-IN")}<br>Gross yield: ${(v.rent*12/v.price*100).toFixed(2)}%`],
+ ["unit","Area Unit Converter",[["Value","val",1],["From (1=sq.ft,2=sq.m,3=acre,4=guntha,5=hectare)","from",3]],
+  v=>{const f={1:1,2:10.7639,3:43560,4:1089,5:107639};const sqft=v.val*(f[v.from]||1);
+   return `${sqft.toLocaleString("en-IN")} sq.ft.<br>${(sqft/10.7639).toFixed(2)} sq.m. · ${(sqft/43560).toFixed(4)} acre<br>${(sqft/1089).toFixed(2)} guntha · ${(sqft/107639).toFixed(4)} hectare`;}]
+];
+function renderCalc(){
+ $("#main").innerHTML=`<h2>${t("calc")}</h2><div class="calcGrid">`+
+  CALCS.map(([id,name])=>`<button class="calcTile" data-calc="${id}"><b>🧮 ${name}</b></button>`).join("")+"</div>";
+ document.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>openCalc(b.dataset.calc));}
+function showCalcList(){
+ modal(`<h3>🧮 ${t("calc")}</h3><div class="calcGrid">`+
+  CALCS.map(([id,name])=>`<button class="calcTile" data-calc="${id}"><b>${name}</b></button>`).join("")+
+  `</div><div class="row" style="margin-top:12px"><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ document.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>openCalc(b.dataset.calc));}
+function openCalc(id){
+ const [cid,name,fields,fn]=CALCS.find(c=>c[0]===id);
+ modal(`<h3>🧮 ${name}</h3>`+fields.map(([lab,k,def])=>`<label>${lab}</label><input id="cf_${k}" type="number" step="any" value="${def}">`).join("")+
+ `<div class="card" id="calcOut" style="margin-top:14px;font-size:17px"></div>
+ <div class="row"><button class="ghost" id="calcBack">← ${t("calc")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ const calc=()=>{const v={};fields.forEach(([lab,k])=>v[k]=parseFloat($("#cf_"+k).value)||0);
+  try{$("#calcOut").innerHTML=fn(v);}catch(e){$("#calcOut").textContent="—";}};
+ fields.forEach(([lab,k])=>$("#cf_"+k).oninput=calc);calc();
+ $("#calcBack").onclick=showCalcList;}
+function barList(entries,total){
+ const max=Math.max(1,...entries.map(e=>e[1]));
+ return entries.map(([k,v])=>`<div class="funnelRow"><span class="lab" style="width:170px">${esc(k)}</span>
+ <div class="bar"><i style="width:${v/max*100}%"></i></div>
+ <span class="val"><b>${v}</b> <span style="color:#2ecc9a">${total?Math.round(v/total*100):0}%</span></span></div>`).join("")||'<p class="muted">—</p>';}
+function groupCount(list,keyFn){const m={};list.forEach(x=>{const k=keyFn(x)||"—";m[k]=(m[k]||0)+1;});
+ return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
+function renderReports(){
+ const L=visLeads();let body="";
+ const tabs=[["source",t("bySource")],["project",t("byProject")],["executive",t("byExec")],["lost",t("lost")],["commission",t("commission")]];
+ if(reportKind==="source")body=`<div class="card"><h3>${t("bySource")}</h3>${barList(groupCount(L,l=>(l.data||{}).source),L.length)}</div>`;
+ else if(reportKind==="project")body=`<div class="card"><h3>${t("byProject")}</h3>${barList(groupCount(L,l=>(l.data||{}).propertyInterest||(l.data||{}).locationPref),L.length)}</div>`;
+ else if(reportKind==="lost"){const lost=L.filter(l=>l.stage==="lost");
+  body=`<div class="card"><h3>${t("lost")} (${lost.length})</h3>${barList(groupCount(lost,l=>(l.data||{}).lostReason||"Not recorded"),lost.length)}</div>`;}
+ else if(reportKind==="commission"){
+  const rows=taggings.map(x=>`<tr><td>${esc(x.developer)}</td><td>${esc(x.project_name)}</td><td>${esc(x.cp_code||"")}</td><td>${esc(x.commission||"")}</td><td>${esc(x.created_by||"")}</td></tr>`).join("");
+  body=`<div class="card"><h3>${t("commission")}</h3>${taggings.length?`<table><tr><th>Developer</th><th>Project</th><th>CP Code</th><th>Commission</th><th>By</th></tr>${rows}</table>`:'<p class="muted">Abhi koi tagging/commission entry nahi hai. Developer Tagging se entry karein.</p>'}</div>`;}
+ else{ // executive KPI
+  const users=["admin","tl","user1","user2","user3","user4","user5"];
+  body=`<div class="card" style="overflow:auto"><h3>${t("byExec")} — Team KPI</h3><table>
+  <tr><th>Executive</th><th>Assigned</th><th>Calls</th><th>Visits</th><th>Bookings</th><th>Conversion</th></tr>
+  ${users.map(u=>{const ul=L.filter(l=>l.assigned_username===u);
+   const calls=activities.filter(a=>a.username===u).length;
+   const visits=ul.filter(l=>["visit_scheduled","visit_done"].includes(l.stage)).length;
+   const bk=ul.filter(l=>l.stage==="booked").length;
+   return `<tr><td><b>${u.toUpperCase()}</b></td><td>${ul.length}</td><td>${calls}</td><td>${visits}</td><td>${bk}</td><td>${ul.length?Math.round(bk/ul.length*100):0}%</td></tr>`;}).join("")}
+  </table></div>
+  <div class="card"><h3>Stage-wise</h3>${barList(groupCount(L,l=>l.stage),L.length)}</div>`;}
+ $("#main").innerHTML=`<h2>${t("reports")}</h2><div class="row" style="margin-bottom:12px">`+
+  tabs.map(([k,s])=>`<button class="${reportKind===k?"":"ghost"} small" data-rep="${k}">${s}</button>`).join("")+`</div>`+body;
+ document.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{reportKind=b.dataset.rep;renderReports();renderNav();});}
+function renderTagging(){
+ const rows=taggings.map(x=>{const lead=leads.find(l=>l.id===x.lead_id);
+  return `<tr><td>${esc(lead?lead.name:x.lead_id||"")}</td><td>${esc(x.developer)}</td><td>${esc(x.project_name)}</td>
+  <td>${esc(x.tagged_at||"")}</td><td>${esc(x.cp_code||"")}</td><td>${esc(x.commission||"")}</td><td>${esc(x.created_by||"")}</td></tr>`;}).join("");
+ $("#main").innerHTML=`<h2>${t("tagging")} / CP Tagging</h2>
+ <div class="card"><h3>＋ New Tagging</h3><div class="filters">
+ <div><label>Customer (Lead)</label><select id="tgLead">${visLeads().map(l=>`<option value="${l.id}">${esc(l.name)} · ${esc(l.phone)}</option>`).join("")}</select></div>
+ <div><label>Developer</label><input id="tgDev" placeholder="Developer"></div>
+ <div><label>Project</label><input id="tgProj" list="projNames" placeholder="Project"><datalist id="projNames">${projects.map(p=>`<option value="${esc(p.data.name)}">`).join("")}</datalist></div>
+ <div><label>CP Code</label><input id="tgCp"></div>
+ <div><label>Commission</label><input id="tgComm" placeholder="₹ / %"></div>
+ <button id="tgSave" ${readOnly()?"disabled":""}>${t("save")}</button></div><p class="err" id="tgErr"></p></div>
+ <div class="card" style="overflow:auto">${taggings.length?`<table><tr><th>Customer</th><th>Developer</th><th>Project</th><th>Date</th><th>CP Code</th><th>Commission</th><th>By</th></tr>${rows}</table>`:'<p class="muted">Abhi koi tagging nahi hai.</p>'}</div>`;
+ $("#tgSave").onclick=async()=>{if(readOnly())return;try{
+  const [row]=await api("/rest/v1/taggings",{method:"POST",body:JSON.stringify({lead_id:+$("#tgLead").value,
+   developer:$("#tgDev").value,project_name:$("#tgProj").value,cp_code:$("#tgCp").value,
+   commission:$("#tgComm").value,created_by:me.username})});
+  taggings.unshift(row);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
+function renderTeam(){
+ const users=["admin","tl","user1","user2","user3","user4","user5"];
+ $("#main").innerHTML=`<h2>${t("team")}</h2><div class="card" style="overflow:auto"><table>
+ <tr><th>Name</th><th>User ID</th><th>Role</th><th>Leads</th></tr>
+ ${users.map(u=>{const p=profiles.find(x=>x.username===u)||{};
+  return `<tr><td><b>${esc(p.display_name||u.toUpperCase())}</b></td><td>${u}</td><td>${esc(p.role||"")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td></tr>`;}).join("")}
+ </table><p class="muted">Password bhool jayein to Admin reset kar sakta hai. Har user pehle login par apna password banata hai.</p></div>
+ <div class="card"><h3>Import / Export</h3><div class="row">
+ <button class="ghost" id="expCsv2">⬇ Export Leads CSV</button>
+ <label class="btn ghost" style="cursor:pointer">⬆ Import Leads CSV<input type="file" id="impCsv2" accept=".csv" class="hide"></label>
+ </div><p class="err" id="impMsg"></p></div>`;
+ $("#expCsv2").onclick=exportCsv;
+ $("#impCsv2").onchange=e=>importCsv(e.target.files[0]);}
 function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`;}
 function closeModal(){$("#modal").innerHTML="";}
 let deferredInstall=null;
