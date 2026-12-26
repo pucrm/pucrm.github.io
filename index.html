@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--side);border-top:1px solid var(--border);z-index:35;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
 #bottomNav button{flex:1;background:transparent;color:var(--text);border-radius:0;padding:14px 4px;white-space:nowrap;font-size:15px}
 #bottomNav button.on{background:var(--active);color:var(--accent)}
-#calcFab{bottom:78px}.modal{padding:8px}.sheet{margin:4px auto;border-radius:16px;min-height:calc(100% - 8px)}}
+#calcFab{top:10px;right:12px;bottom:auto}.modal{padding:8px}.sheet{margin:4px auto;border-radius:16px;min-height:calc(100% - 8px)}}
 aside{transition:width .25s ease,padding .25s ease}
 aside.collapsed{width:66px;padding:14px 7px;overflow-x:hidden}
 aside.collapsed .tag,aside.collapsed h5,aside.collapsed .navLabel,aside.collapsed .navCount{display:none}
@@ -118,7 +118,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
 <p class="err" id="liErr"></p><button id="liBtn" style="width:100%">Login</button>
-<p class="muted" id="liTag"></p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.2</p></div></div>
 
 <div id="app" class="hide">
 <div id="viewBanner" class="hide"></div>
@@ -143,12 +143,13 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
+const CRM_VERSION="PU CRM v1.2";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
 const $=s=>document.querySelector(s), esc=s=>rupee(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={en:{dash:"Dashboard",leads:"Leads",customers:"Customers",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
-hi:{dash:"डैशबोर्ड",leads:"लीड्स",customers:"ग्राहक",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
+const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
+hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
 const t=k=>T[lang][k]||k;
 const L=(en,hi)=>lang==="hi"?hi:en; const LL=L;
 const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क हुआ"],qualified:["Qualified","योग्य"],visit_scheduled:["Visit Scheduled","साइट विज़िट तय"],visit_done:["Visit Done","साइट विज़िट हो गई"],negotiation:["Negotiation","बातचीत चल रही है"],booked:["Booked","बुकिंग हो गई"],lost:["Lost","खो गई"],all:["All","सभी"]};
@@ -159,7 +160,7 @@ function applyStatic(){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
  set("liTitle",L(BRAND+" Login",BRAND+" लॉगिन"));
  set("liPwdLab",L("Password","पासवर्ड")); set("liBtn",L("Login","लॉगिन"));
- set("liTag",L("",""));
+ set("liTag",L("","")); set("liVer",CRM_VERSION);
  set("taglineM",L("",""));
  set("langLab",L("Language","भाषा")); set("viewAsLab",L("View as","इस रूप में देखें"));
  set("whoLab",L("Logged in","लॉगिन है")); set("installLab",L("App Install","ऐप इंस्टॉल करें"));
@@ -197,16 +198,17 @@ function customVars(primary,accent){
   calc1:accent,calc2:mix(accent,"#000000",0.35)};}
 const LIGHTV={bg:"#eef2f6",card:"#ffffff",side:"#ffffff",input:"#ffffff",surface2:"#e2eaf2",border:"#c3d2e2",border2:"#d7e2ee",text:"#14264a",muted:"#5a6d85",accent:"#0f7a6d",onAccent:"#ffffff",accent2:"#0f7a6d",active:"#d9f0ec",calc1:"#14b8a6",calc2:"#0f5e73"};
 const sysDark=()=>window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
-let themeName="navyTeal",customPair=null;
+let themeName="dark",customPair=null;
 function applyVars(v){const r=document.documentElement.style;
  Object.entries(v).forEach(([k,val])=>r.setProperty("--"+k,val));
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v.bg;}
 function applyTheme(name,pair){
- if(name==="custom"&&pair){themeName="custom";customPair=pair;applyVars(customVars(pair[0],pair[1]));}
+ if(name==="custom"&&(pair||customPair)){themeName="custom";customPair=pair||customPair;applyVars(customVars(customPair[0],customPair[1]));}
  else if(name==="dark"){themeName="dark";applyVars(THEMES.navyTeal.v);}
+ else if(name==="light"){themeName="light";applyVars(LIGHTV);}
  else if(name==="system"){themeName="system";applyVars(sysDark()?THEMES.navyTeal.v:LIGHTV);}
- else if(THEMES[name]){themeName=name;applyVars(THEMES[name].v);}
- else{themeName="navyTeal";applyVars(THEMES.navyTeal.v);}}
+ else if(THEMES[name]){themeName="custom";customPair=[THEMES[name].v.bg,THEMES[name].v.accent];applyVars(THEMES[name].v);}
+ else{themeName="dark";applyVars(THEMES.navyTeal.v);}}
 if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(themeName==="system")applyTheme("system");});
 function saveTheme(){const val=JSON.stringify({name:themeName,pair:customPair});
  localStorage.setItem("pu_theme",val);
@@ -236,7 +238,8 @@ $("#drawerBack").onclick=closeDrawer;
  const clamp=()=>{const r=fab.getBoundingClientRect();let x=Math.min(Math.max(4,r.left),innerWidth-r.width-4),y=Math.min(Math.max(4,r.top),innerHeight-r.height-4);
   fab.style.left=x+"px";fab.style.top=y+"px";fab.style.right="auto";fab.style.bottom="auto";};
  try{const pos=JSON.parse(localStorage.getItem("pu_calc_pos")||"null");
-  if(pos){fab.style.left=pos.x+"px";fab.style.top=pos.y+"px";fab.style.right="auto";fab.style.bottom="auto";requestAnimationFrame(clamp);}}catch(e){}
+  if(pos&&!(pos.x<90&&pos.y<100)){fab.style.left=pos.x+"px";fab.style.top=pos.y+"px";fab.style.right="auto";fab.style.bottom="auto";requestAnimationFrame(clamp);}
+  else if(pos)localStorage.removeItem("pu_calc_pos");}catch(e){}
  fab.addEventListener("pointerdown",e=>{const r=fab.getBoundingClientRect();
   drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};moved=false;
   fab.setPointerCapture(e.pointerId);fab.style.cursor="grabbing";});
@@ -275,14 +278,15 @@ function changePassword(){
  $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
- <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button></div>`;
+ <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button>
+ <p class="muted" style="text-align:center;font-size:12px;margin:10px 0 0">${CRM_VERSION}</p></div>`;
  $("#b").onclick=async()=>{const a=$("#np").value; if(a.length<8||a!==$("#np2").value){$("#e").textContent=L("Password must be 8+ characters and both must match.","पासवर्ड कम से कम 8 अक्षर का हो और दोनों एक जैसे हों।");return;}
   try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})});
    await api("/rest/v1/profiles?id=eq."+me.id,{method:"PATCH",body:JSON.stringify({must_change_password:false})});
    location.reload();}catch(e){$("#e").textContent=e.message;}};
 }
 function menuItems(){
- const items=[["main","dash"],["main","leads"],["main","customers"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
+ const items=[["main","dash"],["main","leads"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
   ["inventory","projects"],["inventory","builders"],["inventory","compare"]];
  if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
  items.push(["reports","team"]);
@@ -292,7 +296,7 @@ function goTab(k){closeDrawer();
  else tab=k;
  renderAll();window.scrollTo(0,0);}
 const BRAND="PU CRM"; /* temporary brand - change here to restore */
-const NAVICONS={dash:"🏠",leads:"👥",customers:"🤝",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",team:"⚙️"};
+const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",team:"⚙️"};
 let sbCollapsed=localStorage.getItem("pu_sidebar_collapsed")==="1";
 function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed",sbCollapsed);
  const lay=document.querySelector(".layout");if(lay)lay.classList.toggle("sbCollapsed",sbCollapsed);
@@ -355,8 +359,8 @@ function renderAll(){applyStatic();
  const roleLabel=me.role==="owner"?"Owner":me.role==="tl"?"TL":L("User","यूज़र");
  $("#who").textContent=`${me.display_name} · ${roleLabel} (${me.display_name}) · ${me.username}`;
  renderNav();
- ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,customers:renderCustomers,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
-   bookings:()=>renderStageList(["booked","negotiation"],t("bookings")),projects:renderProjects,builders:renderBuilders,
+ ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
+   bookings:renderBookings,projects:renderProjects,builders:renderBuilders,
    compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,team:renderTeam}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
@@ -522,14 +526,23 @@ function renderStageList(stages,title){
  $("#main").innerHTML=`<h2>${title}</h2><p class="muted">${list.length}</p>`+
   (list.map(leadRow).join("")||`<div class="card">${empty}</div>`);
  bindLeadRows($("#main"));}
-function renderCustomers(){
+function renderBookings(){
  const booked=visLeads().filter(l=>l.stage==="booked");
- const phones={};visLeads().forEach(l=>{const k=digits(l.phone).slice(-10);phones[k]=(phones[k]||0)+1;});
- $("#main").innerHTML=`<h2>${t("customers")}</h2>`+(booked.length?booked.map(l=>{const d=l.data||{};
+ const nego=visLeads().filter(l=>l.stage==="negotiation");
+ const phones={};visLeads().forEach(l=>{const k=digits(l.phone).slice(-10);if(k)phones[k]=(phones[k]||0)+1;});
+ const card=l=>{const d=l.data||{};
   const repeat=phones[digits(l.phone).slice(-10)]>1;
-  return `<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> ${repeat?`<span class="badge">${L("Repeat customer","दोबारा ग्राहक")}</span>`:""}
-  <div class="muted">${esc(l.phone)} · ${esc(d.propertyInterest||d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(l.assigned_username)}</div></div>`;}).join("")
-  :`<div class="card"><h3>${L("No bookings yet","अभी कोई बुकिंग नहीं है")}</h3><p class="muted">${L("When a lead reaches the booked stage, that customer will appear here — with project, amount and date. Focus the team on site visits and follow-ups.","जब कोई लीड बुकिंग की स्थिति पर पहुँचेगी, वह ग्राहक यहाँ दिखेगा — प्रोजेक्ट, राशि और तारीख़ के साथ। टीम का ध्यान साइट विज़िट और फॉलो-अप पर रखें।")}</p></div>`);
+  const amtRaw=String(d.bookingAmount||d.amount||d.budget||"").trim();
+  const amt=amtRaw?(/^\d/.test(amtRaw)?"₹"+amtRaw:amtRaw):"";
+  const dtRaw=d.bookedAt||d.bookingDate||l.updated_at||d.createdAt||"";
+  const dt=dtRaw?new Date(dtRaw).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+  const proj=d.propertyInterest||d.projectName||d.locationPref||"";
+  return `<div class="card lead" data-lead="${l.id}"><b>${esc(l.name)}</b> <span class="badge">${stageLab("booked")}</span> ${repeat?`<span class="badge">${L("Repeat customer","दोबारा ग्राहक")}</span>`:""}
+  <div class="muted">${esc(l.phone)}${proj?" · "+esc(proj):""}${amt?" · "+esc(amt):""}${dt?" · "+esc(dt):""} · ${esc(l.assigned_username)}</div></div>`;};
+ $("#main").innerHTML=`<h2>${t("bookings")}</h2><p class="muted">${booked.length}</p>`+
+  (booked.length?booked.map(card).join("")
+  :`<div class="card"><h3>${L("No bookings yet","अभी कोई बुकिंग नहीं है")}</h3><p class="muted">${L("When a lead is booked, that customer will appear here — with project, amount and date.","जब कोई लीड बुक होगी, वह ग्राहक यहाँ दिखेगा — प्रोजेक्ट, राशि और तारीख़ के साथ।")}</p></div>`)+
+  (nego.length?`<h3>${stageLab("negotiation")}</h3>`+nego.map(leadRow).join(""):"");
  bindLeadRows($("#main"));}
 function renderFollow(){
  const todayStr=new Date().toDateString();
@@ -771,15 +784,16 @@ function renderTagging(){
 function renderTeam(){
  const users=["admin","tl","user1","user2","user3","user4","user5"];
  $("#main").innerHTML=`<h2>${t("team")}</h2>
+ <p class="muted"><span class="badge">${CRM_VERSION}</span></p>
  <div class="card"><h3>🎨 ${L("Theme","थीम")}</h3>
- <p class="muted">${L("Pick a two-color theme. It applies instantly and is remembered for your login.","दो रंगों की थीम चुनें। तुरंत लागू होगी और आपके लॉगिन के लिए याद रहेगी।")}</p>
- <div class="themeGrid">${[["dark",L("Dark","डार्क"),"#0b1220","#14b8a6"],["system",L("System (phone setting)","सिस्टम (फ़ोन की सेटिंग)"),"#f4f6f9","#0b1220"]].map(([k,nm,a,b])=>
+ <p class="muted">${L("Pick a theme. It applies instantly and is remembered for your login.","थीम चुनें। तुरंत लागू होगी और आपके लॉगिन के लिए याद रहेगी।")}</p>
+ <div class="themeGrid">${[["system",L("System (phone setting)","सिस्टम (फ़ोन की सेटिंग)"),"#f4f6f9","#0b1220"],["light",L("Light","हल्की (Light)"),"#eef2f6","#0f7a6d"],["dark",L("Dark","डार्क"),"#0b1220","#14b8a6"]].map(([k,nm,a,b])=>
   `<button class="themeTile ${themeName===k?"on":""}" data-theme="${k}">
    <span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>
-   <div style="margin-top:6px"><b>${nm}</b></div></button>`).join("")}${Object.entries(THEMES).map(([k,th])=>
-  `<button class="themeTile ${themeName===k?"on":""}" data-theme="${k}">
-   <span class="sw" style="background:${th.v.bg}"></span><span class="sw" style="background:${th.v.accent}"></span>
-   <div style="margin-top:6px"><b>${L(th.n[0],th.n[1])}</b></div></button>`).join("")}</div>
+   <div style="margin-top:6px"><b>${nm}</b></div></button>`).join("")}
+  <button class="themeTile ${themeName==="custom"?"on":""}" id="thCustomTile">
+   <span class="sw" style="background:${customPair?customPair[0]:"#0b2a4a"}"></span><span class="sw" style="background:${customPair?customPair[1]:"#14b8a6"}"></span>
+   <div style="margin-top:6px"><b>${L("Custom colour","अपना रंग")}</b></div></button></div>
  <h4>${L("Custom colors","अपने रंग चुनें")}</h4>
  <div class="filters">
  <div><label>${L("Primary color","मुख्य रंग")}</label><input type="color" id="thPri" value="${customPair?customPair[0]:"#0b2a4a"}">
@@ -804,6 +818,7 @@ function renderTeam(){
   ce.oninput=()=>{he.value=ce.value;};he.onchange=()=>{if(/^#[0-9a-fA-F]{6}$/.test(he.value))ce.value=he.value;};};
  syncC("#thPri","#thPriHex");syncC("#thAcc","#thAccHex");
  const tc=$("#thCustom"); if(tc)tc.onclick=()=>{applyTheme("custom",[$("#thPri").value,$("#thAcc").value]);saveTheme();renderTeam();};
+ const tt=$("#thCustomTile"); if(tt)tt.onclick=()=>{applyTheme("custom",[$("#thPri").value,$("#thAcc").value]);saveTheme();renderTeam();};
  const cp=$("#chPwd2"); if(cp)cp.onclick=changePasswordModal;
  const ex=$("#expCsv2"); if(ex)ex.onclick=exportCsv;
  const im=$("#impCsv2"); if(im)im.onchange=e=>importCsv(e.target.files[0]);}
