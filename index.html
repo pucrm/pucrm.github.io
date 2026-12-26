@@ -241,8 +241,14 @@ aside.collapsed .newLead{padding:8px 11px;margin:0 auto 12px}
 .srcBtns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
 .srcBtns button{padding:7px 13px;font-size:13px}
 .srcBtns button.sel{outline:3px solid var(--accent);font-weight:800}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px!important;height:24px;min-width:24px;padding:0!important;margin:0;border:2px solid var(--muted,#8a94a6);border-radius:6px;background:var(--input,#fff);cursor:pointer;position:relative;vertical-align:middle;flex:none}
+input[type=checkbox]:checked{background:#0d9488;border-color:#0d9488}
+input[type=checkbox]:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:900;line-height:1}
+input[type=checkbox]:indeterminate{background:#0d9488;border-color:#0d9488}
+input[type=checkbox]:indeterminate::after{content:"–";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:900;line-height:1}
+input[type=checkbox]:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
 </style></head><body>
-<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.8</span></span></div>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
@@ -250,7 +256,7 @@ aside.collapsed .newLead{padding:8px 11px;margin:0 auto 12px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v2.8</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v2.9</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -259,7 +265,7 @@ aside.collapsed .newLead{padding:8px 11px;margin:0 auto 12px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.8</span></span></div><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button><span id="calcSlotM" style="width:78px;height:40px;flex:none"></span></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button><span id="calcSlotM" style="width:78px;height:40px;flex:none"></span></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -280,7 +286,7 @@ aside.collapsed .newLead{padding:8px 11px;margin:0 auto 12px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v2.8";
+const CRM_VERSION="PU CRM v2.9";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -610,7 +616,7 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.8</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button>
@@ -645,7 +651,7 @@ function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove(
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.designation||(me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior Team Leader":me.role==="tl"?"Team Leader":L("Executive","एग्ज़ीक्यूटिव"));
- let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.8</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row" style="flex-wrap:nowrap;justify-content:space-between;align-items:stretch;margin-top:10px"><button id="drawerAtt" class="attTop ${attStatus(myAtt)[0]}" style="flex:1 1 0;min-height:44px;justify-content:center;white-space:normal;text-align:center" title="${t("attendance")}">🕐 ${t("attendance")}<span class="dot"></span></button>
  <button class="dNew" id="drawerNewLead" style="flex:1 1 0;margin:0;min-height:44px">➕ ${t("newLead")}</button></div>`;
@@ -669,7 +675,7 @@ function renderDrawer(){
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.8</span></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -854,7 +860,7 @@ function renderLeads(){
  const draw=()=>{const q=leadQ.toLowerCase();
   curList=LV.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!leadPri||l.priority===leadPri)&&(!q||JSON.stringify(l).toLowerCase().includes(q)))
    .sort((a,b)=>String((b.data||{}).createdAt||b.updated_at||"").localeCompare(String((a.data||{}).createdAt||a.updated_at||""))||b.id-a.id);
-  $("#llist").innerHTML=`<p class="muted">${curList.length} ${L("leads","लीड्स")}</p>`+curList.map(l=>leadRow(l,{bulk:owner})).join("");bindLeadRows($("#llist"));};
+  $("#llist").innerHTML=`<p class="muted">${curList.length} ${L("leads","लीड्स")}</p>`+curList.map(l=>leadRow(l,{bulk:owner})).join("");bindLeadRows($("#llist"));const _ba=$("#bulkAll");if(_ba){const sel=curList.filter(l=>bulkSel.has(l.id)).length;_ba.checked=curList.length>0&&sel===curList.length;_ba.indeterminate=sel>0&&sel<curList.length;}};
  $("#lq").oninput=e=>{leadQ=e.target.value;draw();};
  $("#ls").onchange=e=>{leadStage=e.target.value;draw();};
  $("#addLead").onclick=()=>{if(readOnly())return alert(t("readOnly"));addLeadForm();};
@@ -883,7 +889,7 @@ function renderRecycle(){
  <div class="row" style="align-items:center"><label style="margin:0">${L("Auto-empty after","अपने आप खाली हो")}</label>
  <select id="recDays" style="width:auto">${[30,60,90,120].map(d=>`<option value="${d}" ${d===recycleDays?"selected":""}>${d} ${L("days","दिन")}</option>`).join("")}</select></div>
  <div class="row" style="margin-top:10px;align-items:center">
-  <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="recAll" style="width:20px;height:20px"> <b>${L("Select all","सभी चुनें")}</b></label>
+  <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="recAll" ${del.length&&del.every(l=>recycleSel.has(l.id))?"checked":""} style="width:24px;height:24px"> <b>${L("Select all","सभी चुनें")}</b></label>
   <button class="small" id="recRestore" ${recycleSel.size?"":"disabled"}>♻️ ${L("Restore selected","चुनी हुई वापस लाएँ")} (${recycleSel.size})</button>
   <button class="small" id="recPerm" ${recycleSel.size?"":"disabled"} style="background:#c0392b;color:#fff">🗑 ${L("Delete forever","हमेशा के लिए हटाएँ")} (${recycleSel.size})</button>
   ${del.length?`<button class="small ghost" id="recEmpty" style="color:#c0392b">🧹 ${L("Empty whole bin","पूरा bin खाली करें")} (${del.length})</button>`:""}
@@ -2011,7 +2017,7 @@ async function openCallerPage(token){
  $("#login").classList.add("hide");$("#app").classList.add("hide");
  const page=$("#callerPage");page.classList.remove("hide");
  page.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:16px">
-  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.8</span></span></div>
+  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div>
   <div id="callerBody"><p class="muted" style="text-align:center">${L("Loading your calling list…","आपकी calling list आ रही है…")}</p></div></div>`;
  try{
   const j=await api("/rest/v1/rpc/caller_get_leads",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({p_token:callerToken})});
