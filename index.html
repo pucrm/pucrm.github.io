@@ -118,8 +118,12 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
 <p class="err" id="liErr"></p><button id="liBtn" style="width:100%">Login</button>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.2</p></div></div>
+<div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
+<label id="liCallerLab">Outside caller code</label>
+<div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v1.4</p></div></div>
 
+<div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
 <div id="viewBanner" class="hide"></div>
 <div class="layout">
@@ -143,13 +147,13 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.3";
+const CRM_VERSION="PU CRM v1.4";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
 const $=s=>document.querySelector(s), esc=s=>rupee(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare",alog:"Activity Log"},
-hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें",alog:"गतिविधि लॉग (Activity Log)"}};
+const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare",alog:"Activity Log",callers:"Outside Callers"},
+hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें",alog:"गतिविधि लॉग (Activity Log)",callers:"बाहर के Caller"}};
 const t=k=>T[lang][k]||k;
 const L=(en,hi)=>lang==="hi"?hi:en; const LL=L;
 const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क हुआ"],qualified:["Qualified","योग्य"],visit_scheduled:["Visit Scheduled","साइट विज़िट तय"],visit_done:["Visit Done","साइट विज़िट हो गई"],negotiation:["Negotiation","बातचीत चल रही है"],booked:["Booked","बुकिंग हो गई"],lost:["Lost","खो गई"],all:["All","सभी"]};
@@ -160,7 +164,7 @@ function applyStatic(){
  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
  set("liTitle",L(BRAND+" Login",BRAND+" लॉगिन"));
  set("liPwdLab",L("Password","पासवर्ड")); set("liBtn",L("Login","लॉगिन"));
- set("liTag",L("","")); set("liVer",CRM_VERSION);
+ set("liTag",L("","")); set("liCallerLab",L("Outside caller code","बाहर के caller का कोड")); set("callerCodeBtn",L("Open","खोलें")); set("liVer",CRM_VERSION);
  set("taglineM",L("",""));
  set("langLab",L("Language","भाषा")); set("viewAsLab",L("View as","इस रूप में देखें"));
  set("whoLab",L("Logged in","लॉगिन है")); set("installLab",L("App Install","ऐप इंस्टॉल करें"));
@@ -305,14 +309,14 @@ function menuItems(){
  const items=[["main","dash"],["main","leads"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
   ["inventory","projects"],["inventory","builders"],["inventory","compare"]];
  if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
- items.push(["reports","alog"],["reports","team"]);
+ if(me.role==="owner")items.push(["reports","callers"]); items.push(["reports","alog"],["reports","team"]);
  return items;}
 function goTab(k){closeDrawer();
  if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
 const BRAND="PU CRM"; /* temporary brand - change here to restore */
-const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",alog:"🕘",team:"⚙️"};
+const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",alog:"🕘",callers:"🔗",team:"⚙️"};
 let sbCollapsed=localStorage.getItem("pu_sidebar_collapsed")==="1";
 function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed",sbCollapsed);
  const lay=document.querySelector(".layout");if(lay)lay.classList.toggle("sbCollapsed",sbCollapsed);
@@ -377,7 +381,7 @@ function renderAll(){applyStatic();
  renderNav();
  ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
    bookings:renderBookings,projects:renderProjects,builders:renderBuilders,
-   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,team:renderTeam}[tab]||renderDash)();
+   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,callers:renderCallers,team:renderTeam}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
  <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
@@ -809,7 +813,7 @@ function renderTagging(){
   taggings.unshift(row);logAct("tagging",$("#tgDev").value+" · "+$("#tgProj").value,leads.find(x=>x.id===row.lead_id),$("#tgProj").value);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
 
 let alogF={user:"all",period:"mtd",from:"",to:"",type:"all",q:""}, alogRows=[];
-const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"]};
+const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"],caller_open:["Outside caller opened link","बाहर के caller ने link खोला"],caller_link:["Caller link","Caller link"]};
 const alogLab=k=>ALOG_TYPES[k]?L(ALOG_TYPES[k][0],ALOG_TYPES[k][1]):k;
 function alogRange(){const now=new Date(),iso=d=>d.toISOString();
  const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1020,6 +1024,188 @@ function editProjectForm(p){
    projects.push(row);p=row;}
   closeModal();renderAll();projectDetail(p.id);
  }catch(e){$("#ep_err").textContent=e.message;}};}
+
+/* ===== v1.4 Outside Caller Links ===== */
+let callerShares=[];
+const callerLink=s=>location.origin+location.pathname+"?caller="+s.token;
+const randHex=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,"0")).join("");};
+const randCode=()=>{const ch="ABCDEFGHJKMNPQRSTUVWXYZ23456789";const a=new Uint8Array(8);crypto.getRandomValues(a);return[...a].map(x=>ch[x%ch.length]).join("");};
+function leadPickerHtml(selected,q){
+ const sel=new Set((selected||[]).map(Number));
+ const list=leads.filter(l=>!q||JSON.stringify(l).toLowerCase().includes(q.toLowerCase()));
+ return `<div style="max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:8px">`+
+  (list.map(l=>{const d=l.data||{};return `<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--border2);color:var(--text);font-size:14px;margin:0">
+   <input type="checkbox" class="csLead" value="${l.id}" ${sel.has(l.id)?"checked":""} style="width:auto;margin-top:3px">
+   <span><b>${esc(l.name)}</b> · ${esc(l.phone)}<br><span class="muted">${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(stageLab(l.stage))} · ${esc(priLab(l.priority))} · ${esc(l.assigned_username)}</span></span></label>`;}).join("")
+  ||`<p class="muted">${L("No leads found.","कोई लीड नहीं मिली।")}</p>`)+`</div>`;}
+const pickedLeads=root=>[...root.querySelectorAll(".csLead:checked")].map(x=>+x.value);
+async function renderCallers(){
+ if(me.role!=="owner"){$("#main").innerHTML=`<div class="card">${L("Only Admin can manage outside caller links.","बाहर के caller के link सिर्फ़ Admin बना सकता है।")}</div>`;return;}
+ $("#main").innerHTML=`<h2>🔗 ${t("callers")}</h2>
+ <p class="muted">${L("Give an outside caller a link with chosen leads only. No CRM login, no other data. Every update shows here on the lead and in Activity Log with the caller's name.","बाहर के caller को सिर्फ़ चुनी हुई leads का link दें। CRM login नहीं मिलेगा, बाकी data नहीं दिखेगा। हर update lead पर और Activity Log में caller के नाम से दिखेगा।")}</p>
+ <div class="card"><h3>➕ ${L("New caller link","नया caller link")}</h3>
+  <div class="filters">
+   <div><label>${L("Caller name","Caller का नाम")}</label><input id="csName" placeholder="${L("e.g. Ramesh (outside caller)","जैसे Ramesh (बाहर का caller)")}"></div>
+   <div><label>${L("Link valid for (days, 1–30)","Link कितने दिन चले (1–30)")}</label><input id="csDays" type="number" min="1" max="30" value="7"></div>
+   <div><label>${L("Search leads","Leads खोजें")}</label><input id="csQ" placeholder="${t("search")}"></div>
+  </div>
+  <div class="row" style="margin:10px 0"><button class="ghost small" id="csAll">${L("Select all shown","दिख रही सभी चुनें")}</button>
+  <button class="ghost small" id="csNone">${L("Clear","साफ़ करें")}</button>
+  <span class="muted" id="csCount"></span></div>
+  <div id="csPicker">${leadPickerHtml([],"")}</div>
+  <p class="err" id="csErr"></p>
+  <button id="csCreate" ${readOnly()?"disabled":""}>🔗 ${L("Create link","Link बनाएँ")}</button>
+  <div id="csMade"></div></div>
+ <div id="csList"><p class="muted">${L("Loading…","लोड हो रहा है…")}</p></div>`;
+ const updCount=()=>{const vis=[...$("#csPicker").querySelectorAll(".csLead")].map(x=>+x.value);const n=new Set([...csCur.filter(id=>!vis.includes(id)),...pickedLeads($("#csPicker"))]).size;$("#csCount").textContent=n+" "+L("leads selected","leads चुनीं");};
+ $("#csPicker").onchange=updCount; updCount();
+ let csCur=[];
+ $("#csPicker").addEventListener("change",()=>{const vis=[...$("#csPicker").querySelectorAll(".csLead")].map(x=>+x.value);
+  csCur=[...new Set([...csCur.filter(id=>!vis.includes(id)),...pickedLeads($("#csPicker"))])];});
+ $("#csQ").oninput=e=>{$("#csPicker").innerHTML=leadPickerHtml(csCur,e.target.value);updCount();};
+ $("#csAll").onclick=()=>{$("#csPicker").querySelectorAll(".csLead").forEach(x=>x.checked=true);$("#csPicker").dispatchEvent(new Event("change"));updCount();};
+ $("#csNone").onclick=()=>{csCur=[];$("#csPicker").querySelectorAll(".csLead").forEach(x=>x.checked=false);updCount();};
+ $("#csCreate").onclick=async()=>{if(readOnly())return;
+  const name=$("#csName").value.trim(), days=Math.min(30,Math.max(1,+$("#csDays").value||7));
+  const _vis=[...$("#csPicker").querySelectorAll(".csLead")].map(x=>+x.value);const ids=[...new Set([...csCur.filter(id=>!_vis.includes(id)),...pickedLeads($("#csPicker"))])];
+  if(!name){$("#csErr").textContent=L("Write the caller's name.","Caller का नाम लिखें।");return;}
+  if(!ids.length){$("#csErr").textContent=L("Choose at least one lead.","कम से कम एक lead चुनें।");return;}
+  try{const [row]=await api("/rest/v1/caller_shares",{method:"POST",body:JSON.stringify({
+    token:randHex(20),code:randCode(),caller_name:name,lead_ids:ids,
+    expires_at:new Date(Date.now()+days*864e5).toISOString(),created_by:me.username})});
+   callerShares.unshift(row);logAct("caller_link","created for "+name+" ("+ids.length+" leads, "+days+" days)");
+   $("#csMade").innerHTML=shareBox(row);bindShareBox($("#csMade"),row);drawShares();
+  }catch(e){$("#csErr").textContent=e.message;}};
+ try{callerShares=await api("/rest/v1/caller_shares?select=*&order=created_at.desc");}catch(e){callerShares=[];}
+ drawShares();
+}
+function shareBox(s){
+ return `<div class="card" style="border:2px solid rgba(45,212,191,.55);margin-top:12px">
+  <b>${esc(s.caller_name)}</b> · ${(s.lead_ids||[]).length} ${L("leads","leads")} · ${L("Code","कोड")}: <b>${esc(s.code)}</b><br>
+  <span class="muted" style="word-break:break-all">${esc(callerLink(s))}</span>
+  <div class="row" style="margin-top:8px"><button class="small" data-copy-link>📋 ${L("Copy link","Link कॉपी करें")}</button>
+  <a class="btn wa" target="_blank" href="https://wa.me/?text=${encodeURIComponent(L("Your calling list: ","आपकी calling list: ")+callerLink(s))}">WhatsApp</a></div></div>`;}
+function bindShareBox(root,s){const b=root.querySelector("[data-copy-link]");if(b)b.onclick=()=>copyText(callerLink(s),b);}
+function drawShares(){
+ const el=$("#csList"); if(!el)return;
+ el.innerHTML=`<h3>${L("Caller links","Caller links")} (${callerShares.length})</h3>`+
+ (callerShares.map(s=>{const exp=new Date(s.expires_at), dead=!s.active||exp<new Date();
+  return `<div class="card" data-share="${s.id}">
+   <b>${esc(s.caller_name)}</b> <span class="badge ${dead?"warn":""}">${!s.active?L("Stopped","बंद है"):exp<new Date()?L("Expired","समय ख़त्म"):L("Active","चालू है")}</span>
+   <div class="muted">${(s.lead_ids||[]).length} ${L("leads","leads")} · ${L("Code","कोड")} <b>${esc(s.code)}</b> ·
+   ${L("Valid till","कब तक चलेगा")} ${exp.toLocaleString("en-IN")}${s.last_used_at?" · "+L("Last used","आख़िरी बार इस्तेमाल")+" "+new Date(s.last_used_at).toLocaleString("en-IN"):""}</div>
+   <div class="muted" style="word-break:break-all">${esc(callerLink(s))}</div>
+   <div class="row" style="margin-top:10px">
+    <button class="small" data-act="copy">📋 ${L("Copy link","Link कॉपी")}</button>
+    <button class="small ghost" data-act="toggle">${s.active?"⛔ "+L("Stop link","Link बंद करें"):"▶️ "+L("Start link","Link चालू करें")}</button>
+    <button class="small ghost" data-act="leads">👥 ${L("Change leads","Leads बदलें")}</button>
+    <button class="small ghost" data-act="extend">📅 ${L("Extend 7 days","7 दिन बढ़ाएँ")}</button>
+    <button class="small ghost" data-act="regen">🔄 ${L("New link","नया link")}</button>
+    <button class="small ghost" data-act="del">🗑️ ${L("Delete","हटाएँ")}</button>
+   </div></div>`;}).join("")||`<div class="card">${L("No caller links yet.","अभी कोई caller link नहीं है।")}</div>`);
+ el.querySelectorAll("[data-share]").forEach(card=>{
+  const s=callerShares.find(x=>x.id===card.dataset.share);
+  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{
+   if(readOnly())return alert(t("readOnly"));
+   const act=b.dataset.act;
+   try{
+    if(act==="copy")return copyText(callerLink(s),b);
+    if(act==="toggle"){const [row]=await api("/rest/v1/caller_shares?id=eq."+s.id,{method:"PATCH",body:JSON.stringify({active:!s.active,updated_at:new Date().toISOString()})});
+     Object.assign(s,row);logAct("caller_link",(s.active?"started":"stopped")+" for "+s.caller_name);}
+    else if(act==="extend"){const base=Math.max(Date.now(),new Date(s.expires_at).getTime());
+     const [row]=await api("/rest/v1/caller_shares?id=eq."+s.id,{method:"PATCH",body:JSON.stringify({expires_at:new Date(base+7*864e5).toISOString(),active:true,updated_at:new Date().toISOString()})});
+     Object.assign(s,row);logAct("caller_link","extended 7 days for "+s.caller_name);}
+    else if(act==="regen"){if(!confirm(L("Make a new link? The old link/code will stop working.","नया link बनाएँ? पुराना link/code बंद हो जाएगा।")))return;
+     const [row]=await api("/rest/v1/caller_shares?id=eq."+s.id,{method:"PATCH",body:JSON.stringify({token:randHex(20),code:randCode(),active:true,updated_at:new Date().toISOString()})});
+     Object.assign(s,row);logAct("caller_link","new link for "+s.caller_name);}
+    else if(act==="del"){if(!confirm(L("Delete this caller link?","यह caller link हटा दें?")))return;
+     await api("/rest/v1/caller_shares?id=eq."+s.id,{method:"DELETE"});
+     callerShares=callerShares.filter(x=>x.id!==s.id);logAct("caller_link","deleted for "+s.caller_name);}
+    else if(act==="leads"){editShareLeads(s);return;}
+    drawShares();
+   }catch(e){alert(e.message);}});});
+}
+function editShareLeads(s){
+ modal(`<h3>👥 ${L("Leads for","Leads —")} ${esc(s.caller_name)}</h3>
+ <label>${L("Search leads","Leads खोजें")}</label><input id="esQ" placeholder="${t("search")}">
+ <div id="esPicker" style="margin-top:10px">${leadPickerHtml(s.lead_ids,"")}</div>
+ <p class="err" id="esErr"></p>
+ <div class="row"><button id="esSave">${t("save")}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ let cur=[...(s.lead_ids||[]).map(Number)];
+ $("#esPicker").onchange=()=>{const vis=[...$("#esPicker").querySelectorAll(".csLead")].map(x=>+x.value);
+  cur=[...new Set([...cur.filter(id=>!vis.includes(id)),...pickedLeads($("#esPicker"))])];};
+ $("#esQ").oninput=e=>{$("#esPicker").innerHTML=leadPickerHtml(cur,e.target.value);};
+ $("#esSave").onclick=async()=>{try{
+   const vis=[...$("#esPicker").querySelectorAll(".csLead")].map(x=>+x.value);
+   const all=[...new Set([...cur.filter(id=>!vis.includes(id)),...pickedLeads($("#esPicker"))])];
+   const [row]=await api("/rest/v1/caller_shares?id=eq."+s.id,{method:"PATCH",body:JSON.stringify({lead_ids:all,updated_at:new Date().toISOString()})});
+   Object.assign(s,row);logAct("caller_link","leads changed for "+s.caller_name+" ("+all.length+")");
+   closeModal();drawShares();}catch(e){$("#esErr").textContent=e.message;}};
+}
+/* Outside caller page (no CRM login) */
+let callerToken="", callerData=null;
+async function openCallerPage(token){
+ callerToken=String(token||"").trim();
+ $("#login").classList.add("hide");$("#app").classList.add("hide");
+ const page=$("#callerPage");page.classList.remove("hide");
+ page.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:16px">
+  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="puName"><b>CRM</b></span></div>
+  <div id="callerBody"><p class="muted" style="text-align:center">${L("Loading your calling list…","आपकी calling list आ रही है…")}</p></div></div>`;
+ try{
+  const j=await api("/rest/v1/rpc/caller_get_leads",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({p_token:callerToken})});
+  if(!j||j.error)throw new Error("invalid");
+  callerData=j;drawCallerPage();
+ }catch(e){
+  $("#callerBody").innerHTML=`<div class="card" style="text-align:center"><h3>⛔ ${L("This link is not working","यह link काम नहीं कर रहा")}</h3>
+  <p class="muted">${L("The link may have expired or been stopped. Please ask for a new link.","Link का समय ख़त्म हो गया होगा या बंद कर दिया गया होगा। नया link माँग लें।")}</p></div>`;}
+}
+function drawCallerPage(){
+ const j=callerData, acts=j.activities||[];
+ $("#callerBody").innerHTML=`
+  <div class="card"><h3 style="margin:4px 0">📞 ${L("Calling list","Calling list")} — ${esc(j.caller_name)}</h3>
+  <p class="muted">${(j.leads||[]).length} ${L("leads","leads")} · ${L("Link valid till","Link कब तक चलेगा")} ${new Date(j.expires_at).toLocaleString("en-IN")}</p>
+  <div class="row"><button class="small ${lang==="en"?"":"ghost"}" id="cLangEn">English</button>
+  <button class="small ${lang==="hi"?"":"ghost"}" id="cLangHi">हिंदी</button>
+  <button class="small ghost" id="cReload">🔄 ${L("Refresh","ताज़ा करें")}</button></div></div>
+  ${(j.leads||[]).map(l=>{const mine=acts.filter(a=>a.lead_id===l.id);
+   return `<div class="card" data-clead="${l.id}">
+   <b style="font-size:17px">${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(priLab(l.priority))}</span>
+   <span class="badge">${esc(stageLab(l.stage))}</span>
+   <div class="muted">${esc(l.phone)}${l.area?" · "+esc(l.area):""}${l.budget?" · "+esc(l.budget):""}${l.next_followup?" · "+L("Next","अगला")+" "+esc(String(l.next_followup).replace("T"," ")):""}</div>
+   <div class="row" style="margin:10px 0"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
+   <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
+   <a class="btn ghost" href="sms:${digits(l.phone)}">SMS</a></div>
+   <label>${t("outcome")}</label><select class="cOc">${[["Connected","बात हो गई"],["No answer","फोन नहीं उठा"],["Busy","व्यस्त"],["Wrong number","गलत नंबर"],["Site visit fixed","साइट विज़िट तय"],["Site visit done","साइट विज़िट हो गई"],["Callback later","बाद में कॉल करें"],["Not interested","रुचि नहीं है"]].map(([v,h])=>`<option value="${v}">${L(v,h)}</option>`).join("")}</select>
+   <div class="filters">
+    <div><label>${t("status")}</label><select class="cSt">${["new","contacted","qualified","visit_scheduled","visit_done","negotiation","lost"].map(s=>`<option value="${s}" ${s===l.stage?"selected":""}>${stageLab(s)}</option>`).join("")}</select></div>
+    <div><label>${L("Priority","प्राथमिकता")}</label><select class="cPri">${["hot","warm","cold"].map(s=>`<option value="${s}" ${s===l.priority?"selected":""}>${priLab(s)}</option>`).join("")}</select></div>
+    <div><label>${t("next")}</label><input class="cNf" type="datetime-local" value="${esc(String(l.next_followup||"").slice(0,16))}"></div>
+    <div><label>${L("Site visit date/time","साइट विज़िट की तारीख़/समय")}</label><input class="cVisit" type="datetime-local" value="${esc(String(l.visit_at||"").slice(0,16))}"></div>
+   </div>
+   <label>${L("Lost reason (if lost)","खोने का कारण (अगर lost हो)")}</label><input class="cLost" value="${esc(l.lost_reason||"")}" placeholder="${L("e.g. budget, bought elsewhere","जैसे बजट, कहीं और ले लिया")}">
+   <label>${L("Note — what was talked","नोट — क्या बात हुई")}</label><textarea class="cNote" rows="2"></textarea>
+   <p class="err cErr"></p>
+   <button class="cSave">💾 ${L("Save update","Update सेव करें")}</button>
+   ${mine.length?`<h4>${L("Your past updates","आपके पिछले update")}</h4>`+mine.slice(0,5).map(a=>`<div class="muted" style="margin-bottom:6px"><b>${esc(a.outcome||"")}</b> · ${new Date(a.created_at).toLocaleString("en-IN")}${a.discussion?"<br>"+esc(a.discussion):""}${a.feedback?"<br>"+esc(a.feedback):""}</div>`).join(""):""}
+  </div>`;}).join("")||`<div class="card">${L("No leads in this link yet.","इस link में अभी कोई lead नहीं है।")}</div>`}`;
+ $("#cLangEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);drawCallerPage();};
+ $("#cLangHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);drawCallerPage();};
+ $("#cReload").onclick=()=>openCallerPage(callerToken);
+ document.querySelectorAll("[data-clead]").forEach(card=>{
+  card.querySelector(".cSave").onclick=async ev=>{
+   const btn=ev.target;btn.disabled=true;
+   try{const j2=await api("/rest/v1/rpc/caller_update_lead",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({
+     p_token:callerToken,p_lead_id:+card.dataset.clead,
+     p_outcome:card.querySelector(".cOc").value,p_stage:card.querySelector(".cSt").value,
+     p_priority:card.querySelector(".cPri").value,p_note:card.querySelector(".cNote").value,
+     p_next_followup:card.querySelector(".cNf").value,p_visit_at:card.querySelector(".cVisit").value,
+     p_lost_reason:card.querySelector(".cLost").value})});
+    if(!j2||j2.error)throw new Error(j2&&j2.error==="already_booked"?L("This lead is already booked.","यह lead पहले से book हो चुकी है।"):L("Link stopped/expired, or lead not in your list.","Link बंद/समय ख़त्म, या lead आपकी list में नहीं है।"));
+    btn.textContent="✓ "+L("Saved","सेव हो गया");
+    setTimeout(()=>openCallerPage(callerToken),700);
+   }catch(e){card.querySelector(".cErr").textContent=e.message;btn.disabled=false;}};});
+}
+
 function modal(html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="modalX" onclick="closeModal()" title="${t("close")}" aria-label="${t("close")}">✕</button>${html}</div></div>`;}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeLightbox();closeModal();}
  if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
@@ -1042,7 +1228,12 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").style.display="";});
 $("#installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-(async()=>{ applyStatic(); if(tok){try{await boot();return;}catch(e){}}
+$("#callerCodeBtn").onclick=()=>{const c=$("#callerCode").value.trim();if(c)openCallerPage(c);};
+$("#callerCode").addEventListener("keydown",e=>{if(e.key==="Enter")$("#callerCodeBtn").click();});
+(async()=>{ applyStatic();
+ const cp=new URLSearchParams(location.search).get("caller");
+ if(cp){openCallerPage(cp);return;}
+ if(tok){try{await boot();return;}catch(e){}}
  const rt=localStorage.getItem("pu_refresh");
  if(rt){try{const j=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:rt})});
   tok=j.access_token;localStorage.setItem("pu_tok",tok);localStorage.setItem("pu_refresh",j.refresh_token);await boot();return;}catch(e){}}
