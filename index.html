@@ -56,7 +56,7 @@ a.btn.wa{background:#25a35a}a.btn.ghost{background:#fff;color:#14264a;border:1px
 </div></div>
 <div id="modal"></div>
 <script>
-const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="__ANON__";
+const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], lang=localStorage.getItem("pu_lang")||"en";
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T={en:{dash:"Dashboard",leads:"Leads",projects:"Projects",follow:"Follow-ups",totalLeads:"Total Leads",hot:"Hot Leads",due:"Follow-ups Due",visits:"Site Visits",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",more:"More details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source"},
