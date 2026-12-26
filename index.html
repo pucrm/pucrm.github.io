@@ -93,7 +93,7 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 #drawer .dHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #drawerX{position:sticky;top:0;width:52px;height:52px;min-width:52px;border-radius:50%;font-size:23px;font-weight:800;flex:none;background:#0f7a6d;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}
 #drawer .dWho{margin:12px 4px 4px;font-weight:700;font-size:16px}
-#drawer .dNew{width:100%;min-height:56px;font-size:17px;margin:12px 0 6px}
+#drawer .dNew{width:auto;min-height:40px;font-size:14px;margin:10px 0 4px;padding:8px 16px}
 #drawer h5{margin:18px 8px 6px;color:var(--muted);font-size:12px;letter-spacing:.1em}
 #drawer button.dNav{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:transparent;color:var(--text);border-radius:12px;padding:12px 14px;margin:2px 0;font-size:17px;font-weight:600}
 #drawer button.dNav.on{background:var(--active);color:var(--accent)}
@@ -102,10 +102,10 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 #drawer .dCount{margin-left:auto}
 #drawer .dLab{margin:20px 8px 8px;color:var(--muted);font-size:13px;font-weight:700}
 #drawer .dLang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
-#drawer .dLang button{flex:1;background:transparent;color:var(--text);border-radius:0;min-height:52px;font-size:16px}
+#drawer .dLang button{flex:1;background:transparent;color:var(--text);border-radius:0;min-height:38px;font-size:14px;padding:6px 10px}
 #drawer .dLang button.on{background:var(--accent);color:var(--bg)}
 #drawer select{min-height:52px;font-size:16px}
-#drawer .dWide{width:100%;min-height:56px;font-size:17px;margin-top:12px}
+#drawer .dWide{width:auto;min-height:40px;font-size:14px;margin-top:10px;padding:8px 16px}
 @media(max-width:860px){
 .topbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--border2)}
 .topbar .headRow{display:none}
@@ -143,13 +143,13 @@ aside.collapsed #sideToggle{margin:0 auto 10px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v1.2";
+const CRM_VERSION="PU CRM v1.3";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
 const $=s=>document.querySelector(s), esc=s=>rupee(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare"},
-hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें"}};
+const T={en:{dash:"Dashboard",leads:"Leads",follow:"Follow-ups",visits:"Site Visits",bookings:"Bookings",calc:"Calculators",projects:"Projects / Properties",builders:"Builders / Developers",bySource:"By source",byProject:"By project",byExec:"By executive",lost:"Lost reasons",commission:"Team commission",tagging:"Developer Tagging",team:"Settings",main:"MAIN",inventory:"INVENTORY",reports:"REPORTS",newLead:"+ New Lead",search:"Search name, phone, area…",searchP:"Search project, area, developer… e.g. 2 BHK Thane",all:"All",call:"📞 Call",wa:"WhatsApp",sms:"SMS",send:"Send Details",close:"Close",save:"Save",logCall:"Log Call / Activity",outcome:"Call outcome",disc:"Discussion (what was talked)",feed:"Property feedback",status:"Status / Stage",next:"Next follow-up",assign:"Assigned to",addLead:"＋ Add Lead",verify:"Verification pending",poss:"Possession",price:"Price",carpet:"Carpet",rera:"MahaRERA",area:"Area",type:"Type",pitch:"Pitch Points",layouts:"Layouts",map:"View on Google Map",history:"History",name:"Name",phone:"Phone",budget:"Budget",source:"Source",suitable:"Suitable Projects",readOnly:"Read-only preview",exitView:"Exit preview",compare:"Compare",alog:"Activity Log"},
+hi:{dash:"डैशबोर्ड",leads:"लीड्स",follow:"फॉलो-अप",visits:"साइट विज़िट",bookings:"बुकिंग",calc:"कैलकुलेटर",projects:"प्रोजेक्ट्स / प्रॉपर्टी",builders:"बिल्डर / डेवलपर",bySource:"स्रोत के अनुसार",byProject:"प्रोजेक्ट के अनुसार",byExec:"एग्ज़ीक्यूटिव के अनुसार",lost:"खोने के कारण",commission:"टीम कमीशन",tagging:"डेवलपर टैगिंग",team:"सेटिंग",main:"मुख्य",inventory:"इन्वेंटरी",reports:"रिपोर्ट",newLead:"+ नई लीड",search:"नाम, फोन, एरिया खोजें…",searchP:"प्रोजेक्ट, एरिया, डेवलपर खोजें… जैसे 2 BHK ठाणे",all:"सभी",call:"📞 कॉल",wa:"WhatsApp",sms:"SMS",send:"जानकारी भेजें",close:"बंद करें",save:"सेव करें",logCall:"कॉल / गतिविधि लिखें",outcome:"कॉल का परिणाम",disc:"बातचीत (क्या बात हुई)",feed:"प्रॉपर्टी फीडबैक",status:"स्थिति / स्टेज",next:"अगला फॉलो-अप",assign:"किसके पास है",addLead:"＋ लीड जोड़ें",verify:"जाँच बाकी है",poss:"कब्ज़ा (Possession)",price:"कीमत",carpet:"कार्पेट एरिया",rera:"महारेरा",area:"एरिया",type:"प्रकार",pitch:"पिच पॉइंट्स",layouts:"लेआउट",map:"Google Map पर देखें",history:"पिछली बातचीत",name:"नाम",phone:"फोन",budget:"बजट",source:"स्रोत",suitable:"उपयुक्त प्रोजेक्ट",readOnly:"केवल देखने के लिए",exitView:"पूर्वावलोकन बंद करें",compare:"तुलना करें",alog:"गतिविधि लॉग (Activity Log)"}};
 const t=k=>T[lang][k]||k;
 const L=(en,hi)=>lang==="hi"?hi:en; const LL=L;
 const STAGE={new:["New","नया"],contacted:["Contacted","संपर्क हुआ"],qualified:["Qualified","योग्य"],visit_scheduled:["Visit Scheduled","साइट विज़िट तय"],visit_done:["Visit Done","साइट विज़िट हो गई"],negotiation:["Negotiation","बातचीत चल रही है"],booked:["Booked","बुकिंग हो गई"],lost:["Lost","खो गई"],all:["All","सभी"]};
@@ -218,6 +218,14 @@ function loadTheme(user){try{const raw=localStorage.getItem(user?"pu_theme_"+use
 loadTheme(null);
 const readOnly=()=>!!viewAsUser;
 const visLeads=()=>viewAsUser?leads.filter(l=>l.assigned_username===viewAsUser):leads;
+let justLoggedIn=false;
+const deviceId=()=>{let d=localStorage.getItem("pu_device_id");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2));localStorage.setItem("pu_device_id",d);}return d;};
+const deviceKind=()=>/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?"phone":"web";
+function logAct(type,detail,lead,project){if(!me||readOnly())return;
+ api("/rest/v1/activity_log",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({username:me.username,type,detail:detail||"",lead_id:lead?lead.id:null,lead_name:lead?lead.name:"",project_name:project||""})}).catch(()=>{});}
+async function doLogout(){try{logAct("logout",deviceKind());await api("/rest/v1/rpc/release_device",{method:"POST",body:JSON.stringify({p_device_id:deviceId()})});}catch(e){}
+ localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();}
+
 async function api(path,opts={}){const r=await fetch(SB+path,{...opts,headers:{apikey:ANON,Authorization:"Bearer "+(tok||ANON),"Content-Type":"application/json",Prefer:"return=representation",...(opts.headers||{})}});
  const txt=await r.text(); let j; try{j=JSON.parse(txt)}catch{j=txt} if(!r.ok) throw new Error((j&&(j.message||j.msg||j.error_description))||txt||r.status); return j;}
 const digits=p=>String(p||"").replace(/\D/g,"").replace(/^0+/,"");
@@ -226,10 +234,10 @@ function showLogin(){$("#login").classList.remove("hide");$("#app").classList.ad
 $("#liBtn").onclick=async()=>{ $("#liErr").textContent="";
  try{const uid=$("#uid").value.trim().toLowerCase();
   const j=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:uid+"@pucrm.local",password:$("#pwd").value})});
-  tok=j.access_token; localStorage.setItem("pu_tok",tok); localStorage.setItem("pu_refresh",j.refresh_token);
+  tok=j.access_token; localStorage.setItem("pu_tok",tok); localStorage.setItem("pu_refresh",j.refresh_token); justLoggedIn=true;
   await boot();}catch(e){$("#liErr").textContent=L("Login failed — please check User ID / password.","लॉगिन नहीं हुआ — User ID / पासवर्ड जाँचें।");}};
 $("#pwd").addEventListener("keydown",e=>{if(e.key==="Enter")$("#liBtn").click();});
-$("#logoutBtn").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
+$("#logoutBtn").onclick=doLogout;
 $("#langEn").onclick=()=>{lang="en";localStorage.setItem("pu_lang",lang);renderAll();};
 $("#langHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
 $("#hambBtn").onclick=openDrawer;
@@ -262,6 +270,14 @@ async function boot(){
  const u=await api("/auth/v1/user");
  const prof=await api("/rest/v1/profiles?select=*&id=eq."+u.id);
  me=prof[0]; if(me)loadTheme(me.username); if(!me) throw new Error(L("Profile not found","प्रोफ़ाइल नहीं मिली"));
+ try{const reg=await api("/rest/v1/rpc/register_device",{method:"POST",body:JSON.stringify({p_device_id:deviceId(),p_kind:deviceKind(),p_label:navigator.userAgent.slice(0,80)})});
+  if(reg&&String(reg).startsWith("blocked")){const kind=String(reg).includes("phone")?L("phone app","फ़ोन ऐप"):L("web (laptop/computer)","वेब (लैपटॉप/कंप्यूटर)");
+   localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");tok="";me=null;showLogin();
+   $("#liErr").textContent=L("This User ID is already logged in on another "+kind+". Only 1 web + 1 phone login is allowed. Please log out there first, or ask Admin to reset your login.",
+    "यह User ID पहले से किसी दूसरे "+kind+" पर लॉगिन है। सिर्फ़ 1 वेब + 1 फ़ोन लॉगिन की अनुमति है। पहले वहाँ से लॉग आउट करें, या Admin से लॉगिन रीसेट करवाएँ।");
+   return;}}catch(e){}
+ if(justLoggedIn){justLoggedIn=false;logAct("login",deviceKind());}
+ api("/rest/v1/rpc/cleanup_activity_log",{method:"POST",body:"{}"}).catch(()=>{});
  if(me.must_change_password){changePassword();return;}
  $("#login").classList.add("hide");$("#app").classList.remove("hide");
  [leads,projects,layouts,activities,taggings,profiles]=await Promise.all([
@@ -289,14 +305,14 @@ function menuItems(){
  const items=[["main","dash"],["main","leads"],["main","follow"],["main","visits"],["main","bookings"],["main","calc"],
   ["inventory","projects"],["inventory","builders"],["inventory","compare"]];
  if(me.role!=="user")items.push(["reports","bySource"],["reports","byProject"],["reports","byExec"],["reports","lost"],["reports","commission"],["reports","tagging"]);
- items.push(["reports","team"]);
+ items.push(["reports","alog"],["reports","team"]);
  return items;}
 function goTab(k){closeDrawer();
  if(["bySource","byProject","byExec","lost","commission"].includes(k)){reportKind=k.replace("by","").toLowerCase();tab="reports";}
  else tab=k;
  renderAll();window.scrollTo(0,0);}
 const BRAND="PU CRM"; /* temporary brand - change here to restore */
-const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",team:"⚙️"};
+const NAVICONS={dash:"🏠",leads:"👥",follow:"⏰",visits:"📍",bookings:"✅",calc:"🧮",projects:"🏢",builders:"🏗️",compare:"⚖️",bySource:"📊",byProject:"🏙️",byExec:"🧑‍💼",lost:"📉",commission:"💰",tagging:"🏷️",alog:"🕘",team:"⚙️"};
 let sbCollapsed=localStorage.getItem("pu_sidebar_collapsed")==="1";
 function applySidebar(){const a=$("#sidebar");if(a)a.classList.toggle("collapsed",sbCollapsed);
  const lay=document.querySelector(".layout");if(lay)lay.classList.toggle("sbCollapsed",sbCollapsed);
@@ -326,7 +342,7 @@ function renderDrawer(){
  $("#drawerLangHi").onclick=()=>{lang="hi";localStorage.setItem("pu_lang",lang);renderAll();};
  const dva=$("#drawerViewAs"); if(dva)dva.onchange=()=>{viewAsUser=dva.value||null;renderAll();};
  const di=$("#drawerInstall"); if(di)di.onclick=()=>{closeDrawer();if(deferredInstall)deferredInstall.prompt();};
- $("#drawerLogout").onclick=()=>{localStorage.removeItem("pu_tok");localStorage.removeItem("pu_refresh");location.reload();};
+ $("#drawerLogout").onclick=doLogout;
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
@@ -361,7 +377,7 @@ function renderAll(){applyStatic();
  renderNav();
  ({dash:renderDash,leads:()=>renderLeads(),follow:renderFollow,visits:()=>renderStageList(["visit_scheduled","visit_done"],t("visits")),
    bookings:renderBookings,projects:renderProjects,builders:renderBuilders,
-   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,team:renderTeam}[tab]||renderDash)();
+   compare:renderCompare,calc:renderCalc,reports:renderReports,tagging:renderTagging,alog:renderActivityLog,team:renderTeam}[tab]||renderDash)();
 }
 function leadRow(l){const d=l.data||{};return `<div class="card lead" data-lead="${l.id}" style="margin-bottom:8px">
  <b>${esc(l.name)}</b> <span class="badge ${l.priority==="hot"?"hot":""}">${esc(priLab(l.priority))}</span> <span class="badge">${esc(stageLab(l.stage))}</span>
@@ -434,10 +450,10 @@ function renderLeads(){
  $("#main").innerHTML=`<div class="filters"><input id="lq" placeholder="${t("search")}" value="${esc(leadQ)}">
  <select id="ls">${stages.map(s=>`<option value="${s}" ${s===leadStage?"selected":""}>${stageLab(s)}</option>`).join("")}</select>
  <button id="addLead">${t("addLead")}</button>
- ${me.role!=="user"?`<button class="ghost" id="expCsv">⬇ ${L("Export CSV","CSV निकालें")}</button>`:""}
+ ${me.role==="owner"?`<button class="ghost" id="expCsv">⬇ ${L("Export CSV","CSV निकालें")}</button>`:""}
  ${me.role==="owner"?`<label class="btn ghost" style="cursor:pointer">⬆ ${L("Import CSV","CSV डालें")}<input type="file" id="impCsv" accept=".csv" class="hide"></label>`:""}
- </div>${leadPri?`<p class="muted">${priLab(leadPri)} ${L("leads only","लीड्स ही दिख रही हैं")} <button class="ghost small" id="clrPri">${L("Show all","सभी दिखाएँ")}</button></p>`:""}<p class="err" id="impMsg"></p><div id="llist"></div>`;
- const cp=$("#clrPri"); if(cp)cp.onclick=()=>{leadPri="";renderLeads();};
+ </div><div class="row" style="margin:8px 0">${[["",L("All","सभी")],["hot","🔥 "+priLab("hot")],["warm","🌤️ "+priLab("warm")],["cold","❄️ "+priLab("cold")]].map(([k,lab])=>`<button class="small ${leadPri===k?"":"ghost"}" data-pri="${k}">${lab} (${k?LV.filter(l=>l.priority===k).length:LV.length})</button>`).join("")}</div><p class="err" id="impMsg"></p><div id="llist"></div>`;
+ document.querySelectorAll("[data-pri]").forEach(b=>b.onclick=()=>{leadPri=b.dataset.pri;renderLeads();});
  const draw=()=>{const q=leadQ.toLowerCase();
   const list=LV.filter(l=>(leadStage==="all"||l.stage===leadStage)&&(!leadPri||l.priority===leadPri)&&(!q||JSON.stringify(l).toLowerCase().includes(q)));
   $("#llist").innerHTML=`<p class="muted">${list.length} ${L("leads","लीड्स")}</p>`+list.map(leadRow).join("");bindLeadRows($("#llist"));};
@@ -448,7 +464,7 @@ function renderLeads(){
  const im=$("#impCsv"); if(im)im.onchange=()=>importCsv(im.files[0]);
  draw();}
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
-function exportCsv(){
+function exportCsv(){if(me.role!=="owner")return alert(L("Only Admin can download data.","डेटा सिर्फ़ Admin डाउनलोड कर सकता है।")); logAct("download","leads csv");
  const rows=[["Name","Phone","Area","Budget","Source","Stage","Priority","Assigned","Next follow-up"]];
  visLeads().forEach(l=>{const d=l.data||{};rows.push([l.name,l.phone,d.locationPref,d.budget,d.source,l.stage,l.priority,l.assigned_username,l.next_followup]);});
  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\n")],{type:"text/csv"});
@@ -464,10 +480,10 @@ async function importCsv(file){
  for(const line of lines.slice(1)){const c=parse(line);
   const name=c[idx("name")]||"",phone=c[idx("phone")]||c[idx("mobile")]||"";
   if(!name||!phone||existing.has(digits(phone).slice(-10))){skipped++;continue;}
-  const data={name,phone,locationPref:c[idx("area")]||"",budget:c[idx("budget")]||"",source:c[idx("source")]||"Import",propertyType:"flat",createdAt:new Date().toISOString()};
+  const data={name,phone,locationPref:c[idx("area")]||"",budget:c[idx("budget")]||"",source:c[idx("source")]||"Import",propertyType:"flat",imported:true,createdAt:new Date().toISOString()};
   try{const [row]=await api("/rest/v1/leads",{method:"POST",body:JSON.stringify({id:(Date.now()+added)%2000000000,name,phone,assigned_username:me.username,stage:"new",priority:"hot",data})});
    leads.unshift(row);existing.add(digits(phone).slice(-10));added++;}catch(e){skipped++;}}
- $("#impMsg").textContent=L(`Import: ${added} added, ${skipped} skipped (duplicate/blank).`,`इंपोर्ट: ${added} जुड़ीं, ${skipped} छूटीं (डुप्लिकेट/खाली)।`);renderAll();}
+ logAct("import",added+" leads"); $("#impMsg").textContent=L(`Import: ${added} added, ${skipped} skipped (duplicate/blank).`,`इंपोर्ट: ${added} जुड़ीं, ${skipped} छूटीं (डुप्लिकेट/खाली)।`);renderAll();}
 function addLeadForm(){
  modal(`<h3>${t("addLead")}</h3><label>${t("name")}</label><input id="an">
  <label>${t("phone")}</label><input id="ap"><label>${t("area")}</label><input id="aa">
@@ -476,7 +492,7 @@ function addLeadForm(){
  $("#save").onclick=async()=>{try{
   const data={name:$("#an").value,phone:$("#ap").value,locationPref:$("#aa").value,budget:$("#ab").value,source:$("#as").value,propertyType:"flat",createdAt:new Date().toISOString()};
   const [row]=await api("/rest/v1/leads",{method:"POST",body:JSON.stringify({id:Date.now()%2000000000,name:data.name,phone:data.phone,assigned_username:me.username,stage:"new",priority:"hot",data})});
-  leads.unshift(row);closeModal();renderAll();}catch(e){$("#ae").textContent=e.message;}};}
+  leads.unshift(row);logAct("lead_add",data.phone,row);closeModal();renderAll();}catch(e){$("#ae").textContent=e.message;}};}
 function matchProjects(d){
  const area=String(d.locationPref||"").toLowerCase().split(/[\s,]+/).filter(x=>x.length>2);
  const scored=projects.map(p=>{const hay=JSON.stringify(p).toLowerCase();
@@ -488,13 +504,13 @@ function matchProjects(d){
   return {p,s:Math.min(s,98)};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
  return scored;}
 async function leadDetail(id){
- const l=leads.find(x=>x.id===id),d=l.data||{};
+ const l=leads.find(x=>x.id===id),d=l.data||{}; if(l)logAct("lead_open","",l);
  const acts=activities.filter(a=>a.lead_id===id);
  const matches=matchProjects(d).slice(0,6);
  modal(`<h3>${esc(l.name)}</h3><p class="muted">${esc(l.phone)} · ${esc(d.locationPref||"")} · ${esc(d.budget||"")} · ${esc(d.source||"")} · ${t("assign")}: ${esc(l.assigned_username)}</p>
- <div class="row"><a class="btn" href="tel:${digits(l.phone)}">${t("call")}</a>
- <a class="btn wa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
- <a class="btn ghost" href="sms:${digits(l.phone)}">${t("sms")}</a>
+ <div class="row"><a class="btn" id="ldCall" href="tel:${digits(l.phone)}">${t("call")}</a>
+ <a class="btn wa" id="ldWa" target="_blank" href="https://wa.me/${waNum(l.phone)}">WhatsApp</a>
+ <a class="btn ghost" id="ldSms" href="sms:${digits(l.phone)}">${t("sms")}</a>
  ${!readOnly()?`<button class="ghost" id="editLead">✏️ ${L("Edit Lead","लीड बदलें")}</button>`:""}
  <button class="ghost" id="copyLead">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button></div>
  <h4>${t("logCall")}</h4>
@@ -513,13 +529,22 @@ async function leadDetail(id){
  document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
  $("#copyLead").onclick=e=>copyText(`${l.name}\n${l.phone}\n${d.locationPref||""} · ${rupee(d.budget||"")} · ${d.source||""}`,e.target);
+ const lc=$("#ldCall"); if(lc)lc.onclick=()=>logAct("call_click","",l);
+ const lw=$("#ldWa"); if(lw)lw.onclick=()=>logAct("whatsapp","",l);
+ const ls2=$("#ldSms"); if(ls2)ls2.onclick=()=>logAct("sms","",l);
  $("#saveAct").onclick=async()=>{if(readOnly())return;try{
   const [act]=await api("/rest/v1/activities",{method:"POST",body:JSON.stringify({lead_id:id,username:me.username,type:"call",outcome:$("#oc").value,discussion:$("#disc").value,feedback:$("#feed").value,stage:$("#st").value,next_followup:$("#nf").value})});
   activities.unshift(act);
   const upd={stage:$("#st").value,next_followup:$("#nf").value,updated_at:new Date().toISOString()};
   const asg=$("#asg"); if(asg)upd.assigned_username=asg.value;
   const [row]=await api("/rest/v1/leads?id=eq."+id,{method:"PATCH",body:JSON.stringify(upd)});
-  Object.assign(l,row);closeModal();renderAll();}catch(e){$("#le").textContent=e.message;}};}
+  const oldStage=l.stage,oldAsg=l.assigned_username;
+  Object.assign(l,row);
+  logAct("call_outcome",$("#oc").value,l);
+  if($("#disc").value||$("#feed").value)logAct("note",($("#disc").value+" "+$("#feed").value).trim().slice(0,200),l);
+  if(upd.stage!==oldStage)logAct(upd.stage==="visit_scheduled"?"visit_schedule":upd.stage==="visit_done"?"visit_done":upd.stage==="booked"?"booking":"status",oldStage+" → "+upd.stage,l);
+  if(asg&&asg.value!==oldAsg)logAct("assign",oldAsg+" → "+asg.value,l);
+  closeModal();renderAll();}catch(e){$("#le").textContent=e.message;}};}
 function renderStageList(stages,title){
  const list=visLeads().filter(l=>stages.includes(l.stage));
  const empty=stages.includes("booked")?L("No bookings yet. When a lead is booked, it will appear here.","अभी कोई बुकिंग नहीं है। जब कोई लीड बुक होगी, वह यहाँ दिखेगी।"):L("Nothing here yet.","यहाँ अभी कुछ नहीं है।");
@@ -663,7 +688,7 @@ function projectDetail(id,lead){
  ${d.benefits?`<p><b>${L("Offer","ऑफ़र")}:</b> ${esc(d.benefits)}</p>`:""}
  ${ls.length?`<h4>${t("layouts")} <span class="muted">(${L("click to enlarge","बड़ा देखने के लिए दबाएँ")})</span></h4><div class="grid">${ls.map((x,i)=>`<div><img src="${esc(x.image_url)}" data-lay="${i}" style="width:100%;border-radius:10px;cursor:zoom-in" loading="lazy"><div class="muted">${esc(x.bhk)} ${esc(x.carpet||"")}</div></div>`).join("")}</div>`:""}
  <div class="row" style="margin-top:12px">
- <a class="btn wa" target="_blank" href="https://wa.me/${lead?waNum(lead.phone):""}?text=${msg}">WhatsApp ${t("send")}</a>
+ <a class="btn wa" id="sendWa" target="_blank" href="https://wa.me/${lead?waNum(lead.phone):""}?text=${msg}">WhatsApp ${t("send")}</a>
  <button class="ghost" id="sharePoster">📷 ${L("Share Poster","पोस्टर भेजें")}</button>
  <button class="ghost" id="copyMsg">📋 ${L("Copy Write-up","लिखा हुआ कॉपी करें")}</button>
  <button class="ghost" id="copyDetails">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button>
@@ -683,7 +708,8 @@ function projectDetail(id,lead){
   <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
   $("#pitchLang").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("pu_lang",lang);projectDetail(id,lead);setTimeout(()=>$("#pitchBtn").click(),50);};
   $("#pitchBack").onclick=()=>projectDetail(id,lead);};
- $("#copyMsg").onclick=e=>copyText(sendText(d),e.target);
+ const sw2=$("#sendWa"); if(sw2)sw2.onclick=()=>logAct("project_sent","WhatsApp",lead||null,d.name);
+ $("#copyMsg").onclick=e=>{logAct("project_sent","Copy",lead||null,d.name);copyText(sendText(d),e.target);};
  $("#copyDetails").onclick=e=>copyText(`${d.name} — ${d.developer||""}\n${d.location||""}, ${d.city||""}\n${d.bhk||""} · ${L("Carpet","कार्पेट")} ${d.carpetSqft||"—"} sq.ft.\n${t("price")}: ${rupee(d.price||"—")}\n${t("poss")}: ${d.possession||"—"} · ${d.status||""}\n${t("rera")}: ${d.reraNumber||"—"}`,e.target);
  $("#sharePoster").onclick=async()=>{
   if(!d.posterUrl){alert(L("This project has no poster yet.","इस प्रोजेक्ट का पोस्टर अभी नहीं है।"));return;}
@@ -780,7 +806,73 @@ function renderTagging(){
   const [row]=await api("/rest/v1/taggings",{method:"POST",body:JSON.stringify({lead_id:+$("#tgLead").value,
    developer:$("#tgDev").value,project_name:$("#tgProj").value,cp_code:$("#tgCp").value,
    commission:$("#tgComm").value,created_by:me.username})});
-  taggings.unshift(row);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
+  taggings.unshift(row);logAct("tagging",$("#tgDev").value+" · "+$("#tgProj").value,leads.find(x=>x.id===row.lead_id),$("#tgProj").value);renderTagging();}catch(e){$("#tgErr").textContent=e.message;}};}
+
+let alogF={user:"all",period:"mtd",from:"",to:"",type:"all",q:""}, alogRows=[];
+const ALOG_TYPES={login:["Login","लॉगिन"],logout:["Logout","लॉग आउट"],lead_open:["Lead opened","लीड खोली"],lead_add:["Lead added","लीड जोड़ी"],lead_edit:["Lead edited","लीड बदली"],assign:["Lead assigned","लीड दी गई"],call_click:["Call tapped","कॉल दबाया"],call_outcome:["Call outcome","कॉल का परिणाम"],whatsapp:["WhatsApp","WhatsApp"],sms:["SMS","SMS"],note:["Note","नोट"],status:["Status changed","स्थिति बदली"],visit_schedule:["Visit scheduled","साइट विज़िट तय"],visit_done:["Visit done","साइट विज़िट हो गई"],booking:["Booking","बुकिंग"],project_sent:["Project sent","प्रोजेक्ट भेजा"],tagging:["Developer tagging","डेवलपर टैगिंग"],import:["Leads imported","लीड्स इंपोर्ट"],download:["Data downloaded","डेटा डाउनलोड"]};
+const alogLab=k=>ALOG_TYPES[k]?L(ALOG_TYPES[k][0],ALOG_TYPES[k][1]):k;
+function alogRange(){const now=new Date(),iso=d=>d.toISOString();
+ const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ if(alogF.period==="ftd")return[start,now];
+ if(alogF.period==="mtd")return[new Date(now.getFullYear(),now.getMonth(),1),now];
+ if(alogF.period==="qtd")return[new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3,1),now];
+ if(alogF.period==="ytd")return[new Date(now.getFullYear(),0,1),now];
+ if(alogF.period==="custom"&&alogF.from)return[new Date(alogF.from+"T00:00:00"),alogF.to?new Date(alogF.to+"T23:59:59"):now];
+ return[new Date(now.getTime()-365*864e5),now];}
+function downloadFile(name,content,type){const blob=new Blob([content],{type:type||"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+function alogFiltered(){const q=alogF.q.toLowerCase();
+ return alogRows.filter(r=>(alogF.user==="all"||r.username===alogF.user)&&(alogF.type==="all"||r.type===alogF.type)&&
+  (!q||[r.username,r.type,alogLab(r.type),r.detail,r.lead_name,r.project_name,new Date(r.created_at).toLocaleString("en-IN"),r.created_at].join(" ").toLowerCase().includes(q)));}
+async function renderActivityLog(){
+ const users=me.role==="owner"?["admin","tl","user1","user2","user3","user4","user5"]:
+   me.role==="tl"?["tl","user1","user2","user3","user4","user5"]:[me.username];
+ if(me.role==="user")alogF.user=me.username;
+ const [from,to]=alogRange();
+ const fmt=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+ const who=alogF.user==="all"?L("All team","पूरी टीम"):alogF.user.toUpperCase();
+ $("#main").innerHTML=`<h2>🕘 ${t("alog")}</h2>
+ <p class="muted"><b>${esc(who)}</b> · ${fmt(from)} — ${fmt(to)} · ${L("kept for 1 year","1 साल तक रखा जाता है")}</p>
+ <div class="filters">
+ <select id="alUser" ${me.role==="user"?"disabled":""}><option value="all" ${alogF.user==="all"?"selected":""}>${L("All users","सभी यूज़र")}</option>
+ ${users.map(u=>`<option value="${u}" ${alogF.user===u?"selected":""}>${u.toUpperCase()}</option>`).join("")}</select>
+ <select id="alPeriod">${[["ftd","FTD"],["mtd","MTD"],["qtd","QTD"],["ytd","YTD"],["all",L("All (1 year)","सभी (1 साल)")],["custom",L("Custom","अपनी तारीख़")]].map(([k,lab])=>`<option value="${k}" ${alogF.period===k?"selected":""}>${lab}</option>`).join("")}</select>
+ ${alogF.period==="custom"?`<input type="date" id="alFrom" value="${alogF.from}"><input type="date" id="alTo" value="${alogF.to}">`:""}
+ <select id="alType"><option value="all">${L("All activity","सारी गतिविधि")}</option>
+ ${Object.keys(ALOG_TYPES).map(k=>`<option value="${k}" ${alogF.type===k?"selected":""}>${alogLab(k)}</option>`).join("")}</select>
+ <input id="alQ" placeholder="${L("Search name / lead / project / date / time","नाम / लीड / प्रोजेक्ट / तारीख़ / समय खोजें")}" value="${esc(alogF.q)}">
+ ${me.role==="owner"?`<button class="ghost" id="alCsv">⬇ CSV</button><button class="ghost" id="alXls">⬇ Excel</button>`:""}
+ </div><div id="alList"><p class="muted">${L("Loading…","लोड हो रहा है…")}</p></div>`;
+ const draw=()=>{const rows=alogFiltered();
+  $("#alList").innerHTML=`<p class="muted">${rows.length} ${L("entries","एंट्री")}</p>`+
+   (rows.map(r=>`<div class="card" style="margin-bottom:6px"><b>${esc(r.username.toUpperCase())}</b>
+    <span class="badge">${esc(alogLab(r.type))}</span>
+    <span class="muted">${new Date(r.created_at).toLocaleString("en-IN")}</span>
+    <div>${esc(r.lead_name||"")}${r.project_name?" · "+esc(r.project_name):""}${r.detail?" · "+esc(r.detail):""}</div></div>`).join("")||
+    `<p class="muted">${L("No activity in this period.","इस समय में कोई गतिविधि नहीं है।")}</p>`);};
+ try{alogRows=await api("/rest/v1/activity_log?select=*&created_at=gte."+encodeURIComponent(from.toISOString())+
+   "&created_at=lte."+encodeURIComponent(to.toISOString())+"&order=created_at.desc&limit=3000");}catch(e){alogRows=[];}
+ draw();
+ $("#alUser").onchange=e=>{alogF.user=e.target.value;renderActivityLog();};
+ $("#alPeriod").onchange=e=>{alogF.period=e.target.value;renderActivityLog();};
+ const af=$("#alFrom"),at=$("#alTo");
+ if(af)af.onchange=e=>{alogF.from=e.target.value;renderActivityLog();};
+ if(at)at.onchange=e=>{alogF.to=e.target.value;renderActivityLog();};
+ $("#alType").onchange=e=>{alogF.type=e.target.value;draw();};
+ $("#alQ").oninput=e=>{alogF.q=e.target.value;draw();};
+ const dl=(xls)=>{if(me.role!=="owner")return;logAct("download","activity log");
+  const rows=[["Date & Time","User","Activity","Lead","Project","Detail"],
+   ...alogFiltered().map(r=>[new Date(r.created_at).toLocaleString("en-IN"),r.username,alogLab(r.type),r.lead_name||"",r.project_name||"",r.detail||""])];
+  if(xls)downloadFile("pu-crm-activity-log.xls","<table>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</table>","application/vnd.ms-excel");
+  else downloadFile("pu-crm-activity-log.csv","﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\n"));};
+ const c1=$("#alCsv"); if(c1)c1.onclick=()=>dl(false);
+ const c2=$("#alXls"); if(c2)c2.onclick=()=>dl(true);
+}
+function exportStatus(){if(me.role!=="owner")return alert(L("Only Admin can download data.","डेटा सिर्फ़ Admin डाउनलोड कर सकता है।"));
+ logAct("download","status csv");
+ const rows=[["Lead","Phone","Stage","Priority","Assigned","Next follow-up","Area","Budget","Source"]];
+ leads.forEach(l=>{const d=l.data||{};rows.push([l.name,l.phone,l.stage,l.priority,l.assigned_username,l.next_followup||"",d.locationPref||"",d.budget||"",d.source||""]);});
+ downloadFile("pu-crm-status.csv","﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\n"));}
+
 function renderTeam(){
  const users=["admin","tl","user1","user2","user3","user4","user5"];
  $("#main").innerHTML=`<h2>${t("team")}</h2>
@@ -805,12 +897,16 @@ function renderTeam(){
  <div class="card"><h3>${L("Change password","पासवर्ड बदलें")}</h3><p class="muted">${L("Change your login password here.","अपना लॉगिन पासवर्ड यहाँ से बदलें।")}</p>
  <button id="chPwd2">${L("Change password","पासवर्ड बदलें")}</button></div>
  ${me.role==="owner"?`<div class="card" style="overflow:auto"><h3>${L("Team","टीम")}</h3><table>
- <tr><th>${t("name")}</th><th>User ID</th><th>${L("Role","भूमिका")}</th><th>${t("leads")}</th></tr>
+ <tr><th>${t("name")}</th><th>User ID</th><th>${L("Role","भूमिका")}</th><th>${t("leads")}</th><th>${L("Login (1 web + 1 phone)","लॉगिन (1 वेब + 1 फ़ोन)")}</th><th></th></tr>
  ${users.map(u=>{const p=profiles.find(x=>x.username===u)||{};
-  return `<tr><td><b>${esc(p.display_name||u.toUpperCase())}</b></td><td>${u}</td><td>${esc(p.role||"")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td></tr>`;}).join("")}
+  return `<tr><td><b>${esc(p.display_name||u.toUpperCase())}</b></td><td>${u}</td><td>${esc(p.role||"")}</td><td>${leads.filter(l=>l.assigned_username===u).length}</td>
+  <td class="muted" data-dev="${u}">…</td>
+  <td>${u!=="admin"?`<button class="small ghost" data-reset="${u}">${L("Reset login","लॉगिन रीसेट")}</button>`:""}</td></tr>`;}).join("")}
  </table><p class="muted">${L("If someone forgets their password, Admin can reset it. Every user sets their own password on first login.","कोई पासवर्ड भूल जाए तो Admin उसे रीसेट कर सकता है। हर यूज़र पहले लॉगिन पर अपना पासवर्ड बनाता है।")}</p></div>
  <div class="card"><h3>${L("Import / Export","इंपोर्ट / एक्सपोर्ट")}</h3><div class="row">
  <button class="ghost" id="expCsv2">⬇ ${L("Export Leads CSV","लीड्स CSV निकालें")}</button>
+ <button class="ghost" id="expStatus">⬇ ${L("Download Status CSV","स्टेटस CSV डाउनलोड")}</button>
+ <button class="ghost" id="goAlog">🕘 ${t("alog")}</button>
  <label class="btn ghost" style="cursor:pointer">⬆ ${L("Import Leads CSV","लीड्स CSV डालें")}<input type="file" id="impCsv2" accept=".csv" class="hide"></label>
  </div><p class="err" id="impMsg"></p></div>`:""}`;
  document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.theme);saveTheme();renderTeam();});
@@ -821,7 +917,19 @@ function renderTeam(){
  const tt=$("#thCustomTile"); if(tt)tt.onclick=()=>{applyTheme("custom",[$("#thPri").value,$("#thAcc").value]);saveTheme();renderTeam();};
  const cp=$("#chPwd2"); if(cp)cp.onclick=changePasswordModal;
  const ex=$("#expCsv2"); if(ex)ex.onclick=exportCsv;
- const im=$("#impCsv2"); if(im)im.onchange=e=>importCsv(e.target.files[0]);}
+ const es=$("#expStatus"); if(es)es.onclick=exportStatus;
+ const ga=$("#goAlog"); if(ga)ga.onclick=()=>goTab("alog");
+ const im=$("#impCsv2"); if(im)im.onchange=e=>importCsv(e.target.files[0]);
+ if(me.role==="owner"){api("/rest/v1/login_devices?select=*&order=last_seen_at.desc").then(devs=>{
+   document.querySelectorAll("[data-dev]").forEach(td=>{const mine=devs.filter(d=>d.username===td.dataset.dev);
+    td.textContent=mine.length?mine.map(d=>(d.kind==="phone"?"📱":"💻")+" "+new Date(d.last_seen_at).toLocaleDateString("en-IN")).join(" · "):"—";});
+  }).catch(()=>{});
+  document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{
+   if(!confirm(L("Reset login for "+b.dataset.reset.toUpperCase()+"? Their web + phone login slots will be freed.",
+     b.dataset.reset.toUpperCase()+" का लॉगिन रीसेट करें? उनके वेब + फ़ोन लॉगिन खाली हो जाएँगे।")))return;
+   try{await api("/rest/v1/rpc/admin_reset_devices",{method:"POST",body:JSON.stringify({p_username:b.dataset.reset})});
+    logAct("status","login reset: "+b.dataset.reset);renderTeam();}
+   catch(e){alert(e.message);}});}}
 
 function editLeadForm(l){
  const d=l.data||{};
@@ -842,7 +950,7 @@ function editLeadForm(l){
    budget:$("#el_budget").value,source:$("#el_source").value,propertyType:$("#el_type").value,notes:$("#el_notes").value};
   const [row]=await api("/rest/v1/leads?id=eq."+l.id,{method:"PATCH",body:JSON.stringify({
    name:nd.name,phone:nd.phone,priority:$("#el_pri").value,data:nd,updated_at:new Date().toISOString()})});
-  Object.assign(l,row);closeModal();renderAll();leadDetail(l.id);
+  Object.assign(l,row);logAct("lead_edit","",l);closeModal();renderAll();leadDetail(l.id);
  }catch(e){$("#el_err").textContent=e.message;}};}
 function editProjectForm(p){
  const d=p?p.data:{name:"",developer:"",location:"",city:"",zone:"",bhk:"",price:"",priceMinLakh:"",priceMaxLakh:"",
