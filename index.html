@@ -133,7 +133,7 @@ aside.collapsed .newLead .navLabel{display:none}
 aside.collapsed #sideToggle{margin:0 auto 10px}
 .layout.sbCollapsed main{max-width:1560px}
 @media(max-width:860px){#sideToggle{display:none}}
-.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#14b8a6;color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}
+.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.themeTile{background:var(--input);border:2px solid var(--border);border-radius:14px;padding:12px;color:var(--text);text-align:left}.themeTile.on{border-color:var(--accent2);outline:2px solid var(--accent)}.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:middle}input[type=color]{height:48px;padding:4px;cursor:pointer}.puBrand.home{cursor:pointer}.puBrand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif}.puMark{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#14b8a6;color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;flex:none}.puName{font-size:24px;font-weight:700}.puName b{color:#14b8a6}aside.collapsed .puName,aside.collapsed .tag{display:none}#login .puBrand{justify-content:center;margin-bottom:8px}.brandRow .puMark{width:38px;height:38px;font-size:16px}.brandRow .puName{font-size:20px}
 #hambBtn{display:none}
 .verLab{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;line-height:1.1;margin-top:2px;font-family:inherit}.brandCol{display:flex;flex-direction:column;align-items:flex-start}aside.collapsed .verLab{display:none}.badge.revisit{background:#7c3aed;color:#fff}.visitKind{display:flex;gap:8px;margin:6px 0}.visitKind button{flex:1;min-height:44px}.visitKind button.sel{outline:3px solid var(--accent);font-weight:800}#drawerWrap{position:fixed;inset:0;z-index:44;pointer-events:none}
 #drawerBack{position:absolute;inset:0;background:rgba(4,8,18,.62);opacity:0;transition:opacity .25s}
@@ -266,7 +266,7 @@ input[type=checkbox]:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button><span id="calcSlotM" style="width:78px;height:40px;flex:none"></span></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand home" role="button" tabindex="0" title="Home / Dashboard" aria-label="Home / Dashboard"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button><span id="calcSlotM" style="width:78px;height:40px;flex:none"></span></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -652,7 +652,7 @@ function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove(
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.designation||(me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior Team Leader":me.role==="tl"?"Team Leader":L("Executive","एग्ज़ीक्यूटिव"));
- let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ let h=`<div class="dHead"><div class="puBrand home" role="button" tabindex="0" title="${L("Home / Dashboard","Home / डैशबोर्ड")}" aria-label="${L("Home / Dashboard","Home / डैशबोर्ड")}"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row" style="flex-wrap:nowrap;justify-content:space-between;align-items:stretch;margin-top:10px"><button id="drawerAtt" class="attTop ${attStatus(myAtt)[0]}" style="flex:1 1 0;min-height:44px;justify-content:center;white-space:normal;text-align:center" title="${t("attendance")}">🕐 ${t("attendance")}<span class="dot"></span></button>
  <button class="dNew" id="drawerNewLead" style="flex:1 1 0;margin:0;min-height:44px">➕ ${t("newLead")}</button></div>`;
@@ -676,7 +676,7 @@ function renderDrawer(){
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand home" role="button" tabindex="0" title="${L("Home / Dashboard","Home / डैशबोर्ड")}" aria-label="${L("Home / Dashboard","Home / डैशबोर्ड")}"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -685,7 +685,7 @@ function renderNav(){
   side+=`<button class="nav ${active?"on":""}" data-tab="${k}" title="${navLab(k)}"><span><span class="navIcon">${NAVICONS[k]||"•"}</span><span class="navLabel">${navLab(k)}</span></span>${k==="leads"?`<span class="muted navCount">${visLeads().length}</span>`:""}</button>`;});
  $("#sidebar").innerHTML=side;applySidebar();
  $("#sideToggle").onclick=toggleSidebar;
- $("#sidebar").ondblclick=e=>{if(e.target.closest("button,input,select,textarea,a"))return;toggleSidebar();};
+ $("#sidebar").ondblclick=e=>{if(e.target.closest("button,input,select,textarea,a,.puBrand.home"))return;toggleSidebar();};
  $("#bottomNav").innerHTML=[["dash",t("dash")],["leads",t("leads")],["projects",L("Projects","प्रोजेक्ट्स")]].map(([k,lab])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${NAVICONS[k]} ${lab}${k==="leads"&&newLeadBadge?`<span class="leadBadge">${newLeadBadge}</span>`:""}</button>`).join("");
  renderDrawer();
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
@@ -2082,6 +2082,8 @@ function modal(html,cls,back){back=back||{label:L("← Back","← वापस")
  $("#modal").innerHTML=`<div class="modal${cls?" calcModal":""}" onclick="if(event.target===this&&modalBackFn)modalBackFn()"><div class="sheet${cls?" "+cls:""}"><button class="modalX" onclick="closeModal()" title="${t("close")}" aria-label="${t("close")}">✕</button>${html}<div class="modalBackBar"><button class="backBtn" id="modalBack">${esc(back.label)}</button></div></div></div>`;
  const bb=$("#modalBack");if(bb)bb.onclick=()=>back.fn();}
 function modalGoBack(){if($("#modal").innerHTML.trim()&&modalBackFn){modalBackFn();return true;}return false;}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".puBrand.home")){closeModal();closeDrawer();if(typeof goTab==="function"&&me)goTab("dash");}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("home")){closeModal();closeDrawer();if(typeof goTab==="function"&&me)goTab("dash");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();if($("#lightbox"))closeLightbox();else if(!modalGoBack())closeModal();}
  if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
 let lbList=[],lbIdx=0;
