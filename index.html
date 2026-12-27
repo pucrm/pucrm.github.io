@@ -109,6 +109,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;borde
 #lightbox img{max-width:96vw;max-height:82vh;object-fit:contain;cursor:zoom-in;transition:transform .2s;background:#fff;border:2px solid rgba(45,212,191,.65);box-shadow:0 0 44px rgba(20,184,166,.38);border-radius:10px}
 #lightbox img.zoom{transform:scale(1.8);cursor:zoom-out}
 .lbBtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:var(--border);color:#fff;font-size:22px}
+.backBtn{background:#0f7a6d;color:#fff;border:2px solid #0b5f55;min-height:52px;padding:12px 18px;font-size:17px;font-weight:800;border-radius:999px;cursor:pointer}.backBtn:active{transform:scale(.97)}.modalBackBar{position:sticky;bottom:0;border-radius:0 0 14px 14px;margin:18px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid rgba(45,212,191,.55);z-index:7}.modalBackBar .backBtn{width:100%}#lbBack{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5}
 .suitable{padding:9px 12px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:auto}
 .donutHole{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
@@ -248,7 +249,7 @@ input[type=checkbox]:indeterminate{background:#0d9488;border-color:#0d9488}
 input[type=checkbox]:indeterminate::after{content:"–";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:900;line-height:1}
 input[type=checkbox]:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
 </style></head><body>
-<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div>
+<div id="login" class="hide"><div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div>
 <h2 id="liTitle">PU CRM Login</h2>
 <label>User ID</label><input id="uid" autocomplete="username" placeholder="User ID">
 <label id="liPwdLab">Password</label><input id="pwd" type="password" autocomplete="current-password">
@@ -256,7 +257,7 @@ input[type=checkbox]:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
 <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px">
 <label id="liCallerLab">Outside caller code</label>
 <div class="row"><input id="callerCode" placeholder="Code" style="flex:1;text-transform:uppercase"><button class="ghost" id="callerCodeBtn">Open</button></div></div>
-<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v2.9</p></div></div>
+<p class="muted" id="liTag"></p><p class="muted" id="liVer" style="text-align:center;font-size:12px;margin:10px 0 0">PU CRM v3.0</p></div></div>
 
 <div id="callerPage" class="hide"></div>
 <div id="app" class="hide">
@@ -265,7 +266,7 @@ input[type=checkbox]:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
 <aside id="sidebar"></aside>
 <div class="content">
 <div class="topbar">
-<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button><span id="calcSlotM" style="width:78px;height:40px;flex:none"></span></div>
+<div class="brandRow"><button id="hambBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><button class="refreshBtn" id="refreshBtnM" aria-label="Refresh" title="Refresh"><span class="ricon">↻</span></button><span id="calcSlotM" style="width:78px;height:40px;flex:none"></span></div>
 <div class="headRow">
 <div><label id="langLab">Language</label><div class="langTog"><button id="langEn">English</button><button id="langHi">हिंदी</button></div></div>
 <div id="viewAsWrap" class="hide"><label id="viewAsLab">View as</label><select id="viewAs" style="width:auto;min-width:190px"></select></div>
@@ -286,7 +287,7 @@ input[type=checkbox]:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
 <div id="modal"></div>
 <script>
 const SB="https://pqwhhazkdhfvaldbibub.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxd2hoYXprZGhmdmFsZGJpYnViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTc3MzYsImV4cCI6MjExMzc5MzczNn0.28xaRnapXSH81NOTbbNAvnSC5i_af10rWIlK7yzdjtk";
-const CRM_VERSION="PU CRM v2.9";
+const CRM_VERSION="PU CRM v3.0";
 let tok=localStorage.getItem("pu_tok")||"", me=null, leads=[], projects=[], layouts=[], activities=[], taggings=[], profiles=[];
 let lang=localStorage.getItem("pu_lang")||"en", tab="dash", viewAsUser=null, reportKind="source";
 const rupee=s=>String(s??"").replace(/\bUSD\s*/gi,"₹").replace(/\$\s*(?=\d)/g,"₹").replace(/\bRs\.?\s*(?=\d)/gi,"₹");
@@ -378,7 +379,7 @@ function cropPhoto(username,file,after){
  <div class="cropWrap" id="cropWrap"><img id="cropImg" alt=""></div>
  <label>${L("Zoom","बड़ा / छोटा")}</label><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
  <p class="err" id="cropErr"></p>
- <div class="row"><button id="cropSave">${t("save")}</button><button class="ghost" id="cropCancel">${t("close")}</button></div>`);
+ <div class="row"><button id="cropSave">${t("save")}</button><button class="ghost" id="cropCancel">${t("close")}</button></div>`,null,{label:L("← Back","← वापस"),fn:()=>{URL.revokeObjectURL(url);closeModal();}});
  const img=$("#cropImg"),wrap=$("#cropWrap"),zoomEl=$("#cropZoom");
  let scale=1,base=1,ox=0,oy=0,drag=null;
  const draw=()=>{const w=img.naturalWidth*base*scale,h=img.naturalHeight*base*scale;
@@ -616,7 +617,7 @@ async function boot(){
 }
 function changePassword(){
  $("#login").classList.remove("hide");$("#app").classList.add("hide");
- $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
+ $("#login").innerHTML=`<div class="card"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><h2>${L("Set new password","नया पासवर्ड बनाएँ")}</h2>
  <p class="muted">${L("First login — set your own password (at least 8 characters).","पहला लॉगिन — अपना पासवर्ड बनाएँ (कम से कम 8 अक्षर)।")}</p>
  <label>${L("New Password","नया पासवर्ड")}</label><input id="np" type="password"><label>${L("Confirm","फिर से लिखें")}</label><input id="np2" type="password">
  <p class="err" id="e"></p><button id="b" style="width:100%">${t("save")}</button>
@@ -651,7 +652,7 @@ function closeDrawer(){const w=$("#drawerWrap");if(!w)return;w.classList.remove(
 function renderDrawer(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
  const roleLabel=me.designation||(me.role==="owner"?"Owner":me.role==="senior_tl"?"Senior Team Leader":me.role==="tl"?"Team Leader":L("Executive","एग्ज़ीक्यूटिव"));
- let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
+ let h=`<div class="dHead"><div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><button class="ghost" id="drawerX" aria-label="${t("close")}">✕</button></div>
  <div class="dWho">${nameAv(me.username)} · ${roleLabel} · ${esc(me.username)}</div>
  <div class="row" style="flex-wrap:nowrap;justify-content:space-between;align-items:stretch;margin-top:10px"><button id="drawerAtt" class="attTop ${attStatus(myAtt)[0]}" style="flex:1 1 0;min-height:44px;justify-content:center;white-space:normal;text-align:center" title="${t("attendance")}">🕐 ${t("attendance")}<span class="dot"></span></button>
  <button class="dNew" id="drawerNewLead" style="flex:1 1 0;margin:0;min-height:44px">➕ ${t("newLead")}</button></div>`;
@@ -675,7 +676,7 @@ function renderDrawer(){
 }
 function renderNav(){
  const groups={main:t("main"),inventory:t("inventory"),reports:t("reports")};
- let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div><div class="tag">${L("","")}</div>
+ let side=`<div class="puBrand"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div><div class="tag">${L("","")}</div>
  <button class="ghost" id="sideToggle" aria-label="Toggle sidebar"></button>
  <button class="newLead" id="newLeadBtn" title="${t("newLead")}"><span class="navIcon">➕</span><span class="navLabel">${t("newLead")}</span></button>`,last="";
  const items=menuItems();
@@ -982,7 +983,7 @@ function matchProjects(d){
   if(d.propertyType&&p.property_type===d.propertyType)s+=10;
   return {p,s:Math.min(s,98)};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
  return scored;}
-async function leadDetail(id){
+async function leadDetail(id,restore){
  const l=leads.find(x=>x.id===id),d=l.data||{}; if(l)logAct("lead_open","",l);
  const acts=activities.filter(a=>a.lead_id===id);
  const matches=matchProjects(d).slice(0,6);
@@ -1009,9 +1010,10 @@ async function leadDetail(id){
   const type=pd.propertyType&&pd.propertyType!=="flat"?" · "+pd.propertyType:"";
   return `<div class="card lead suitable" data-proj="${p.id}"><span class="badge">${s}%</span> <b>${esc(pd.name)}</b> · ${esc(pd.location||pd.city||p.zone)} · ${esc(cfg)}${type} · ${esc(pd.price||"")} · ${esc(pd.carpetSqft||"")} sq.ft. · ${esc(pd.possession||"")}</div>`;}).join("")||'<p class="muted">—</p>'}
  <h4>${t("history")}</h4>${acts.map(a=>`<div class="card" style="margin-bottom:6px"><b>${esc(a.outcome||a.type)}</b> <span class="muted">${new Date(a.created_at).toLocaleString("en-IN")} · ${esc(a.username)}</span><div>${esc(a.discussion||"")}</div><div class="muted">${esc(a.feedback||"")}</div></div>`).join("")||'<p class="muted">—</p>'}`);
- document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>projectDetail(+el.dataset.proj,l));bindPriBtns(document);
+ document.querySelectorAll("[data-proj]").forEach(el=>el.onclick=()=>{const m=document.querySelector("#modal .modal");const vkEl=document.querySelector("[data-vk].sel");const st={scroll:m?m.scrollTop:0,oc:($("#oc")||{}).value,disc:($("#disc")||{}).value,feed:($("#feed")||{}).value,st:($("#st")||{}).value,nf:($("#nf")||{}).value,asg:($("#asg")||{}).value,vk:vkEl? vkEl.dataset.vk:null};projectDetail(+el.dataset.proj,l,{label:L("← Back to lead","← वापस lead पर")+" — "+l.name,fn:()=>leadDetail(l.id,st)});});bindPriBtns(document);
  let visitKind=defaultVisitKind(l);
  document.querySelectorAll("[data-vk]").forEach(b=>b.onclick=()=>{visitKind=b.dataset.vk;document.querySelectorAll("[data-vk]").forEach(x=>x.classList.toggle("sel",x===b));});
+ if(restore){["oc","disc","feed","st","nf","asg"].forEach(k=>{const e=$("#"+k);if(e&&restore[k]!=null)e.value=restore[k];});if(restore.vk){visitKind=restore.vk;document.querySelectorAll("[data-vk]").forEach(x=>x.classList.toggle("sel",x.dataset.vk===restore.vk));}const m=document.querySelector("#modal .modal");if(m)requestAnimationFrame(()=>{m.scrollTop=restore.scroll||0;});}
  const el2=$("#editLead"); if(el2)el2.onclick=()=>editLeadForm(l);
  const dl=$("#delLead"); if(dl)dl.onclick=async()=>{
   if(!confirm(L("Delete lead '"+l.name+"'? It will go to the Recycle Bin and can be restored from there.",
@@ -1119,7 +1121,7 @@ function renderProjects(){
    ${p.verification_pending?`<span class="badge warn">${t("verify")}</span>`:""}
    <div style="margin-top:8px"><button class="ghost small" data-cmp="${p.id}">${compareSet.has(p.id)?"✓ "+t("compare"):"＋ "+t("compare")}</button></div></div>`;}).join("")+"</div>";
   document.querySelectorAll("#plist [data-proj]").forEach(el=>el.onclick=e=>{
-   if(e.target.dataset.cmp)return;projectDetail(+el.dataset.proj);});
+   if(e.target.dataset.cmp)return;projectDetail(+el.dataset.proj,null,{label:L("← Back to projects","← वापस projects पर"),fn:()=>closeModal()});});
   document.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=e=>{e.stopPropagation();
    const id=+b.dataset.cmp;compareSet.has(id)?compareSet.delete(id):(compareSet.size<3?compareSet.add(id):alert(L("Maximum 3 projects","अधिकतम 3 प्रोजेक्ट्स")));
    renderProjects();});};
@@ -1142,10 +1144,11 @@ function renderCompare(){
   [t("price"),d=>d.price],[L("Carpet sq.ft.","कार्पेट sq.ft."),d=>d.carpetSqft],[L("₹/sq.ft. approx","₹/sq.ft. करीब"), (d,p)=>p.price_min_lakh&&d.carpetSqft?"₹"+Math.round(p.price_min_lakh*100000/d.carpetSqft).toLocaleString("en-IN"):"—"],
   [t("poss"),d=>d.possession],[L("Status","स्थिति"),d=>d.status],[t("rera"),d=>String(d.reraNumber||"").split(",")[0]]];
  $("#main").innerHTML=`<h2>${t("compare")}</h2><div class="card" style="overflow:auto"><table>
- <tr><th></th>${list.map(p=>`<th>${esc(p.data.name)}<br><button class="ghost small" data-rm="${p.id}">✕</button></th>`).join("")}</tr>
+ <tr><th></th>${list.map(p=>`<th><button class="ghost small" data-cmp-proj="${p.id}" style="font-size:15px;font-weight:800">${esc(p.data.name)}</button><br><button class="ghost small" data-rm="${p.id}">✕</button></th>`).join("")}</tr>
  ${rows.map(([lab,f])=>`<tr><td class="muted">${lab}</td>${list.map(p=>`<td>${esc(f(p.data,p)||"—")}</td>`).join("")}</tr>`).join("")}
  </table></div>`;
- document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{compareSet.delete(+b.dataset.rm);renderCompare();});}
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{compareSet.delete(+b.dataset.rm);renderCompare();});
+ document.querySelectorAll("[data-cmp-proj]").forEach(b=>b.onclick=()=>projectDetail(+b.dataset.cmpProj,null,{label:L("← Back to compare","← वापस तुलना पर"),fn:()=>closeModal()}));}
 function sendText(d){
  const rera=String(d.reraNumber||"").split(",")[0].trim();
  return `🏠 *${d.name}* — ${d.developer||""}\n📍 ${d.location||d.city||""}\n🛏️ ${d.bhk||""}${d.carpetSqft?" · "+L("Carpet","कार्पेट")+" "+d.carpetSqft+" sq.ft.":""}\n💰 ${rupee(d.price||L("Price on request","कीमत पूछने पर"))}\n🗓️ ${t("poss")}: ${d.possession||""}${d.benefits?"\n🎁 "+rupee(d.benefits):""}${rera?"\n✅ "+t("rera")+": "+rera:""}\n🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.name||"")+" "+(d.location||d.city||""))}\n— "+BRAND+"`;}
@@ -1209,7 +1212,7 @@ function connHtml(p){
  return `<h4>${L("Connectivity","आना-जाना / Connectivity")}</h4><ul class="conn-l">`+sorted.map(a=>{
   const x=a[2],icon=isRoad(x)&&!isRail(x)?"🛣️ ":isRail(x)?"🚆 ":"📍 ";
   return `<li class="${a[0]===0?"hl":""}">${icon}${esc(x)}</li>`;}).join("")+"</ul>";}
-function projectDetail(id,lead){
+function projectDetail(id,lead,back){back=back||{label:L("← Back","← वापस"),fn:()=>closeModal()};
  const p=projects.find(x=>x.id===id),d=p.data,ls=layouts.filter(x=>x.project_id===id);
  const msg=encodeURIComponent(sendText(d));
  modal(`${d.posterUrl?`<img class="poster" src="${esc(d.posterUrl)}" onerror="this.remove()">`:""}
@@ -1237,8 +1240,8 @@ function projectDetail(id,lead){
  <button class="ghost" id="copyDetails">📋 ${L("Copy Details","जानकारी कॉपी करें")}</button>
  <a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name+" "+(d.location||d.city||""))}">${t("map")}</a>
  ${me.role==="owner"&&!readOnly()?`<button class="ghost" id="editProj">✏️ ${L("Edit Project","प्रोजेक्ट बदलें")}</button>`:""}
- <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
- const ep=$("#editProj"); if(ep)ep.onclick=()=>editProjectForm(p);
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`,null,back);
+ const ep=$("#editProj"); if(ep)ep.onclick=()=>editProjectForm(p,lead,back);
  document.querySelectorAll("[data-lay]").forEach(img=>img.onclick=()=>openLightbox(ls,+img.dataset.lay));
  const poster=document.querySelector(".sheet img.poster");
  if(poster)poster.onclick=()=>openLightbox([{image_url:d.posterUrl,bhk:d.name,carpet:""}],0);
@@ -1247,10 +1250,9 @@ function projectDetail(id,lead){
   <p class="muted">${lang==="hi"?"कॉल पर 30–40 सेकंड में बोलने के लिए":"Speak on call in 30–40 seconds"}</p>
   ${pitchText(p).map(x=>`<p style="font-size:17px;line-height:1.5">• ${esc(x)}</p>`).join("")}
   <div class="row"><button class="ghost" id="pitchLang">${lang==="hi"?"English":"हिंदी"}</button>
-  <button class="ghost" id="pitchBack">← ${esc(d.name)}</button>
-  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
-  $("#pitchLang").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("pu_lang",lang);projectDetail(id,lead);setTimeout(()=>$("#pitchBtn").click(),50);};
-  $("#pitchBack").onclick=()=>projectDetail(id,lead);};
+  <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`,null,{label:L("← Back to project","← वापस project पर")+" — "+d.name,fn:()=>projectDetail(id,lead,back)});
+  $("#pitchLang").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("pu_lang",lang);projectDetail(id,lead,back);setTimeout(()=>$("#pitchBtn").click(),50);};
+  };
  const sw2=$("#sendWa"); if(sw2)sw2.onclick=()=>logAct("project_sent","WhatsApp",lead||null,d.name);
  $("#copyMsg").onclick=e=>{logAct("project_sent","Copy",lead||null,d.name);copyText(sendText(d),e.target);};
  $("#copyDetails").onclick=e=>copyText(`${d.name} — ${d.developer||""}\n${d.location||""}, ${d.city||""}\n${d.bhk||""} · ${L("Carpet","कार्पेट")} ${d.carpetSqft||"—"} sq.ft.\n${t("price")}: ${rupee(d.price||"—")}\n${t("poss")}: ${d.possession||"—"} · ${d.status||""}\n${t("rera")}: ${d.reraNumber||"—"}`,e.target);
@@ -1333,7 +1335,7 @@ function openCalc(id,keep){
  wrap.innerHTML=calcPanelHtml(L(name[0],name[1]),
   fields.map(([lab,k,def])=>`<label>${L(lab[0],lab[1])}</label><input id="cf_${k}" type="number" step="any" value="${calcState.vals[id][k]??def}" data-def="${def}">`).join("")+
   `<div class="card" id="calcOut" style="font-size:15px"></div>
-   <div class="row" style="margin-top:10px"><button class="ghost small" id="calcBack">← ${t("calc")}</button></div>`,false);
+   <div style="margin-top:12px"><button class="backBtn" id="calcBack" style="width:100%">← ${L("Back to calculators","वापस कैलकुलेटर पर")}</button></div>`,false);
  bindCalcPanel();
  const calc=()=>{const v={};fields.forEach(([lab,k,def])=>{const x=parseFloat($("#cf_"+k).value);v[k]=isNaN(x)?def:x;calcState.vals[id][k]=$("#cf_"+k).value;});
   try{$("#calcOut").innerHTML=fn(v);}catch(e){$("#calcOut").textContent="—";}};
@@ -1580,8 +1582,7 @@ function editLeadForm(l){
  <label>${L("Priority","प्राथमिकता")}</label><select id="el_pri">${["hot","warm","cold"].map(x=>`<option value="${x}" ${x===l.priority?"selected":""}>${priLab(x)}</option>`).join("")}</select>
  <label>${L("Notes","नोट्स")}</label><textarea id="el_notes" rows="2">${esc(d.notes||"")}</textarea>
  <p class="err" id="el_err"></p><div class="row"><button id="el_save">${t("save")}</button>
- <button class="ghost" id="el_back">← ${esc(l.name)}</button><button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
- $("#el_back").onclick=()=>leadDetail(l.id);
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`,null,{label:L("← Back to lead","← वापस lead पर")+" — "+l.name,fn:()=>leadDetail(l.id)});
  $("#el_save").onclick=async()=>{try{
   const nd={...d,name:$("#el_name").value,phone:$("#el_phone").value,locationPref:$("#el_area").value,
    budget:$("#el_budget").value,source:$("#el_source").value,bhk:$("#el_bhk").value,propertyType:$("#el_type").value,notes:$("#el_notes").value};
@@ -1589,7 +1590,7 @@ function editLeadForm(l){
    name:nd.name,phone:nd.phone,priority:$("#el_pri").value,stage:$("#el_stage").value,data:nd,updated_at:new Date().toISOString()})});
   Object.assign(l,row);logAct("lead_edit","",l);closeModal();renderAll();leadDetail(l.id);
  }catch(e){$("#el_err").textContent=e.message;}};}
-function editProjectForm(p){
+function editProjectForm(p,lead,back){
  const d=p?p.data:{name:"",developer:"",location:"",city:"",zone:"",bhk:"",price:"",priceMinLakh:"",priceMaxLakh:"",
   carpetSqft:"",possession:"",status:"Under construction",reraNumber:"",propertyType:"flat",configurations:"",
   pitchPoints:"",amenities:"",landmarks:"",connectivity:"",benefits:"",posterUrl:"",brochureUrl:"",verificationPending:true};
@@ -1620,14 +1621,12 @@ function editProjectForm(p){
   <button class="ghost small" id="ep_addLay">＋ ${L("Layout","लेआउट")}</button></div>`:""}
  <p class="err" id="ep_err"></p>
  <div class="row" style="margin-top:12px"><button id="ep_save">${t("save")}</button>
- ${p?`<button class="ghost" id="ep_back">← ${esc(d.name)}</button>`:""}
- <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`);
+ <button class="ghost" onclick="closeModal()">${t("close")}</button></div>`,null,p?{label:L("← Back to project","← वापस project पर")+" — "+d.name,fn:()=>projectDetail(p.id,lead,back)}:null);
  const g=k=>$("#ep_"+k).value.trim();
- if(p)$("#ep_back").onclick=()=>projectDetail(p.id);
  document.querySelectorAll("[data-lay-del]").forEach(b=>b.onclick=async()=>{
   if(!confirm(L("Delete this layout?","यह लेआउट हटाएँ?")))return;
   await api("/rest/v1/layouts?id=eq."+b.dataset.layDel,{method:"DELETE"});
-  layouts=layouts.filter(x=>x.id!=b.dataset.layDel);editProjectForm(p);});
+  layouts=layouts.filter(x=>x.id!=b.dataset.layDel);editProjectForm(p,lead,back);});
  const al=$("#ep_addLay"); if(al)al.onclick=async()=>{try{
   const [row]=await api("/rest/v1/layouts",{method:"POST",body:JSON.stringify({
    id:Date.now()%2000000000,project_id:p.id,bhk:$("#ep_newBhk").value,label:$("#ep_newBhk").value,
@@ -1655,7 +1654,7 @@ function editProjectForm(p){
      x.bhk=bi.value;x.image_url=ui.value;}}
   }else{[row]=await api("/rest/v1/projects",{method:"POST",body:JSON.stringify({id:Date.now()%2000000000,active:true,...cols})});
    projects.push(row);p=row;}
-  closeModal();renderAll();projectDetail(p.id);
+  renderAll();projectDetail(p.id,lead,back);
  }catch(e){$("#ep_err").textContent=e.message;}};}
 
 
@@ -2017,7 +2016,7 @@ async function openCallerPage(token){
  $("#login").classList.add("hide");$("#app").classList.add("hide");
  const page=$("#callerPage");page.classList.remove("hide");
  page.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:16px">
-  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 2.9</span></span></div>
+  <div class="puBrand" style="justify-content:center;margin:10px 0"><span class="puMark">PU</span><span class="brandCol"><span class="puName"><b>CRM</b></span><span class="verLab">Version 3.0</span></span></div>
   <div id="callerBody"><p class="muted" style="text-align:center">${L("Loading your calling list…","आपकी calling list आ रही है…")}</p></div></div>`;
  try{
   const j=await api("/rest/v1/rpc/caller_get_leads",{method:"POST",headers:{Authorization:"Bearer "+ANON},body:JSON.stringify({p_token:callerToken})});
@@ -2078,8 +2077,12 @@ function drawCallerPage(){
    }catch(e){card.querySelector(".cErr").textContent=e.message;btn.disabled=false;}};});
 }
 
-function modal(html,cls){$("#modal").innerHTML=`<div class="modal${cls?" calcModal":""}" onclick="if(event.target===this)closeModal()"><div class="sheet${cls?" "+cls:""}"><button class="modalX" onclick="closeModal()" title="${t("close")}" aria-label="${t("close")}">✕</button>${html}</div></div>`;/* v2.4: calculator dahine kinare, CSS se anchored */}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeLightbox();closeModal();}
+let modalBackFn=null;
+function modal(html,cls,back){back=back||{label:L("← Back","← वापस"),fn:()=>closeModal()};modalBackFn=back.fn;
+ $("#modal").innerHTML=`<div class="modal${cls?" calcModal":""}" onclick="if(event.target===this&&modalBackFn)modalBackFn()"><div class="sheet${cls?" "+cls:""}"><button class="modalX" onclick="closeModal()" title="${t("close")}" aria-label="${t("close")}">✕</button>${html}<div class="modalBackBar"><button class="backBtn" id="modalBack">${esc(back.label)}</button></div></div></div>`;
+ const bb=$("#modalBack");if(bb)bb.onclick=()=>back.fn();}
+function modalGoBack(){if($("#modal").innerHTML.trim()&&modalBackFn){modalBackFn();return true;}return false;}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();if($("#lightbox"))closeLightbox();else if(!modalGoBack())closeModal();}
  if(e.key==="ArrowRight")lbNav(1); if(e.key==="ArrowLeft")lbNav(-1);});
 let lbList=[],lbIdx=0;
 function openLightbox(list,idx){lbList=list;lbIdx=idx;drawLightbox();}
@@ -2088,14 +2091,16 @@ function drawLightbox(){const x=lbList[lbIdx];if(!x)return;
  el.innerHTML=`<button class="modalX" onclick="closeLightbox()" title="${t("close")}" aria-label="${t("close")}">✕</button>
  ${lbList.length>1?'<button class="lbBtn" style="left:12px" onclick="lbNav(-1)">‹</button><button class="lbBtn" style="right:12px" onclick="lbNav(1)">›</button>':""}
  <img src="${esc(x.image_url)}" onclick="this.classList.toggle('zoom')" title="${L("Click to zoom","बड़ा देखने के लिए दबाएँ")}">
- <div style="color:#fff;margin-top:12px"><b>${esc(x.bhk||"")}</b> ${esc(x.carpet||"")} <span class="muted">${lbIdx+1} / ${lbList.length} · ${L("click image to zoom","बड़ा देखने के लिए फोटो दबाएँ")}</span></div>`;
+ <div style="color:#fff;margin-top:12px"><b>${esc(x.bhk||"")}</b> ${esc(x.carpet||"")} <span class="muted">${lbIdx+1} / ${lbList.length} · ${L("click image to zoom","बड़ा देखने के लिए फोटो दबाएँ")}</span></div>
+ <button class="backBtn" id="lbBack">${L("← Back","← वापस")}</button>`;
+ const lbb=$("#lbBack");if(lbb)lbb.onclick=()=>closeLightbox();
  el.onclick=e=>{if(e.target===el)closeLightbox();};}
 function lbNav(d){if(!lbList.length||!$("#lightbox"))return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;drawLightbox();}
 function closeLightbox(){const el=$("#lightbox");if(el)el.remove();lbList=[];}
 async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt);if(btn)btn.textContent=L("Copied ✓","कॉपी हो गया ✓");}
  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
   try{document.execCommand("copy");if(btn)btn.textContent=L("Copied ✓","कॉपी हो गया ✓");}catch(_){prompt(L("Copy this:","इसे कॉपी करें:"),txt);}ta.remove();}}
-function closeModal(){$("#modal").innerHTML="";}
+function closeModal(){$("#modal").innerHTML="";modalBackFn=null;}
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").style.display="";});
 $("#installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();}};
